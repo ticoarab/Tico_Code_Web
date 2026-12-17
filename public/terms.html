@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-plan="unknown">
+<head>
+<meta charset="UTF-8" />
+<script>
+(function(){
+  try {
+    var c = localStorage.getItem('tico_cached_plan');
+    if (c === 'guest' || c === 'free' || c === 'pro' || c === 'business') {
+      document.documentElement.setAttribute('data-plan', c);
+    }
+  } catch(e){}
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme',
+      (t === 'dark' || t === 'light') ? t :
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>شروط الاستخدام | تيكو كود</title>
+<meta name="description" content="شروط استخدام منصة تيكو كود — التزاماتك وحقوقك عند استخدام المنصة. للاستفسارات: legal@ticoarab.com" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://tico-code-web.ticoarab.workers.dev/terms" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="apple-touch-icon" href="/assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<style>
+body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
+.simple-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: calc(56px + var(--safe-top)); padding-top: var(--safe-top);
+  padding-left: calc(20px + var(--safe-left));
+  padding-right: calc(20px + var(--safe-right));
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-bottom: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.simple-header .logo { display: flex; align-items: center; gap: 10px; }
+.simple-header .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--gradient-main); display: flex; align-items: center;
+  justify-content: center; overflow: hidden;
+}
+.simple-header .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+.simple-header .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.simple-header .logo-text .ar { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.simple-header .logo-text .en { font-size: 0.55rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1.2px; }
+.simple-header .actions { display: flex; align-items: center; gap: 8px; }
+.simple-header .back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
+  color: var(--text-dark); font-weight: 700; font-size: 0.82rem;
+  transition: border-color .2s, color .2s;
+}
+.simple-header .back-link:hover { border-color: var(--secondary); color: var(--secondary); }
+.simple-header .back-link [data-lucide] { width: 14px; height: 14px; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
+  color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .2s, border-color .2s, color .2s;
+}
+.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary); transform: rotate(15deg); }
+.theme-toggle [data-lucide] { width: 18px; height: 18px; }
+
+.page-hero {
+  padding: 50px 0 30px;
+  background: var(--gradient-hero);
+  border-bottom: 1px solid var(--panel-border);
+  position: relative; overflow: hidden;
+}
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero .badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass-bg-strong); border: 1px solid var(--panel-border);
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 700; color: var(--secondary-dark);
+  margin-bottom: 16px;
+}
+.page-hero .badge [data-lucide] { width: 14px; height: 14px; }
+.page-hero h1 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 900; color: var(--text-dark);
+  letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px;
+}
+.page-hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-hero .sub {
+  color: var(--text-muted); font-size: 1rem; line-height: 1.8;
+  max-width: 720px;
+}
+
+.legal-wrap { padding: 40px 0 60px; }
+.legal-card {
+  background: var(--panel-bg); border: 1.5px solid var(--panel-border);
+  border-radius: var(--radius-lg); padding: 40px 44px;
+  box-shadow: var(--glass-shadow); max-width: 960px; margin: 0 auto;
+}
+.legal-meta-top {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--secondary-soft); color: var(--secondary-dark);
+  border: 1px solid rgba(0,168,204,0.2);
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 28px;
+}
+.legal-meta-top [data-lucide] { width: 14px; height: 14px; }
+.legal-section { margin-bottom: 30px; }
+.legal-section:last-of-type { margin-bottom: 0; }
+.legal-section h2 {
+  font-size: 1.25rem; font-weight: 800; color: var(--text-dark);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+  line-height: 1.35; padding-bottom: 10px;
+  border-bottom: 2px solid var(--panel-border);
+}
+.legal-section h2 [data-lucide] { width: 20px; height: 20px; color: var(--secondary); flex-shrink: 0; }
+.legal-section p {
+  color: var(--text-dark); margin-bottom: 10px;
+  font-size: 0.94rem; line-height: 1.85;
+}
+.legal-section p:last-child { margin-bottom: 0; }
+.legal-section ul { list-style: none; margin: 10px 0 12px; padding: 0; }
+.legal-section ul li {
+  margin-bottom: 8px; position: relative; padding-right: 24px;
+  line-height: 1.8; color: var(--text-dark); font-size: 0.92rem;
+}
+.legal-section ul li::before {
+  content: ''; position: absolute; right: 6px; top: 0.75em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--secondary);
+}
+.legal-section strong { color: var(--primary); font-weight: 800; }
+html[data-theme="dark"] .legal-section strong { color: var(--secondary); }
+.legal-section a {
+  color: var(--secondary); font-weight: 700;
+  border-bottom: 1px dashed var(--secondary);
+}
+.legal-section a:hover { color: var(--primary); }
+html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
+
+.info-box {
+  display: flex; gap: 12px;
+  background: var(--secondary-soft);
+  border-right: 4px solid var(--secondary);
+  padding: 14px 18px; border-radius: var(--radius-sm);
+  margin: 14px 0;
+}
+.info-box [data-lucide] { color: var(--secondary); flex-shrink: 0; width: 20px; height: 20px; margin-top: 3px; }
+.info-box.warning { background: rgba(255,183,3,0.10); border-right-color: var(--warning); }
+.info-box.warning [data-lucide] { color: var(--warning); }
+.info-box.danger { background: var(--danger-soft); border-right-color: var(--danger); }
+.info-box.danger [data-lucide] { color: var(--danger); }
+.info-box p { margin: 0 !important; font-size: 0.9rem; line-height: 1.75; }
+.info-box .info-box-title {
+  font-weight: 800; color: var(--text-dark);
+  display: block; margin-bottom: 3px;
+}
+
+.email-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--panel-bg-soft); border: 1px solid var(--panel-border);
+  padding: 4px 12px; border-radius: var(--radius-pill);
+  font-family: 'SF Mono', 'Courier New', monospace;
+  font-size: 0.82rem; font-weight: 700; color: var(--text-dark);
+  direction: ltr;
+}
+.email-badge [data-lucide] { width: 13px; height: 13px; color: var(--secondary); }
+
+.legal-footer-meta {
+  margin-top: 34px; padding-top: 22px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 0.84rem; color: var(--text-muted);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+}
+.legal-footer-meta strong { color: var(--text-dark); }
+.legal-footer-meta .meta-right {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+}
+.legal-footer-meta .meta-right [data-lucide] { width: 14px; height: 14px; color: var(--accent); }
+
+.simple-footer {
+  background: var(--primary-dark); color: rgba(255,255,255,0.7);
+  padding: 20px; text-align: center; font-size: 0.82rem;
+}
+.simple-footer strong { color: #fff; }
+
+@media (max-width: 768px) {
+  .page-hero { padding: 36px 0 24px; }
+  .page-hero h1 { font-size: 1.7rem; }
+  .page-hero .sub { font-size: 0.92rem; }
+  .legal-wrap { padding: 28px 0 40px; }
+  .legal-card { padding: 26px 20px; border-radius: var(--radius); }
+  .legal-section h2 { font-size: 1.08rem; }
+  .legal-section p { font-size: 0.88rem; }
+  .legal-section ul li { font-size: 0.86rem; }
+  .info-box { padding: 12px 14px; }
+  .info-box p { font-size: 0.86rem; }
+}
+@media (max-width: 480px) {
+  .page-hero h1 { font-size: 1.5rem; }
+  .simple-header .back-link span { display: none; }
+  .simple-header .back-link { padding: 8px; }
+}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+
+<header class="simple-header">
+  <a href="/" class="logo">
+    <span class="logo-icon"><img src="/assets/logo.png" alt="تيكو كود" /></span>
+    <div class="logo-text"><span class="ar">تيكو كود</span><span class="en">TICO CODE</span></div>
+  </a>
+  <div class="actions">
+    <a href="/" class="back-link">
+      <i data-lucide="arrow-right"></i>
+      <span>الرئيسية</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
+      <i data-lucide="moon"></i>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="badge"><i data-lucide="gavel"></i> اتفاقية قانونية إلكترونية ملزمة</span>
+    <h1>شروط <span class="gradient-text">الاستخدام</span></h1>
+    <p class="sub">الالتزامات والحقوق المتبادلة بينك وبين منصة تيكو كود، لضمان تجربة عادلة وآمنة للجميع، مع ضمانات قانونية قوية للشركة والمستخدم.</p>
+  </div>
+</section>
+
+<section class="legal-wrap">
+  <div class="container">
+    <div class="legal-card">
+      <div class="legal-meta-top"><i data-lucide="calendar"></i> آخر تحديث: 27 غشت 2026</div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="book-open"></i> 1. مقدمة وملكية المنصة</h2>
+        <p>هذه المنصة وجميع الخدمات المقدمة عبرها (بما في ذلك المحرر، أدوات التصدير، وقواعد البيانات) هي ملكية فكرية حصرية لشركة <strong>TicoArab</strong>، ويقع مقرها الرئيسي في مدينة <strong>تطوان، المملكة المغربية</strong>. باستخدامك للمنصة، تُقرّ بأنك قد قرأت، فهمت، ووافقت بشكل تام على جميع البنود الواردة أدناه.</p>
+        <p>تُعد هذه الشروط اتفاقاً قانونياً ملزماً بينك وبين الشركة، وتُشكل مع سياسة الخصوصية الاتفاقية الكاملة المنظمة لاستخدامك للمنصة.</p>
+        <p>لأي استفسار قانوني، تواصل معنا عبر: <span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span></p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="code-2"></i> 2. ترخيص الاستخدام</h2>
+        <p>المنصة هي برمجية مغلقة المصدر (Closed Source). يُمنع منعاً باتاً نسخ، تعديل، توزيع، بيع، تأجير، أو محاولة الهندسة العكسية، أو فك التشفير، أو استخراج أي جزء من الكود المصدري الخاص بالمنصة، واجهاتها، أو أنظمتها الداخلية.</p>
+        <p>يقتصر حق المستخدم حصراً على استخدام المنصة عبر واجهتها الرسومية وفقاً للغرض المصرح به (كتابة وتخزين أكواد HTML، CSS، JS وإدارة المشاريع).</p>
+        <p>يُمنع استخدام المنصة لأي غرض تجاري دون ترخيص كتابي مسبق من الشركة.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="user-plus"></i> 3. شروط إنشاء الحساب</h2>
+        <p>لإنشاء حساب على المنصة، يجب أن تستوفي الشروط التالية:</p>
+        <ul>
+          <li>أن تكون قد بلغت سن <strong>13 عاماً</strong> على الأقل. إذا كنت دون 18 عاماً، يجب أن تحصل على موافقة والديك أو ولي أمرك.</li>
+          <li>تقديم معلومات صحيحة ودقيقة ومحدثة عند التسجيل.</li>
+          <li>عدم استخدام بريد إلكتروني مزيف أو مؤقت.</li>
+          <li>عدم انتحال شخصية أي شخص آخر أو جهة أخرى.</li>
+          <li>عدم إنشاء حساب لأغراض غير مشروعة أو مخالفة للقوانين النافذة.</li>
+          <li>الالتزام بسياسة الحد الأقصى لإنشاء الحسابات الموضحة في البند (7) أدناه.</li>
+        </ul>
+        <p>تحتفظ الشركة بالحق في رفض إنشاء أي حساب أو تعليقه أو حذفه إذا ثبت مخالفته لهذه الشروط، دون إشعار مسبق ودون أي تعويض.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="hard-drive"></i> 4. إخلاء المسؤولية عن فقدان البيانات</h2>
+        <p>نقدم خدمات الاستضافة مجاناً، حيث يتم تخزين أكوادك ومشاريعك على قواعد بياناتنا. ونظراً لطبيعة الخدمات التقنية المجانية، فإننا لا نضمن استمرارية البيانات أو عدم فقدانها، ونُخلي مسؤوليتنا بشكل كامل عن أي فقدان، تلف، حذف، أو تسريب لأي مشروع أو كود.</p>
+        <div class="info-box warning">
+          <i data-lucide="alert-triangle"></i>
+          <div>
+            <span class="info-box-title">أنت المسؤول الوحيد عن الاحتفاظ بنسخ احتياطية خارجية لمشاريعك بشكل منتظم.</span>
+            <p>تُقرّ بأن الاعتماد على المنصة كوسيلة وحيدة للتخزين يتم على مسؤوليتك الشخصية الكاملة، وأن الشركة غير ملزمة بتعويضك عن أي خسارة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="smartphone"></i> 5. تصدير التطبيقات ومعالجة البيانات الخارجية</h2>
+        <p>عند استخدام ميزة "تصدير المشروع بصيغة APK"، فأنت توافق وتُقرّ بأن أكوادك وملفاتك تُنقل إلى خوادم خارجية تابعة لأطراف ثالثة بغرض المعالجة والتحويل.</p>
+        <p><strong>إخلاء مسؤولية إضافي:</strong> الشركة لا تتحمل أي مسؤولية عن أي اعتراض، تسريب، خطأ، أو توقف في عملية التصدير، أو عن أي ضرر يلحق ببياناتك أثناء وجودها على خوادم الطرف الثالث. الخدمة متاحة "كما هي" دون أي ضمانات.</p>
+        <p>لأي مشكلة تقنية أثناء التصدير، تواصل معنا عبر: <span class="email-badge"><i data-lucide="life-buoy"></i> support@ticoarab.com</span></p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="scale"></i> 6. حدود المسؤولية القانونية</h2>
+        <p><strong>حد أقصى للتعويض:</strong> في أي حال من الأحوال، لا تتجاوز المسؤولية الإجمالية للشركة تجاهك عن جميع المطالبات الناشئة عن استخدام المنصة مبلغ <strong>مئتي (200) درهم مغربي</strong>، أو المبلغ الذي دفعته فعلياً للشركة خلال الـ 12 شهراً السابقة، أيهما أقل.</p>
+        <p><strong>نفي المسؤولية عن الأضرار غير المباشرة:</strong> تحت أي ظرف، لا تكون الشركة أو موظفوها مسؤولين عن أي أضرار تبعية، عرضية، خاصة، عقابية، أو فقدان أرباح أو بيانات، ناتجة عن استخدامك للمنصة أو عدم قدرتك على استخدامها.</p>
+        <p><strong>الخدمة "كما هي":</strong> تُقدَّم المنصة وخدماتها "كما هي" (As-Is) و"كما هي متاحة" (As-Available)، دون أي ضمانات صريحة أو ضمنية، بما في ذلك ضمانات القابلية للتسويق أو الملاءمة لغرض معين.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="shield-alert"></i> 7. نظام الأمان التصاعدي وسياسة إنشاء الحسابات</h2>
+        <p>تطبق المنصة منظومة أمنية متقدمة لحماية المستخدمين والبنية التحتية، وتشمل الالتزامات التالية على المستخدم:</p>
+        <p><strong>أولاً: نظام الحماية التصاعدي لعمليات الدخول</strong></p>
+        <ul>
+          <li>يتم مراقبة جميع محاولات تسجيل الدخول، وفي حال تكرار المحاولات الفاشلة من نفس العنوان أو الشبكة، تُطبق قيود تصاعدية متدرجة الصرامة.</li>
+          <li>قد تصل هذه القيود إلى فرض حظر مؤقت على الحساب أو عنوان IP لفترات زمنية متفاوتة تتضاعف بشكل تصاعدي مع تكرار المخالفات.</li>
+          <li>في الحالات القصوى، قد يتم إدراج العنوان في <strong>قائمة سوداء مؤقتة</strong> لمدة تصل إلى <strong>48 ساعة</strong>، تمنع الوصول الكامل إلى المنصة.</li>
+          <li>لا يحق للمستخدم المطالبة بتعويضات نتيجة تطبيق هذه الأنظمة بحقه عند ثبوت مخالفته.</li>
+        </ul>
+        <p><strong>ثانياً: الحد الأقصى لإنشاء الحسابات</strong></p>
+        <ul>
+          <li>لا يُسمح بإنشاء أكثر من <strong>ثلاثة (3) حسابات</strong> من نفس عنوان IP خلال فترة <strong>24 ساعة</strong>.</li>
+          <li>يُمنع منعاً باتاً استخدام أي وسيلة للتحايل على هذا الحد (VPN، بروكسي، Tor، شبكات متغيرة، إلخ).</li>
+          <li>أي محاولة لإنشاء حسابات بطرق مخالفة قد تؤدي إلى <strong>حظر دائم</strong> لجميع الحسابات المرتبطة، وحظر عنوان IP، وإدراج البيانات في القائمة السوداء.</li>
+          <li>لا يحق للمستخدم المطالبة بأي تعويض أو استرجاع لأي بيانات نتيجة للحظر المطبق وفقاً لهذه السياسة.</li>
+        </ul>
+        <div class="info-box danger">
+          <i data-lucide="shield-x"></i>
+          <div>
+            <span class="info-box-title">تحذير قانوني:</span>
+            <p>محاولة التحايل على أنظمة الأمان تُعد مخالفة جسيمة تستوجب الحظر الفوري، وقد تتخذ الشركة إجراءات قانونية إضافية ضد المستخدم، بما في ذلك المطالبة بالتعويضات عن الأضرار الناتجة.</p>
+          </div>
+        </div>
+        <div class="info-box">
+          <i data-lucide="info"></i>
+          <div>
+            <span class="info-box-title">ملاحظة:</span>
+            <p>لا نكشف عن التفاصيل التقنية الكاملة لهذه الأنظمة أو الحدود الرقمية الدقيقة لأسباب أمنية، حرصاً على حماية المنصة وجميع مستخدميها.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="ban"></i> 8. سلوك المستخدم والمحتوى المحظور</h2>
+        <p>تلتزم باستخدام المنصة بطريقة قانونية وأخلاقية، ويُحظر عليك منعاً باتاً:</p>
+        <ul>
+          <li>تحميل أو إنشاء أو مشاركة أي أكواد أو محتوى ينتهك حقوق الملكية الفكرية للغير.</li>
+          <li>نشر أو تخزين برمجيات خبيثة (فيروسات، ديدان، أحصنة طروادة، برامج فدية، برامج تجسس).</li>
+          <li>محاولة اختراق المنصة أو خوادمها أو قواعد بياناتها أو حسابات المستخدمين الآخرين.</li>
+          <li>نشر محتوى يحرض على الكراهية، العنف، التمييز، أو يخالف القوانين المغربية والدولية.</li>
+          <li>انتحال شخصية الشركة أو أي من موظفيها أو المستخدمين.</li>
+          <li>استخدام المنصة لأنشطة غير قانونية كالاحتيال، غسيل الأموال، أو الاتجار غير المشروع.</li>
+          <li>القيام بأي نشاط يعطل أو يثقل البنية التحتية للمنصة (هجمات DDoS، الوصول الآلي المفرط، إلخ).</li>
+          <li>استخدام أدوات آلية (Bots, Scrapers) لاستخراج بيانات المنصة أو محتواها.</li>
+          <li>إعادة بيع الخدمة أو تقديمها كخدمة وسيطة للغير دون ترخيص كتابي.</li>
+        </ul>
+        <p>تحتفظ الشركة بالحق الكامل في اتخاذ الإجراءات القانونية المناسبة ضد أي مستخدم يثبت تورطه في هذه الأنشطة، بما في ذلك الإبلاغ للجهات الأمنية والقضائية المختصة والمطالبة بالتعويضات.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="shield-check"></i> 9. التزامات المستخدم وتعويض الشركة</h2>
+        <p>تلتزم باستخدام المنصة بطريقة قانونية، وتُقرّ بأنك المسؤول الوحيد عن:</p>
+        <ul>
+          <li>جميع الأكواد والمحتوى الذي تنشره أو تخزنه على المنصة.</li>
+          <li>الحفاظ على سرية كلمة المرور الخاصة بحسابك.</li>
+          <li>جميع الأنشطة التي تتم من خلال حسابك، سواء كنت على علم بها أم لا.</li>
+          <li>الامتثال لجميع القوانين المحلية والدولية النافذة.</li>
+        </ul>
+        <p>توافق على تعويض الشركة، وموظفيها، وشركائها عن أي خسائر أو أضرار أو تكاليف (بما في ذلك أتعاب المحاماة والمصاريف القضائية) تنشأ عن انتهاكك لأي من هذه الشروط، أو محتوى مشاريعك، أو أي نزاع مع أطراف ثالثة.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="copyright"></i> 10. الملكية الفكرية للمحتوى المنشور</h2>
+        <p><strong>ملكية المستخدم:</strong> تحتفظ بحقوق الملكية الكاملة للأكواد التي تكتبها، وتُمنح الشركة ترخيصاً محدوداً لتخزينها ومعالجتها وعرضها لك فقط، لأغراض تشغيل الخدمة.</p>
+        <p><strong>مسؤولية المحتوى:</strong> أنت المسؤول الوحيد عن أي انتهاك لحقوق الملكية الفكرية ينتج عن المحتوى الذي تنشره، وتتحمل كامل المسؤولية القانونية تجاه أي طرف ثالث متضرر.</p>
+        <p><strong>الإبلاغ عن الانتهاك:</strong> إذا كنت تعتقد أن محتوى منشوراً على المنصة ينتهك حقوق الملكية الفكرية الخاصة بك، يمكنك التواصل معنا عبر البريد <span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span>، وسنقوم بمراجعة الطلب واتخاذ الإجراءات المناسبة خلال مدة معقولة.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="file-pen"></i> 11. التعديل على الشروط وإنهاء الخدمة</h2>
+        <p>تحتفظ الشركة بالحق الكامل في تعديل، إضافة، أو حذف أي بند من هذه الشروط في أي وقت، بدون إشعار مسبق. يُعد استمرارك في استخدام المنصة بعد أي تعديل قبولاً صريحاً وملزماً للشروط الجديدة.</p>
+        <p>كما تحتفظ الشركة بالحق في:</p>
+        <ul>
+          <li>إنهاء أو تعليق وصولك إلى المنصة (كلياً أو جزئياً) في أي وقت، لأي سبب كان، دون مسؤولية تجاهك.</li>
+          <li>حذف أي مشروع أو محتوى يخالف هذه الشروط دون إشعار مسبق.</li>
+          <li>تعديل أو إيقاف أي ميزة من ميزات المنصة في أي وقت دون إشعار.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="gavel"></i> 12. القانون الواجب التطبيق والاختصاص القضائي</h2>
+        <p>تخضع هذه الشروط وتُفسر وفقاً لقوانين <strong>المملكة المغربية</strong>.</p>
+        <p>أي نزاع ينشأ عن هذه الشروط أو يتعلق بها يُحال إلى <strong>المحاكم المختصة في مدينة تطوان</strong>، وتتنازل بموجب هذا عن أي اعتراض على اختصاص تلك المحاكم.</p>
+        <p><strong>حل النزاعات بشكل فردي:</strong> يوافق المستخدم على حل أي نزاع بصفة فردية، ويتنازل عن حق الانضمام إلى أي دعوى جماعية ضد الشركة، وذلك في أقصى حدود ما يسمح به القانون المغربي.</p>
+        <p>في حال وجود أي نزاع مع مستخدمين من خارج المغرب، يبقى الاختصاص القضائي للمحاكم المغربية، ويُطبق القانون المغربي.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="clock"></i> 13. مدة التقادم والإشعارات</h2>
+        <p>تخضع مدة التقادم لرفع أي دعوى قانونية ضد الشركة للمهل الزمنية التي ينص عليها التشريع المغربي المعمول به.</p>
+        <p>أي إشعار قانوني يُرسل إلى الشركة يكون صحيحاً إذا تم إرساله عبر البريد الإلكتروني المسجل في المنصة <span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span>.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="layers"></i> 14. أحكام عامة</h2>
+        <ul>
+          <li><strong>قابلية الفصل:</strong> إذا تبيّن أن أي بند من بنود هذه الشروط غير قانوني أو غير قابل للتنفيذ، فإن باقي البنود تبقى سارية المفعول بالكامل.</li>
+          <li><strong>عدم التنازل:</strong> عدم ممارسة الشركة لأي حق من حقوقها المنصوص عليها في هذه الشروط لا يُعد تنازلاً عن هذا الحق.</li>
+          <li><strong>الاتفاقية الكاملة:</strong> تُشكل هذه الشروط مع سياسة الخصوصية الاتفاقية الكاملة بينك وبين الشركة، وتلغي أي اتفاقيات سابقة.</li>
+          <li><strong>الإحالة:</strong> لا يحق لك إحالة حقوقك أو التزاماتك بموجب هذه الشروط إلى أي طرف ثالث دون موافقة كتابية مسبقة من الشركة.</li>
+          <li><strong>القوة القاهرة:</strong> لا تتحمل الشركة أي مسؤولية عن أي تأخير أو فشل في الأداء ناتج عن أسباب خارجة عن إرادتها المعقولة (كوارث طبيعية، حروب، انقطاع الإنترنت، إجراءات حكومية، إلخ).</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="check-circle-2"></i> 15. إقرار نهائي بفهم المخاطر</h2>
+        <p>تُقرّ بأنك قد اطلعت على جميع بنود هذه الوثيقة وفهمتها، وتوافق على أن استخدامك للمنصة يتم على مسؤوليتك الشخصية الكاملة، وأن الشركة ليست ضامنة لاستمرارية الخدمة أو سلامتها، وأنك تقبل بجميع المخاطر المذكورة صراحةً أو ضمناً.</p>
+        <div class="info-box">
+          <i data-lucide="info"></i>
+          <div>
+            <span class="info-box-title">تنبيه أخير:</span>
+            <p>هذه الوثيقة تمثل اتفاقاً قانونياً ملزماً بينك وبين شركة TicoArab. إذا كنت لا توافق على أي بند، عليك التوقف فوراً عن استخدام المنصة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-section">
+        <h2><i data-lucide="mail"></i> 16. قنوات التواصل الرسمية</h2>
+        <p>لضمان وصول استفسارك إلى الفريق المناسب، نرجو استخدام البريد الإلكتروني المخصص لطبيعة طلبك:</p>
+        <ul>
+          <li><span class="email-badge"><i data-lucide="life-buoy"></i> support@ticoarab.com</span> — للمشاكل التقنية والتبليغ عن الأعطال.</li>
+          <li><span class="email-badge"><i data-lucide="code-2"></i> code@ticoarab.com</span> — للأسئلة والاستفسارات العامة حول المنصة.</li>
+          <li><span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span> — للمسائل القانونية وحقوق الملكية الفكرية.</li>
+        </ul>
+        <p>أي رسالة يتم إرسالها إلى بريد غير مخصص قد تتأخر معالجتها أو يتم تجاهلها، نرجو الالتزام بالتصنيف أعلاه.</p>
+      </div>
+
+      <div class="legal-footer-meta">
+        <span>&copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.</span>
+        <span class="meta-right"><i data-lucide="shield-check"></i> وثيقة قانونية إلكترونية ملزمة</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="simple-footer">
+  &copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.
+</footer>
+
+<script>
+(function() {
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      this.innerHTML = next === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+  }
+  var curTheme = document.documentElement.getAttribute('data-theme');
+  if (themeToggle && curTheme === 'dark') {
+    themeToggle.innerHTML = '<i data-lucide="sun"></i>';
+  }
+  if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>اختبار لوحة المشرف — تيكو كود</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:#0a1628;color:#eaf2fb;padding:20px;line-height:1.6;direction:rtl}
+.container{max-width:1000px;margin:0 auto}
+h1{font-size:1.6rem;margin-bottom:8px;color:#4dd4f0}
+.sub{color:#9ab0c8;margin-bottom:24px;font-size:.9rem}
+.card{background:#142237;border:1px solid #22374f;border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1rem;color:#4dd4f0;margin-bottom:12px}
+label{display:block;font-size:.82rem;font-weight:700;color:#9ab0c8;margin-bottom:6px;margin-top:10px}
+label:first-of-type{margin-top:0}
+input,textarea,select{width:100%;padding:10px 12px;background:#0a1628;border:1.5px solid #22374f;border-radius:9px;color:#eaf2fb;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#4dd4f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:linear-gradient(135deg,#0b3b5c,#00a8cc);color:#fff;border:none;padding:11px 18px;border-radius:9px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:12px;width:100%}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+button.success{background:linear-gradient(135deg,#1ed760,#17b854)}
+button.ghost{background:#22374f}
+.result{margin-top:12px;padding:12px;border-radius:9px;font-family:'Courier New',monospace;font-size:.78rem;white-space:pre-wrap;word-break:break-all;max-height:340px;overflow-y:auto;direction:ltr;text-align:left}
+.result.ok{background:rgba(30,215,96,.1);border:1px solid rgba(30,215,96,.3);color:#7ef0a4}
+.result.err{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#ff8a7a}
+.result.idle{background:#0a1628;border:1px solid #22374f;color:#7a90a8}
+.status-bar{background:#142237;border:1px solid #22374f;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.85rem}
+.status-bar strong{color:#4dd4f0}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+<div class="container">
+<h1>🔐 اختبار لوحة المشرف</h1>
+<p class="sub">تأكد أولاً من تسجيل الدخول بحساب مشرف (is_admin=1).</p>
+
+<div class="status-bar" id="statusBar">الحالة: <strong>جارٍ الفحص...</strong></div>
+
+<div class="card">
+<h2>1. فحص صلاحية المشرف</h2>
+<button onclick="testCheck()">GET /api/admin/check</button>
+<div class="result idle" id="r-check">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>2. نظرة عامة (Stats)</h2>
+<button onclick="testStats()">GET /api/admin/stats</button>
+<div class="result idle" id="r-stats">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>3. قائمة المستخدمين</h2>
+<div class="row">
+<div><label>بحث</label><input id="users-search" placeholder="اسم أو بريد"/></div>
+<div><label>فلتر</label>
+<select id="users-filter">
+<option value="all">الكل</option>
+<option value="online">متصلون</option>
+<option value="admins">مشرفون</option>
+<option value="banned">محظورون</option>
+<option value="new">جدد</option>
+<option value="inactive">غير نشطين</option>
+</select>
+</div>
+</div>
+<button onclick="testUsers()">GET /api/admin/users</button>
+<div class="result idle" id="r-users">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>4. تفاصيل مستخدم</h2>
+<label>ID المستخدم</label>
+<input id="ud-id" type="number" value="1"/>
+<button onclick="testUserDetails()">GET /api/admin/user-details</button>
+<div class="result idle" id="r-user-details">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>5. ترقية/إزالة مشرف</h2>
+<div class="row">
+<div><label>ID المستخدم</label><input id="ua-id" type="number" value="2"/></div>
+<div><label>الإجراء</label>
+<select id="ua-act">
+<option value="promote">ترقية</option>
+<option value="demote">إزالة</option>
+<option value="revoke_sessions">إبطال الجلسات</option>
+</select>
+</div>
+</div>
+<button onclick="testUserAction()">POST /api/admin/user-action</button>
+<div class="result idle" id="r-user-action">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>6. حظر مستخدم</h2>
+<label>ID المستخدم</label>
+<input id="ban-id" type="number" value="2"/>
+<label>السبب</label>
+<input id="ban-reason" value="اختبار الحظر"/>
+<label>المدة (ساعات، 0 = دائم)</label>
+<input id="ban-hours" type="number" value="24"/>
+<button class="danger" onclick="testBan()">POST /api/admin/ban (ban)</button>
+<div class="result idle" id="r-ban">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>7. رفع الحظر</h2>
+<label>ID المستخدم</label>
+<input id="unban-id" type="number" value="2"/>
+<button class="success" onclick="testUnban()">POST /api/admin/ban (unban)</button>
+<div class="result idle" id="r-unban">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>8. إرسال إشعار للجميع</h2>
+<label>العنوان</label>
+<input id="nf-title" value="اختبار إشعار"/>
+<label>النص</label>
+<textarea id="nf-body" rows="2">هذا إشعار تجريبي من لوحة المشرف.</textarea>
+<label>الأيقونة</label>
+<select id="nf-icon">
+<option value="bell">🔔 bell</option>
+<option value="info">ℹ️ info</option>
+<option value="megaphone">📢 megaphone</option>
+<option value="gift">🎁 gift</option>
+</select>
+<button onclick="testNotify()">POST /api/admin/notification-send</button>
+<div class="result idle" id="r-notify">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>9. قائمة الإشعارات المُرسلة</h2>
+<button onclick="testNotificationsList()">GET /api/admin/notifications</button>
+<div class="result idle" id="r-notif-list">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>10. المشاريع</h2>
+<button onclick="testProjects()">GET /api/admin/projects</button>
+<div class="result idle" id="r-projects">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>11. الأمان</h2>
+<button onclick="testSecurity()">GET /api/admin/security</button>
+<div class="result idle" id="r-security">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>12. التقارير</h2>
+<button onclick="testReports()">GET /api/admin/reports</button>
+<div class="result idle" id="r-reports">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>13. سجل الإجراءات</h2>
+<button onclick="testActionsLog()">GET /api/admin/actions-log</button>
+<div class="result idle" id="r-actions-log">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>🧹 أدوات</h2>
+<button class="ghost" onclick="clearAll()">مسح النتائج</button>
+</div>
+
+</div>
+
+<script>
+const API = window.location.origin + '/api';
+const $ = (id) => document.getElementById(id);
+
+function show(id, ok, data) {
+  const el = $('r-' + id);
+  el.className = 'result ' + (ok ? 'ok' : 'err');
+  el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+}
+function busy(id) { const el = $('r-' + id); el.className = 'result idle'; el.textContent = 'جارٍ...'; }
+
+async function call(method, path, body) {
+  const opts = { method, credentials: 'include', headers: { 'Accept': 'application/json' } };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const res = await fetch(API + path, opts);
+    const text = await res.text();
+    let json; try { json = JSON.parse(text); } catch { json = { raw: text }; }
+    return { ok: res.ok, status: res.status, data: json };
+  } catch (e) { return { ok: false, status: 0, data: { error: String(e) } }; }
+}
+
+async function updateStatus() {
+  const r = await call('GET', '/admin/check');
+  const el = $('statusBar');
+  if (r.ok && r.data.is_admin) {
+    el.innerHTML = 'الحالة: <strong style="color:#1ed760">✅ مشرف</strong> (ID: ' + r.data.user_id + ')';
+  } else {
+    el.innerHTML = 'الحالة: <strong style="color:#e74c3c">❌ غير مشرف</strong>';
+  }
+}
+updateStatus();
+
+async function testCheck() {
+  busy('check'); const r = await call('GET', '/admin/check'); show('check', r.ok && r.data.success, r.data);
+}
+async function testStats() {
+  busy('stats'); const r = await call('GET', '/admin/stats'); show('stats', r.ok && r.data.success, r.data);
+}
+async function testUsers() {
+  busy('users');
+  const p = new URLSearchParams();
+  const s = $('users-search').value.trim();
+  const f = $('users-filter').value;
+  if (s) p.set('search', s);
+  p.set('filter', f);
+  p.set('limit', '100');
+  const r = await call('GET', '/admin/users?' + p.toString());
+  show('users', r.ok && r.data.success, r.data);
+}
+async function testUserDetails() {
+  busy('user-details');
+  const id = $('ud-id').value;
+  const r = await call('GET', '/admin/user-details?id=' + id);
+  show('user-details', r.ok && r.data.success, r.data);
+}
+async function testUserAction() {
+  busy('user-action');
+  const r = await call('POST', '/admin/user-action', { id: parseInt($('ua-id').value, 10), act: $('ua-act').value });
+  show('user-action', r.ok && r.data.success, r.data);
+}
+async function testBan() {
+  busy('ban');
+  const r = await call('POST', '/admin/ban', {
+    action: 'ban',
+    user_id: parseInt($('ban-id').value, 10),
+    reason: $('ban-reason').value,
+    duration_hours: parseFloat($('ban-hours').value)
+  });
+  show('ban', r.ok && r.data.success, r.data);
+}
+async function testUnban() {
+  busy('unban');
+  const r = await call('POST', '/admin/ban', { action: 'unban', user_id: parseInt($('unban-id').value, 10) });
+  show('unban', r.ok && r.data.success, r.data);
+}
+async function testNotify() {
+  busy('notify');
+  const r = await call('POST', '/admin/notification-send', {
+    target: 'all',
+    title: $('nf-title').value,
+    body: $('nf-body').value,
+    icon: $('nf-icon').value
+  });
+  show('notify', r.ok && r.data.success, r.data);
+}
+async function testNotificationsList() {
+  busy('notif-list'); const r = await call('GET', '/admin/notifications'); show('notif-list', r.ok && r.data.success, r.data);
+}
+async function testProjects() {
+  busy('projects'); const r = await call('GET', '/admin/projects'); show('projects', r.ok && r.data.success, r.data);
+}
+async function testSecurity() {
+  busy('security'); const r = await call('GET', '/admin/security'); show('security', r.ok && r.data.success, r.data);
+}
+async function testReports() {
+  busy('reports'); const r = await call('GET', '/admin/reports'); show('reports', r.ok && r.data.success, r.data);
+}
+async function testActionsLog() {
+  busy('actions-log'); const r = await call('GET', '/admin/actions-log'); show('actions-log', r.ok && r.data.success, r.data);
+}
+function clearAll() {
+  document.querySelectorAll('.result').forEach(el => { el.className = 'result idle'; el.textContent = 'لم يُختبر'; });
+}
+</script>
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

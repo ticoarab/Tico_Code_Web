@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-plan="unknown">
+<head>
+<meta charset="UTF-8" />
+<script>
+(function(){
+  try {
+    var c = localStorage.getItem('tico_cached_plan');
+    if (c === 'guest' || c === 'free' || c === 'pro' || c === 'business') document.documentElement.setAttribute('data-plan', c);
+  } catch(e){}
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme', (t === 'dark' || t === 'light') ? t : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>الأسئلة الشائعة | تيكو كود — 167 سؤالاً وجواباً</title>
+<meta name="description" content="أكثر من 167 سؤالاً وجواباً حول منصة تيكو كود: المنصة، المحرر، المعاينة، الحفظ، التصدير، الإعدادات، المشاريع، الأجهزة، حلول المشاكل، والمزيد." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://tico-code-web.ticoarab.workers.dev/faq" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="/assets/js/smart-session.js" defer></script>
+<style>
+body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
+
+/* Simple header (same as privacy/terms/contact) */
+.simple-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: calc(56px + var(--safe-top)); padding-top: var(--safe-top); padding-left: calc(20px + var(--safe-left)); padding-right: calc(20px + var(--safe-right)); background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(190%); -webkit-backdrop-filter: blur(24px) saturate(190%); border-bottom: 1px solid var(--panel-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.simple-header .logo { display: flex; align-items: center; gap: 10px; }
+.simple-header .logo-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--gradient-main); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.simple-header .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+.simple-header .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.simple-header .logo-text .ar { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.simple-header .logo-text .en { font-size: 0.55rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1.2px; }
+.simple-header .actions { display: flex; align-items: center; gap: 8px; }
+.simple-header .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border); color: var(--text-dark); font-weight: 700; font-size: 0.82rem; transition: border-color .2s, color .2s; }
+.simple-header .back-link:hover { border-color: var(--secondary); color: var(--secondary); }
+.simple-header .back-link [data-lucide] { width: 14px; height: 14px; }
+.theme-toggle { width: 40px; height: 40px; border-radius: 50%; background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border); color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; transition: transform .2s, border-color .2s, color .2s; }
+.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary); transform: rotate(15deg); }
+.theme-toggle [data-lucide] { width: 18px; height: 18px; }
+
+/* Hero */
+.page-hero { padding: 44px 0 26px; background: var(--gradient-hero); border-bottom: 1px solid var(--panel-border); position: relative; overflow: hidden; }
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--glass-bg-strong); border: 1px solid var(--panel-border); padding: 7px 16px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 700; color: var(--secondary-dark); margin-bottom: 14px; }
+.page-hero .badge [data-lucide] { width: 14px; height: 14px; }
+.page-hero h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 900; color: var(--text-dark); letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px; }
+.page-hero h1 .gradient-text { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.page-hero .sub { color: var(--text-muted); font-size: 0.98rem; line-height: 1.8; max-width: 720px; }
+
+/* Sticky toolbar */
+.faq-toolbar { position: sticky; top: calc(56px + var(--safe-top)); z-index: 90; background: var(--glass-bg-strong); backdrop-filter: blur(24px) saturate(190%); -webkit-backdrop-filter: blur(24px) saturate(190%); border-bottom: 1px solid var(--panel-border); box-shadow: 0 4px 20px rgba(11,59,92,0.06); }
+.faq-toolbar-inner { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+.faq-search-box { position: relative; display: flex; align-items: center; flex: 0 0 260px; width: 260px; min-width: 0; }
+.faq-search-box input { width: 100%; height: 38px; padding: 0 38px 0 36px; border: 1.5px solid var(--panel-border); border-radius: var(--radius-pill); background: var(--panel-bg); color: var(--text-dark); font-family: var(--font); font-size: 0.86rem; outline: none; transition: border-color .15s, box-shadow .15s; }
+.faq-search-box input:focus { border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(0,168,204,0.15); }
+.faq-search-box input::placeholder { color: var(--text-muted); opacity: 0.7; font-size: 0.82rem; }
+.faq-search-box .faq-search-icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--secondary); pointer-events: none; display: flex; align-items: center; }
+.faq-search-box .faq-search-icon [data-lucide] { width: 15px; height: 15px; }
+.faq-search-clear { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--panel-bg-soft); border: 1px solid var(--panel-border); display: none; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; transition: background .15s, color .15s; }
+.faq-search-clear.show { display: inline-flex; }
+.faq-search-clear:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+.faq-search-clear [data-lucide] { width: 12px; height: 12px; }
+
+.faq-chips-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; position: relative; }
+.chips-nav { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color .15s, border-color .15s; }
+.chips-nav:hover:not(:disabled) { color: var(--secondary); border-color: var(--secondary); }
+.chips-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+.chips-nav [data-lucide] { width: 16px; height: 16px; }
+
+.faq-chips-scroll { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.faq-chips-scroll::-webkit-scrollbar { display: none; }
+.faq-chip { flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: var(--radius-pill); background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-muted); font-weight: 700; font-size: 0.76rem; cursor: pointer; transition: color .15s, border-color .15s; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-family: var(--font); }
+.faq-chip [data-lucide] { width: 13px; height: 13px; opacity: 0.85; flex-shrink: 0; }
+.faq-chip:hover { border-color: var(--secondary); color: var(--secondary); }
+.faq-chip.active { background: var(--gradient-main); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(11,59,92,0.24); }
+.faq-chip.active [data-lucide] { opacity: 1; color: #fff; }
+
+/* Main */
+.faq-main { padding: 32px 0 60px; }
+.faq-stats { display: flex; flex-wrap: wrap; gap: 16px; padding: 0 0 18px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; justify-content: space-between; border-bottom: 1px solid var(--panel-border); margin-bottom: 22px; }
+.faq-stats span { display: inline-flex; align-items: center; gap: 7px; }
+.faq-stats span [data-lucide] { width: 15px; height: 15px; color: var(--secondary); }
+.faq-stats strong { color: var(--text-dark); font-weight: 800; font-size: 0.94rem; }
+
+.faq-section-title { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin: 30px 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--panel-border); scroll-margin-top: 120px; }
+.faq-section-title:first-of-type { margin-top: 0; }
+.faq-section-title .st-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--gradient-main); color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(11,59,92,0.22); flex-shrink: 0; }
+.faq-section-title .st-icon [data-lucide] { width: 20px; height: 20px; }
+.faq-section-title .st-count { margin-right: auto; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: var(--panel-bg-soft); border: 1px solid var(--panel-border); padding: 3px 11px; border-radius: var(--radius-pill); }
+
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+.faq-item { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px; box-shadow: var(--glass-shadow); transition: border-color .15s, box-shadow .15s; overflow: hidden; }
+.faq-item:hover { border-color: rgba(0,168,204,0.35); }
+.faq-item[open] { border-color: rgba(0,168,204,0.5); box-shadow: 0 8px 24px rgba(0,168,204,0.12); }
+.faq-item summary { padding: 14px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; font-weight: 700; font-size: 0.92rem; color: var(--text-dark); user-select: none; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { display: none; }
+.faq-item summary .q-num { width: 30px; height: 30px; border-radius: 9px; background: var(--secondary-soft); color: var(--secondary-dark); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; flex-shrink: 0; font-feature-settings: "tnum"; }
+html[data-theme="dark"] .faq-item summary .q-num { color: var(--secondary); }
+.faq-item[open] summary .q-num { background: var(--gradient-main); color: #fff; box-shadow: 0 4px 10px rgba(11,59,92,0.25); }
+.faq-item summary .q-text { flex: 1; min-width: 0; line-height: 1.5; }
+.faq-item summary .q-toggle { width: 26px; height: 26px; border-radius: 50%; background: var(--panel-bg-soft); border: 1px solid var(--panel-border); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; transition: background .15s, color .15s, border-color .15s; }
+.faq-item summary .q-toggle [data-lucide] { width: 14px; height: 14px; transition: transform .2s; }
+.faq-item[open] summary .q-toggle { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+.faq-item[open] summary .q-toggle [data-lucide] { transform: rotate(180deg); }
+.faq-item .answer { padding: 0 18px 16px 18px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.9; animation: fadeSlide .3s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.faq-item .answer a { color: var(--secondary); font-weight: 700; border-bottom: 1px dashed var(--secondary); }
+.faq-item .answer a:hover { color: var(--primary); }
+.faq-item .answer strong { color: var(--primary); font-weight: 800; }
+html[data-theme="dark"] .faq-item .answer strong { color: var(--secondary); }
+.faq-item .answer ul { margin: 8px 0 8px 20px; padding-right: 14px; list-style: none; }
+.faq-item .answer ul li { position: relative; padding-right: 14px; margin-bottom: 5px; }
+.faq-item .answer ul li::before { content: ''; position: absolute; right: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--secondary); }
+
+.no-results { text-align: center; padding: 50px 20px; background: var(--panel-bg); border: 1px dashed var(--panel-border-strong); border-radius: var(--radius); display: none; }
+.no-results.show { display: block; }
+.no-results .nr-icon { width: 74px; height: 74px; border-radius: 22px; background: var(--secondary-soft); color: var(--secondary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.no-results .nr-icon [data-lucide] { width: 34px; height: 34px; }
+.no-results h3 { color: var(--text-dark); font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+.no-results p { color: var(--text-muted); font-size: 0.9rem; }
+
+.faq-final-cta { margin-top: 40px; padding: 36px 32px; border-radius: var(--radius-lg); background: var(--gradient-main); text-align: center; color: #fff; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(11,59,92,0.24); }
+.faq-final-cta h3 { font-size: 1.35rem; font-weight: 900; margin-bottom: 10px; }
+.faq-final-cta p { color: rgba(255,255,255,0.88); max-width: 560px; margin: 0 auto 20px; line-height: 1.8; font-size: 0.92rem; }
+.faq-final-cta .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.faq-final-cta a { padding: 11px 24px; border-radius: var(--radius-pill); background: #fff; color: var(--primary); font-weight: 800; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s, box-shadow .15s; box-shadow: 0 10px 26px rgba(0,0,0,0.18); }
+.faq-final-cta a.ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); box-shadow: none; }
+.faq-final-cta a:hover { transform: translateY(-2px); }
+
+.simple-footer { background: var(--primary-dark); color: rgba(255,255,255,0.7); padding: 20px; text-align: center; font-size: 0.82rem; }
+.simple-footer strong { color: #fff; }
+
+@media (max-width: 900px) {
+  .page-hero { padding: 32px 0 22px; }
+  .page-hero h1 { font-size: 1.7rem; }
+  .page-hero .sub { font-size: 0.9rem; }
+  .faq-toolbar-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0; }
+  .faq-search-box { flex: 1 1 auto; width: 100%; max-width: 100%; }
+  .faq-chips-wrap { width: 100%; gap: 4px; }
+  .chips-nav { width: 30px; height: 30px; }
+  .chips-nav [data-lucide] { width: 14px; height: 14px; }
+  .faq-main { padding: 22px 0 50px; }
+  .faq-stats { flex-direction: column; gap: 8px; padding-bottom: 14px; margin-bottom: 16px; font-size: 0.8rem; }
+  .faq-section-title { font-size: 1.05rem; margin: 24px 0 12px; gap: 10px; }
+  .faq-section-title .st-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .faq-section-title .st-icon [data-lucide] { width: 17px; height: 17px; }
+  .faq-section-title .st-count { font-size: 0.66rem; padding: 2px 8px; }
+  .faq-item summary { padding: 12px 14px; gap: 10px; font-size: 0.86rem; }
+  .faq-item summary .q-num { width: 26px; height: 26px; font-size: 0.68rem; border-radius: 7px; }
+  .faq-item summary .q-toggle { width: 24px; height: 24px; }
+  .faq-item .answer { padding: 0 14px 14px 14px; font-size: 0.84rem; }
+  .faq-final-cta { padding: 26px 20px; }
+  .faq-final-cta h3 { font-size: 1.15rem; }
+}
+@media (max-width: 480px) {
+  .page-hero h1 { font-size: 1.5rem; }
+  .simple-header .back-link span { display: none; }
+  .simple-header .back-link { padding: 8px; }
+}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+
+<header class="simple-header">
+  <a href="/" class="logo">
+    <span class="logo-icon"><img src="/assets/logo.png" alt="تيكو كود" /></span>
+    <div class="logo-text"><span class="ar">تيكو كود</span><span class="en">TICO CODE</span></div>
+  </a>
+  <div class="actions">
+    <a href="/" class="back-link"><i data-lucide="arrow-right"></i><span>الرئيسية</span></a>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر"><i data-lucide="moon"></i></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="badge"><i data-lucide="circle-help"></i> دليل المستخدم الشامل</span>
+    <h1>الأسئلة <span class="gradient-text">الشائعة</span></h1>
+    <p class="sub">أكثر من 167 سؤالاً وجواباً حول منصة تيكو كود: المنصة، المحرر، المعاينة، الحفظ، التصدير، الإعدادات، المشاريع، الأجهزة، وحلول المشاكل الشائعة.</p>
+  </div>
+</section>
+
+<div class="faq-toolbar" id="faqToolbar">
+  <div class="container">
+    <div class="faq-toolbar-inner">
+      <div class="faq-search-box">
+        <input type="text" id="faqSearchInput" placeholder="ابحث في الأسئلة الشائعة..." autocomplete="off" />
+        <span class="faq-search-icon"><i data-lucide="search"></i></span>
+        <button type="button" class="faq-search-clear" id="faqClearBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="faq-chips-wrap">
+        <button class="chips-nav" id="chipsPrev" type="button"><i data-lucide="chevron-right"></i></button>
+        <div class="faq-chips-scroll" id="faqChipsScroll">
+          <button class="faq-chip active" data-category="all"><i data-lucide="list"></i> الكل</button>
+          <button class="faq-chip" data-category="company"><i data-lucide="building-2"></i> المنصة</button>
+          <button class="faq-chip" data-category="start"><i data-lucide="rocket"></i> البدء</button>
+          <button class="faq-chip" data-category="editor"><i data-lucide="code-2"></i> المحرر</button>
+          <button class="faq-chip" data-category="preview"><i data-lucide="eye"></i> المعاينة</button>
+          <button class="faq-chip" data-category="save"><i data-lucide="save"></i> الحفظ</button>
+          <button class="faq-chip" data-category="export"><i data-lucide="package"></i> التصدير</button>
+          <button class="faq-chip" data-category="settings"><i data-lucide="settings"></i> الإعدادات</button>
+          <button class="faq-chip" data-category="projects"><i data-lucide="folder-open"></i> المشاريع</button>
+          <button class="faq-chip" data-category="device"><i data-lucide="smartphone"></i> الأجهزة</button>
+          <button class="faq-chip" data-category="problems"><i data-lucide="alert-triangle"></i> المشاكل</button>
+          <button class="faq-chip" data-category="advanced"><i data-lucide="sparkles"></i> متقدم</button>
+        </div>
+        <button class="chips-nav" id="chipsNext" type="button"><i data-lucide="chevron-left"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="faq-main">
+  <div class="container">
+
+    <div class="faq-stats">
+      <span><i data-lucide="circle-help"></i> <strong id="totalQuestions">167</strong> سؤالاً شائعاً</span>
+      <span><i data-lucide="layers"></i> <strong id="visibleQuestions">167</strong> ظاهر حالياً</span>
+      <span><i data-lucide="clock"></i> آخر تحديث: أكتوبر 2026</span>
+    </div>
+
+    <div id="faqContainer">
+
+    <h2 class="faq-section-title" id="cat-company" data-section="company"><span class="st-icon"><i data-lucide="building-2"></i></span> المنصة والشركة المطورة<span class="st-count">52 سؤالاً</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="company"><summary><span class="q-num">1</span><span class="q-text">ما هي منصة تيكو كود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">منصة تطوير سحابية عربية متكاملة، تمنحك بيئة برمجة كاملة داخل المتصفح لكتابة أكواد <strong>HTML</strong> و<strong>CSS</strong> و<strong>JavaScript</strong>، مع معاينة حية، حفظ تلقائي، وتصدير المشاريع بصيغ متعددة (HTML، .ticocode، APK) دون الحاجة لتثبيت أي برنامج على جهازك.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">2</span><span class="q-text">من هي الشركة المطورة لمنصة تيكو كود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المنصة من تطوير وإدارة شركة <strong>تيكو عرب (TicoArab)</strong>، وهي شركة تقنية متخصصة في تطوير الحلول البرمجية السحابية. الموقع الرسمي: <a href="https://ticoarab.com" target="_blank" rel="noopener">ticoarab.com</a>. للاستفسارات العامة: <strong>code@ticoarab.com</strong>.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">3</span><span class="q-text">ما هو تاريخ تأسيس المنصة رسمياً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تم تأسيس منصة تيكو كود رسمياً بتاريخ <strong>1 أكتوبر 2026</strong>. ومنذ ذلك التاريخ، تواصل الشركة تطوير المنصة وإضافة ميزات جديدة بشكل دوري.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">4</span><span class="q-text">أين يقع المقر الرئيسي لشركة تيكو عرب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يقع المقر الرئيسي للشركة في <strong>المملكة المغربية، مدينة تطوان</strong>. جميع العمليات الإدارية والقانونية تدار من هذا المقر.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">5</span><span class="q-text">ما هي رؤية شركة تيكو عرب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تتمثل رؤية الشركة في تمكين المبرمجين العرب من بناء مشاريعهم البرمجية بسهولة تامة من أي جهاز، وإزالة جميع الحواجز التقنية (التثبيت، الإعدادات المعقدة، البيئات المختلفة) لتوفير بيئة تطوير سحابية موحدة واحترافية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">6</span><span class="q-text">ما هي رسالة الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">رسالة الشركة هي تقديم أدوات برمجية عربية عالية الجودة، مجانية وسهلة الاستخدام، تساهم في تنمية المواهب التقنية العربية ودعم رواد الأعمال والمطورين الشباب.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">7</span><span class="q-text">ما هي القيم الأساسية التي تتبناها الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer"><ul><li><strong>الجودة:</strong> تقديم أدوات موثوقة ومستقرة.</li><li><strong>البساطة:</strong> واجهات سهلة لجميع المستويات.</li><li><strong>الشفافية:</strong> وضوح تام في السياسات والشروط.</li><li><strong>الأمان:</strong> حماية بيانات المستخدمين بأعلى المعايير.</li><li><strong>الابتكار:</strong> مواكبة أحدث التقنيات.</li></ul></div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">8</span><span class="q-text">هل منصة تيكو كود مفتوحة المصدر؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا، منصة تيكو كود هي <strong>برمجية مغلقة المصدر (Closed Source)</strong>. جميع حقوق الملكية الفكرية المتعلقة بتصميم المنصة، واجهاتها، برمجياتها الأساسية، وشفراتها المصدرية هي ملكية حصرية لشركة <strong>TicoArab</strong>. يُمنع نسخها، تعديلها، توزيعها، أو محاولة هندستها عكسياً.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">9</span><span class="q-text">هل الأكواد التي أكتبها على المنصة ملكي أم ملك الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">أنت تحتفظ بحقوق الملكية الكاملة للأكواد التي تكتبها (HTML، CSS، JS)، ولديك الحق في تعديلها، حذفها، أو تصديرها في أي وقت. الشركة تحصل فقط على ترخيص محدود لتخزينها ومعالجتها وعرضها لك لأغراض تشغيل الخدمة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">10</span><span class="q-text">هل يمكنني استخدام المنصة لأغراض تجارية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يمكنك استخدام المنصة لتطوير مشاريعك التجارية، ولكن يُمنع إعادة بيع الخدمة نفسها أو تقديمها كخدمة وسيطة للغير دون ترخيص كتابي مسبق من الشركة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">11</span><span class="q-text">هل المنصة مجانية بالكامل؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، جميع الميزات الأساسية للمنصة متاحة مجاناً بالكامل: إنشاء المشاريع، المحرر، المعاينة، الحفظ التلقائي، والتصدير بصيغ HTML و .ticocode و APK. توجد أيضاً خطط مدفوعة (Pro بـ $2/شهر، Business للفرق) بميزات إضافية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">12</span><span class="q-text">هل هناك خطط مدفوعة أو ميزات احترافية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، توجد خطتان مدفوعتان: <strong>Pro</strong> بـ $2/شهر أو $20/سنة (100 مشروع، بناءات APK/EXE غير محدودة، بدون علامة مائية، تطبيقات تعمل بدون إنترنت)، و<strong>Business</strong> بسعر مخصص للفرق والشركات (مشاريع غير محدودة، SSO، SLA، مدير حساب).</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">13</span><span class="q-text">ما هي التقنيات المستخدمة في بناء المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تعتمد المنصة على تقنيات ويب حديثة مثل Cloudflare Workers، D1، KV، Hono.js، TypeScript، وتعمل بالكامل في المتصفح دون الحاجة لتثبيت أي مكونات. لا تكشف الشركة عن التفاصيل التقنية الداخلية الكاملة لأسباب أمنية وتنافسية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">14</span><span class="q-text">ما هو نموذج عمل المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المنصة تقدم خطة مجانية دائمة، مع خطط مدفوعة (Pro و Business) للمستخدمين الذين يحتاجون ميزات إضافية. تُطور المنصة بالكامل من قبل شركة تيكو عرب.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">15</span><span class="q-text">ما هي اللغات المدعومة في واجهة المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الواجهة حالياً باللغة <strong>العربية</strong> بالكامل (RTL)، مع دعم كامل للغة الإنجليزية في الأكواد البرمجية. لا توجد خطط معلنة لإضافة لغات أخرى حالياً.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">16</span><span class="q-text">ما هي القنوات الرسمية للتواصل مع الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer"><ul><li><strong>support@ticoarab.com</strong> — للمشاكل التقنية والتبليغ عن الأعطال.</li><li><strong>code@ticoarab.com</strong> — للأسئلة والاستفسارات العامة.</li><li><strong>legal@ticoarab.com</strong> — للمسائل القانونية.</li></ul>أي رسالة تُرسل إلى بريد غير مخصص قد تتأخر معالجتها.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">17</span><span class="q-text">هل هناك مجتمع أو منتدى رسمي للمنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حالياً لا يوجد منتدى رسمي مستقل. يمكنك متابعة المنصة عبر القنوات الرسمية على منصات التواصل الاجتماعي (يوتيوب، إنستغرام، فيسبوك، إكس، تيك توك، لينكد إن، جيت هاب، واتساب).</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">18</span><span class="q-text">هل توفر الشركة محتوى تعليمياً أو دورات؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تنشر الشركة محتوى تعليمياً عبر قناتها الرسمية على يوتيوب <strong>@ticoarab</strong>. كما يوفر <a href="/help">دليل المساعدة</a> شروحات تفصيلية لجميع ميزات المنصة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">19</span><span class="q-text">هل يمكنني المساهمة في تطوير المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">بما أن المنصة مغلقة المصدر، لا يمكن المساهمة في الكود المصدري مباشرة. لكن يمكنك المساهمة عبر اقتراح الميزات والأفكار عبر <strong>code@ticoarab.com</strong>، أو الإبلاغ عن المشاكل عبر <strong>support@ticoarab.com</strong>.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">20</span><span class="q-text">كيف يتم الإبلاغ عن ثغرة أمنية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يُرجى التواصل فوراً عبر <strong>support@ticoarab.com</strong> مع وصف تفصيلي للثغرة. تُعامل جميع التقارير بسرية تامة، وتُقدّر الشركة جهود من يساهم في حماية المنصة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">21</span><span class="q-text">كيف أقترح ميزة جديدة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">أرسل اقتراحك إلى <strong>code@ticoarab.com</strong> مع وصف واضح للفكرة وفائدتها. تتم مراجعة جميع الاقتراحات، وقد تُدرج بعضها في الإصدارات القادمة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">22</span><span class="q-text">كيف أبلغ عن خطأ أو مشكلة تقنية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تواصل مع <strong>support@ticoarab.com</strong> مع وصف المشكلة، والخطوات لتكرارها، ولقطات شاشة إن أمكن. هذا يساعد الفريق التقني على حلها بسرعة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">23</span><span class="q-text">ما هو الإصدار الحالي من المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الإصدار الحالي هو <strong>v0.2</strong>. يظهر رقم الإصدار في تذييل الصفحة الرئيسية وأسفل جميع الصفحات.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">24</span><span class="q-text">هل هناك خارطة طريق معلنة للإصدارات القادمة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">بعض الميزات المعلنة قيد التطوير وتشمل: تصدير مشاريع كتطبيقات <strong>EXE</strong> لويندوز، تحسينات إضافية على المحرر، وميزات تعاونية. يتم الإعلان عن كل جديد عبر القنوات الرسمية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">25</span><span class="q-text">هل المنصة مسجلة رسمياً كشركة في المغرب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، شركة TicoArab مسجلة رسمياً في المملكة المغربية، وجميع وثائقها القانونية موثقة، وتخضع للقوانين المغربية النافذة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">26</span><span class="q-text">أين يمكنني الاطلاع على الوثائق القانونية الرسمية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الوثائق القانونية الرسمية متاحة على المنصة عبر الروابط: <a href="/privacy">سياسة الخصوصية</a> و <a href="/terms">شروط الاستخدام</a>.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">27</span><span class="q-text">ما هي اللغة الرسمية للشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اللغة العربية هي اللغة الرسمية للشركة، مع استخدام الإنجليزية في الأكواد والتقنيات. جميع المراسلات الرسمية تتم بالعربية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">28</span><span class="q-text">هل هناك فروع أخرى للشركة خارج المغرب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حالياً، المقر الرئيسي الوحيد للشركة موجود في تطوان، المملكة المغربية. لا توجد فروع أخرى معلنة حتى الآن.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">29</span><span class="q-text">هل للشركة شركاء أو متعاونون؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تتعامل الشركة مع مزودي خدمات خارجيين لبعض العمليات التقنية (مثل معالجة تصدير APK). لا توجد شراكات تجارية معلنة أخرى.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">30</span><span class="q-text">هل حصلت المنصة على جوائز أو شهادات؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا توجد جوائز معلنة حتى الآن. المنصة حديثة التأسيس، ويتم التركيز حالياً على تطوير الميزات وتحسين تجربة المستخدم.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">31</span><span class="q-text">كيف يتم تطوير المنصة وإدارة الإصدارات؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يتم تطوير المنصة داخلياً من قبل فريق الشركة، مع دورة تطوير مستمرة. تُطلق التحديثات بشكل دوري، ويتم الإعلان عنها عبر القنوات الرسمية.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">32</span><span class="q-text">هل يمكنني العمل لدى الشركة أو التطوع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">للاستفسار عن فرص العمل أو التطوع، تواصل مع <strong>code@ticoarab.com</strong>. تُعلن الشركة عن الوظائف المتاحة عبر قنواتها الرسمية عند توفرها.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">33</span><span class="q-text">ما الذي يميز منصة تيكو كود عن المنصات المشابهة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer"><ul><li>واجهة عربية بالكامل (RTL) مصممة بعناية.</li><li>دعم كامل لتصدير APK مباشرة من المتصفح.</li><li>حفظ تلقائي قابل للتخصيص.</li><li>معاينة حية داخل بيئة معزولة آمنة.</li><li>مجانية بالكامل دون قيود (للخطة المجانية).</li></ul></div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">34</span><span class="q-text">هل هناك خطة لنشر المنصة كمصدر مفتوح مستقبلاً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا توجد خطط معلنة لجعل المنصة مفتوحة المصدر. القرار يعود للشركة، وسيتم الإعلان عنه رسمياً إن حدث.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">35</span><span class="q-text">ما هي السياسة المتبعة بخصوص استخدام الذكاء الاصطناعي في المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المنصة لا تستخدم الذكاء الاصطناعي في الوقت الحالي. جميع الميزات تعتمد على تقنيات برمجية تقليدية. قد تُضاف ميزات ذكية مستقبلاً وسيتم الإعلان عنها.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">36</span><span class="q-text">هل الشركة تقدم خدمات تطوير مخصصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا تقدم الشركة حالياً خدمات تطوير مخصصة للعملاء. تركيزها ينصب على تطوير وتحسين منصة تيكو كود نفسها.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">37</span><span class="q-text">هل يمكنني الاستثمار في الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الشركة لا تفتح باب الاستثمار حالياً. لأي استفسار تجاري رسمي، تواصل مع <strong>code@ticoarab.com</strong>.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">38</span><span class="q-text">هل هناك إمكانية للشراكة الإعلانية أو التسويقية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لأي فرصة شراكة أو تعاون إعلاني، تواصل مع <strong>code@ticoarab.com</strong> مع تفاصيل العرض. تتم مراجعة جميع الطلبات.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">39</span><span class="q-text">كيف أتحقق من صحة التواصل من الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">جميع المراسلات الرسمية تُرسل من نطاق <strong>@ticoarab.com</strong> فقط. أي بريد من نطاق آخر يدّعي أنه من الشركة هو بريد مزيف ولا يجب الوثوق به.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">40</span><span class="q-text">ما هو الرقم القانوني للشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المعلومات القانونية الكاملة للشركة متاحة عند الطلب الرسمي عبر <strong>legal@ticoarab.com</strong>، وتُقدَّم للجهات المختصة فقط.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">41</span><span class="q-text">هل المنصة متاحة لجميع الدول؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، المنصة متاحة عالمياً لجميع المستخدمين. لكن بعض الميزات (مثل تصدير APK) قد تخضع لقيود قانونية في بعض الدول.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">42</span><span class="q-text">هل الشركة تلتزم بقوانين حماية البيانات المغربية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تلتزم الشركة بالقانون المغربي <strong>09-08</strong> المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، وبجميع القوانين ذات الصلة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">43</span><span class="q-text">ما هي الجهة الرقابية المختصة بشكاوى الخصوصية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يحق لك تقديم شكوى إلى <strong>اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP)</strong> بالمغرب إذا كنت ترى أن حقوقك في الخصوصية قد انتهكت.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">44</span><span class="q-text">هل المنصة تطبق معايير الوصول (Accessibility)؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، المنصة مصممة مع مراعاة معايير الوصول الأساسية: تباين ألوان مناسب، حجم خطوط قابل للتخصيص، دعم لوحة المفاتيح، ودعم تقليل الحركة (prefers-reduced-motion).</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">45</span><span class="q-text">ما هي سياسة الشركة تجاه المحتوى المخالف؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تحتفظ الشركة بالحق في حذف أي مشروع أو محتوى يخالف الشروط وسياسة الاستخدام دون إشعار مسبق. يشمل ذلك المحتوى الذي ينتهك حقوق الملكية الفكرية، أو ينشر برمجيات خبيثة، أو يحرض على الكراهية والعنف.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">46</span><span class="q-text">هل المنصة تتبع سياسة خصوصية صارمة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تلتزم الشركة بأعلى معايير تقليل البيانات: لا نجمع سوى المعلومات الضرورية لتشغيل الخدمة، ولا نبيع بياناتك لأي طرف ثالث. التفاصيل الكاملة في <a href="/privacy">سياسة الخصوصية</a>.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">47</span><span class="q-text">كيف يتم التعامل مع البيانات عند حذف الحساب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">عند حذف حسابك، تُحذف جميع مشاريعك وبياناتك نهائياً بشكل لا رجعة فيه. نحتفظ ببعض السجلات لمدة لا تتجاوز 12 شهراً لأغراض قانونية وأمنية فقط.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">48</span><span class="q-text">ما هي مدة الاحتفاظ بالسجلات الأمنية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تُحذف السجلات الأمنية (محاولات الدخول، الحظر المؤقت) تلقائياً بعد <strong>7 أيام</strong> من انتهاء صلاحيتها، إلا إذا تطلب القانون الاحتفاظ بها لمدة أطول.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">49</span><span class="q-text">هل توجد نسخ احتياطية دورية للبيانات؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تقوم الشركة بإجراء نسخ احتياطية دورية للبيانات لأغراض الاستعادة في حالات الطوارئ. لكن المستخدم مسؤول دائماً عن الاحتفاظ بنسخ احتياطية شخصية لمشاريعه المهمة.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">50</span><span class="q-text">ما هو المبلغ الأقصى للتعويض في حال وجود نزاع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">وفقاً لشروط الاستخدام، لا تتجاوز المسؤولية الإجمالية للشركة تجاهك عن جميع المطالبات مبلغ <strong>مئتي (200) درهم مغربي</strong>، أو المبلغ الذي دفعته فعلياً للشركة خلال الـ 12 شهراً السابقة، أيهما أقل.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">51</span><span class="q-text">ما هي مدة التقادم لرفع دعوى ضد الشركة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">وفقاً للشروط، يجب رفع أي دعوى قانونية ضد الشركة خلال <strong>ستة (6) أشهر</strong> من تاريخ نشوء سبب الدعوى، وإلا تُسقط حقك في المطالبة نهائياً.</div></details>
+    <details class="faq-item" data-category="company"><summary><span class="q-num">52</span><span class="q-text">هل يمكنني الاعتراض على تطبيق أنظمة الأمان عليّ؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تطبيق أنظمة الأمان (الحظر المؤقت، القائمة السوداء، حدود التسجيل) هو إجراء مشروع لحماية المنصة وجميع المستخدمين. لا يحق لك الاعتراض عليه أو المطالبة بتعويضات نتيجة تطبيقه عند ثبوت المخالفة.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-start" data-section="start"><span class="st-icon"><i data-lucide="rocket"></i></span> البدء والحساب<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="start"><summary><span class="q-num">53</span><span class="q-text">كيف أنشئ حساباً في منصة تيكو كود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">انتقل إلى صفحة إنشاء حساب، أدخل اسم المستخدم والبريد الإلكتروني وكلمة المرور، ثم وافق على شروط الاستخدام وسياسة الخصوصية واضغط "إنشاء الحساب".</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">54</span><span class="q-text">ما هي البيانات المطلوبة لإنشاء حساب؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اسم المستخدم (بين 3 و 30 حرفاً بدون رموز)، بريد إلكتروني صحيح، كلمة مرور لا تقل عن 8 أحرف، والموافقة على الشروط وسياسة الخصوصية.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">55</span><span class="q-text">هل يمكنني استخدام المنصة بدون تسجيل؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا، يتطلب استخدام المحرر وإنشاء المشاريع وجود حساب مسجّل الدخول.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">56</span><span class="q-text">كيف أستعيد كلمة المرور إذا نسيتها؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تواصل مع فريق الدعم الفني عبر البريد <strong>support@ticoarab.com</strong> لإعادة تعيين كلمة المرور. للحالات الأمنية الحساسة تواصل مع <strong>legal@ticoarab.com</strong>.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">57</span><span class="q-text">ما هو الحد الأقصى لعدد الحسابات لكل IP؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">3 حسابات كحد أقصى لكل عنوان IP خلال 24 ساعة، لحماية المنصة من الاستخدام الآلي.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">58</span><span class="q-text">هل يمكنني تغيير اسم المستخدم لاحقاً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من صفحة الإعدادات > قسم الحساب > زر تغيير بجانب اسم المستخدم. يجب إدخال كلمة المرور الحالية للتأكيد.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">59</span><span class="q-text">هل يمكنني تغيير بريد التسجيل؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من الإعدادات > قسم الحساب > زر تغيير بجانب البريد الإلكتروني.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">60</span><span class="q-text">كيف أحذف حسابي نهائياً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > حذف الحساب، أكد بكلمة المرور واكتب كلمة DELETE. سيتم حذف جميع مشاريعك وملفاتك بشكل لا رجعة فيه.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">61</span><span class="q-text">ما معنى رسالة "تم تجاوز الحد الأقصى للتسجيل"؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تعني أنك أنشأت 3 حسابات خلال 24 ساعة من نفس IP. انتظر انتهاء المدة لإنشاء حساب جديد.</div></details>
+    <details class="faq-item" data-category="start"><summary><span class="q-num">62</span><span class="q-text">لماذا يتم حظري من تسجيل الدخول مؤقتاً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">بعد 5 محاولات دخول فاشلة، يتم حظرك مؤقتاً بفترة تتضاعف مع كل تكرار. الحد الأقصى 7 مستويات ثم القائمة السوداء 48 ساعة.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-editor" data-section="editor"><span class="st-icon"><i data-lucide="code-2"></i></span> المحرر<span class="st-count">15 سؤالاً</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">63</span><span class="q-text">ما هي لغات البرمجة المدعومة في المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المنصة تدعم ثلاث لغات أساسية: HTML5 لبناء الهيكل، CSS3 للتنسيق، و JavaScript (ES6+) للتفاعل الديناميكي.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">64</span><span class="q-text">هل يدعم المحرر HTML5؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يدعم المحرر كامل معايير HTML5 مع الإكمال التلقائي للوسوم والخصائص والتحقق الفوري من الأخطاء.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">65</span><span class="q-text">هل يدعم المحرر CSS3؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يدعم جميع خصائص CSS3 الحديثة بما فيها Flexbox و Grid و Animations و Transitions، مع إكمال تلقائي للخصائص والقيم.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">66</span><span class="q-text">هل يدعم JavaScript ES6+؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يدعم جميع ميزات JavaScript الحديثة: Arrow Functions، async/await، Promises، Classes، Destructuring، Template Literals، وغيرها.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">67</span><span class="q-text">كيف أفتح ملفاً في المحرر؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الشريط الجانبي للملفات، اضغط على اسم الملف المراد فتحه وسيُحمَّل فوراً في المحرر.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">68</span><span class="q-text">كم عدد الملفات التي يمكن أن يحتويها المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا يوجد حد أقصى صارم، لكن كل مشروع جديد يأتي بثلاثة ملفات افتراضية: index.html، style.css، script.js.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">69</span><span class="q-text">ما هي أسماء الملفات المدعومة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الأسماء الأساسية هي: index.html للهيكل، style.css للتنسيق، و script.js للسلوك. يمكنك إضافة ملفات أخرى بإمتدادات مختلفة.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">70</span><span class="q-text">كيف أنشئ ملفاً جديداً في المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حالياً يتم إنشاء الملفات الثلاثة الأساسية تلقائياً عند إنشاء المشروع. لإضافة ملفات إضافية استخدم ملف index.html لاستدعائها.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">71</span><span class="q-text">كيف أحذف ملفاً من المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا يمكن حذف الملفات الأساسية، لكن يمكنك إفراغ محتواها من زر "إفراغ" في شريط معلومات الملف.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">72</span><span class="q-text">ما هو الفرق بين index.html و style.css و script.js؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">index.html يحتوي هيكل الصفحة والعناصر، style.css يحتوي التنسيق المرئي والألوان، script.js يحتوي السلوك الديناميكي والتفاعلات.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">73</span><span class="q-text">ما هي اختصارات لوحة المفاتيح المتوفرة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">Ctrl+S للحفظ، Ctrl+F للبحث، Ctrl+H للاستبدال، Ctrl+Z للتراجع، Ctrl+Y للإعادة، Ctrl+C/V/X للنسخ واللصق والقص، Ctrl+Space للإكمال التلقائي.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">74</span><span class="q-text">كيف أفعل الإكمال التلقائي للكود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الإكمال التلقائي مفعّل افتراضياً أثناء الكتابة، ويمكن استدعاؤه يدوياً بضغط Ctrl+Space.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">75</span><span class="q-text">كيف أستخدم البحث والاستبدال؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من شريط الأدوات العلوي اضغط على زر البحث (Ctrl+F) للبحث فقط، أو زر الاستبدال (Ctrl+H) لاستبدال النصوص.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">76</span><span class="q-text">كيف أستخدم زر إفراغ الملف؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">افتح الملف، ثم اضغط زر "إفراغ" في شريط معلومات الملف أعلى المحرر، وأكّد العملية.</div></details>
+    <details class="faq-item" data-category="editor"><summary><span class="q-num">77</span><span class="q-text">لماذا لا يظهر الإكمال التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من أن الملف من نوع HTML/CSS/JS وأن اللوحة "الإكمال التلقائي" مفعّلة، ثم أعد تحميل الصفحة. قد يكون الاتصال بالإنترنت ضعيفاً. لأي مشكلة تقنية تواصل: <strong>support@ticoarab.com</strong></div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-preview" data-section="preview"><span class="st-icon"><i data-lucide="eye"></i></span> المعاينة<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">78</span><span class="q-text">كيف تعمل المعاينة الحية؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تُدمج أكواد HTML و CSS و JavaScript في مستند HTML واحد، ثم يُعرض داخل iframe معزول آمن دون التأثير على المنصة.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">79</span><span class="q-text">لماذا لا تتحدث المعاينة تلقائياً عند الكتابة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لتوفير الأداء ومنع إعادة تحميل المشروع مع كل ضغطة زر، يجب تحديثها يدوياً أو عند الطلب.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">80</span><span class="q-text">كيف أحدث المعاينة يدوياً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط على زر "تحديث" في شريط المعاينة أعلى النافذة.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">81</span><span class="q-text">هل يمكنني فتح المعاينة في تبويب جديد؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من زر "تبويب" في شريط أدوات المعاينة، سيُفتح المشروع في تبويب منفصل بحجم كامل.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">82</span><span class="q-text">كيف أختبر مشروعي على حجم هاتف محمول؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">فعّل وضع "ملء" للمعاينة، ثم اختر "محمول" (375×667) من شريط الأجهزة أعلى المعاينة.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">83</span><span class="q-text">كيف أختبر مشروعي على حجم تابلت؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">فعّل وضع "ملء" للمعاينة، ثم اختر "لوحي" (768×1024) من شريط الأجهزة.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">84</span><span class="q-text">ما هو الحجم المخصص للمعاينة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">ميزة تسمح لك بتحديد عرض وارتفاع مخصص بالبكسل لاختبار تصميمك على أي مقاس تريده.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">85</span><span class="q-text">ما هي حدود حجم المعاينة المخصص؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">العرض والارتفاع بين 100 بكسل و 3000 بكسل.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">86</span><span class="q-text">لماذا لا تعمل بعض الميزات في المعاينة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المعاينة تعمل في iframe معزول بأمان، لذا بعض الميزات مثل الوصول إلى window.parent أو فتح ملفات محلية معطّلة لأسباب أمنية.</div></details>
+    <details class="faq-item" data-category="preview"><summary><span class="q-num">87</span><span class="q-text">كيف أرى أخطاء JavaScript في مشروعي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">افتح لوحة الطرفية (Console) من زر "الطرفية" في شريط أدوات المعاينة. ستُعرض جميع الأخطاء والرسائل.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-save" data-section="save"><span class="st-icon"><i data-lucide="save"></i></span> الحفظ التلقائي<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="save"><summary><span class="q-num">88</span><span class="q-text">كيف يعمل الحفظ التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يقوم بحفظ الملفات المعدلة تلقائياً كل فترة زمنية محددة يمكنك ضبطها من الإعدادات (افتراضياً 60 ثانية).</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">89</span><span class="q-text">ما هو مؤقت الحفظ؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المدة الزمنية بين كل عملية حفظ تلقائي، ويمكن ضبطها من 5 ثوانٍ حتى ساعتين.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">90</span><span class="q-text">كيف أغير فترة الحفظ التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > قسم الحفظ التلقائي > مؤقت الحفظ، اختر المدة المناسبة أو حدد قيمة مخصصة.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">91</span><span class="q-text">ما هو الفرق بين "حفظ الملف الحالي" و"حفظ الكل"؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">"حفظ الملف الحالي" يحفظ فقط الملف المفتوح حالياً، بينما "حفظ الكل" يحفظ جميع الملفات التي بها تعديلات غير محفوظة.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">92</span><span class="q-text">كيف أعرف أن هناك تعديلات غير محفوظة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يظهر مؤشر برتقالي متوهج (LED) بجانب اسم الملف في الشريط الجانبي وبجانب زر الحفظ في الأعلى.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">93</span><span class="q-text">ماذا يحدث إذا أغلقت الصفحة قبل الحفظ؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">ستظهر لك نافذة تنبيه تعرض قائمة بالملفات غير المحفوظة، وتخييرك بين الحفظ والإغلاق أو الإلغاء.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">94</span><span class="q-text">كيف أحفظ يدوياً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط على زر "حفظ" في الأعلى، أو استخدم اختصار Ctrl+S من لوحة المفاتيح.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">95</span><span class="q-text">هل يمكنني إيقاف الحفظ التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من الإعدادات > الحفظ التلقائي > إلغاء تفعيل المفتاح. سيتم الحفظ يدوياً فقط بعدها.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">96</span><span class="q-text">كيف أحفظ كل الملفات بضغطة واحدة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضبط نمط الحفظ على "حفظ الكل" من الإعدادات، ثم أي ضغطة على زر حفظ ستحفظ جميع الملفات المعدلة.</div></details>
+    <details class="faq-item" data-category="save"><summary><span class="q-num">97</span><span class="q-text">لماذا فشل الحفظ التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">قد يكون السبب: انقطاع الإنترنت، انتهاء الجلسة، أو مشكلة مؤقتة في الخادم. أعد تسجيل الدخول وحاول مجدداً. إن استمرت المشكلة: <strong>support@ticoarab.com</strong></div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-export" data-section="export"><span class="st-icon"><i data-lucide="package"></i></span> التصدير<span class="st-count">15 سؤالاً</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="export"><summary><span class="q-num">98</span><span class="q-text">كيف أصدّر مشروعي كملف HTML؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط زر "تصدير" في الأعلى > اختر HTML > اضغط تصدير > انتظر انتهاء البناء > اضغط "تحميل الملف".</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">99</span><span class="q-text">كيف أصدّر مشروعي كـ APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط "تصدير" > اختر APK > املأ اسم التطبيق واسم الحزمة > ارفع أيقونة (اختياري) > اضغط "بدء التصنيع".</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">100</span><span class="q-text">ما هي أسباب تأخر تصدير ملفات APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">عدة أسباب: ضغط على خادم البناء، حجم كبير للمشروع، كثرة الطلبات المتزامنة، أو تعقيد الأكواد المستخدمة.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">101</span><span class="q-text">ما هو ملف .ticocode؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حزمة مشروع كاملة تحتوي على جميع ملفاتك، قابلة للاستيراد لاحقاً أو المشاركة مع مبرمج آخر.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">102</span><span class="q-text">ما هي الصيغ المدعومة للتصدير؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حالياً: HTML، و .ticocode، و APK للأندرويد. قريباً: EXE لتطبيقات الويندوز.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">103</span><span class="q-text">هل يمكنني تصدير مشروعي كـ EXE؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">ميزة EXE قيد التطوير وستكون متاحة في الإصدارات القادمة من المنصة.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">104</span><span class="q-text">كيف أضيف أيقونة لتطبيق APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">في خطوة إعداد APK، ارفع صورة بصيغة PNG أو JPEG، وسيتم عرض معاينتها قبل البناء.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">105</span><span class="q-text">ما هو اسم الحزمة في APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">معرّف فريد للتطبيق على شكل نطاق معكوس، مثل: com.example.myapp. يجب أن يحتوي على أحرف إنجليزية ونقاط فقط.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">106</span><span class="q-text">هل يمكنني تحرير المشروع بعد تصديره؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، المشروع الأصلي على المنصة يبقى محفوظاً. يمكنك تحريره وإعادة تصديره في أي وقت.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">107</span><span class="q-text">لماذا فشل تصدير APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من صحة اسم الحزمة (بالإنجليزية والنقاط)، وجود محتوى كافٍ في المشروع، واتصال الإنترنت قوي. إن استمر الفشل تواصل مع: <strong>support@ticoarab.com</strong></div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">108</span><span class="q-text">كم يستغرق تصدير APK؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من 30 ثانية إلى 3 دقائق حسب حجم المشروع وضغط الخادم.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">109</span><span class="q-text">هل يمكنني إلغاء عملية التصدير؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من زر "إلغاء" في نافذة البناء أثناء العملية.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">110</span><span class="q-text">هل ملف التصدير يحتفظ بالتنسيق والخطوط؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يُدمج كامل كود HTML و CSS و JavaScript في ملف واحد بنفس التنسيق. تأكد من استخدام خطوط متاحة عبر الإنترنت أو نظامية.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">111</span><span class="q-text">كيف أشارك مشروعي مع الآخرين؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">صدّر مشروعك كـ HTML، .ticocode، أو APK وشارك الملف الناتج. أيضاً يمكنك فتح المعاينة في تبويب جديد ومشاركة الرابط.</div></details>
+    <details class="faq-item" data-category="export"><summary><span class="q-num">112</span><span class="q-text">هل يمكنني تصدير مشروع بلغات متعددة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، استخدم JavaScript لتبديل اللغات داخل المشروع، أو أنشئ عدة ملفات HTML لكل لغة.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-settings" data-section="settings"><span class="st-icon"><i data-lucide="settings"></i></span> الإعدادات<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">113</span><span class="q-text">كيف أغير سمة التطبيق (فاتح/داكن)؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > المظهر > سمة التطبيق، اختر: تلقائي، فاتح، أو داكن.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">114</span><span class="q-text">كيف أغير حجم الخط في المحرر؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > حجم الخط في المحرر، استخدم الشريط لتحديد حجم بين 12 و 28.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">115</span><span class="q-text">ما هو الحد الأدنى والأقصى لحجم الخط؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الحد الأدنى 12، والحد الأقصى 28.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">116</span><span class="q-text">كيف أفعل الوضع الداكن بسرعة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط على أيقونة القمر/الشمس في أعلى الصفحة لتبديل الوضع الداكن/الفاتح.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">117</span><span class="q-text">كيف يعمل الوضع التلقائي للسمة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">عند اختيار "تلقائي"، يتبع الموقع إعدادات نظام التشغيل (داكن/فاتح) ويتغير تلقائياً.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">118</span><span class="q-text">هل يمكنني تخصيص اختصارات لوحة المفاتيح؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حالياً الاختصارات ثابتة، لكن يمكنك الاطلاع عليها كاملة في قسم الإعدادات > اختصارات لوحة المفاتيح.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">119</span><span class="q-text">كيف أضبط مؤقت حفظ مخصص؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > الحفظ التلقائي > مؤقت الحفظ، اختر "وقت مخصص" ثم أدخل القيمة بالثواني (5 على الأقل).</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">120</span><span class="q-text">كيف أغير نمط الحفظ؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > نظام الحفظ > نمط الحفظ، اختر "حفظ الملف الحالي" أو "حفظ الكل".</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">121</span><span class="q-text">كيف أوقف إشعارات الحفظ التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من الإعدادات > إظهار إشعار بعد الحفظ التلقائي، أوقف التفعيل.</div></details>
+    <details class="faq-item" data-category="settings"><summary><span class="q-num">122</span><span class="q-text">هل تحفظ الإعدادات في حسابي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، جميع الإعدادات تُحفظ في قاعدة بيانات حسابك وتُستعاد تلقائياً عند تسجيل الدخول من أي جهاز.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-projects" data-section="projects"><span class="st-icon"><i data-lucide="folder-open"></i></span> المشاريع<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">123</span><span class="q-text">كيف أنشئ مشروعاً جديداً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من لوحة التحكم الرئيسية، اضغط "مشروع جديد"، أدخل الاسم والوصف ثم اضغط "إنشاء المشروع".</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">124</span><span class="q-text">كم مشروع يمكنني أن أنشئ؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">حسب خطتك: Free = 20 مشروع، Pro = 100 مشروع، Business = غير محدود.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">125</span><span class="q-text">كيف أستورد مشروعاً من ملف HTML؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من لوحة التحكم > استيراد > ارفع ملف HTML، وسيُستخرج CSS و JavaScript تلقائياً إلى ملفات منفصلة.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">126</span><span class="q-text">هل يمكنني إعادة تسمية مشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، من بطاقة المشروع اضغط زر "تعديل" وستتمكن من تغيير الاسم والوصف.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">127</span><span class="q-text">كيف أحذف مشروعاً؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من بطاقة المشروع اضغط زر "حذف" ثم أكد العملية. لا يمكن التراجع عن الحذف.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">128</span><span class="q-text">هل يمكنني استعادة مشروع محذوف؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا، حذف المشروع نهائي. احرص على تصدير نسخة احتياطية بشكل دوري.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">129</span><span class="q-text">كيف أبحث عن مشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من صفحة المشاريع، استخدم حقل البحث في الأعلى لتصفية المشاريع بالاسم أو الوصف.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">130</span><span class="q-text">كيف أرتب المشاريع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">من قائمة الترتيب اختر: الأحدث أولاً أو الأقدم أولاً.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">131</span><span class="q-text">ما هو معرف المشروع (identifier)؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">معرّف فريد يُنشأ تلقائياً لكل مشروع، يُستخدم في الروابط وقاعدة البيانات.</div></details>
+    <details class="faq-item" data-category="projects"><summary><span class="q-num">132</span><span class="q-text">لماذا لا يظهر مشروعي في القائمة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من تسجيل الدخول من نفس الحساب، ثم أعد تحميل الصفحة. إن استمرت المشكلة: <strong>support@ticoarab.com</strong></div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-device" data-section="device"><span class="st-icon"><i data-lucide="smartphone"></i></span> الأجهزة والتوافق<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="device"><summary><span class="q-num">133</span><span class="q-text">هل يمكنني استخدام المنصة عبر الهواتف المحمولة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، المنصة متوافقة بالكامل مع الهواتف المحمولة، مع شريط تنقل سفلي وأزرار مُحسّنة للمس.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">134</span><span class="q-text">هل المنصة متوافقة مع iOS؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تعمل على iPhone و iPad عبر متصفح Safari أو أي متصفح حديث.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">135</span><span class="q-text">هل المنصة متوافقة مع Android؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، تعمل على جميع أجهزة الأندرويد الحديثة عبر Chrome أو Firefox.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">136</span><span class="q-text">ما هي المتصفحات المدعومة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">Chrome، Firefox، Safari، Edge، Opera — بأحدث إصداراتها.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">137</span><span class="q-text">هل يمكنني استخدام المنصة على التابلت؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، الواجهة متجاوبة تعمل بشكل مثالي على الأجهزة اللوحية بجميع المقاسات.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">138</span><span class="q-text">ما هو أفضل مقاس شاشة لاستخدام المنصة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">الأفضل شاشة 13 بوصة أو أكثر للاستخدام الكامل، لكن الأجهزة الأصغر تعمل بسلاسة.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">139</span><span class="q-text">هل تحتاج المنصة إلى إنترنت سريع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اتصال متوسط كافٍ لمعظم العمليات، لكن التصدير وبناء APK يتطلب اتصالاً مستقراً.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">140</span><span class="q-text">هل تعمل المنصة بدون اتصال بالإنترنت؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا، المنصة تعتمد كلياً على الخادم، لكن يمكنك الاستمرار بالكتابة ثم الحفظ عند عودة الاتصال.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">141</span><span class="q-text">هل المنصة تدعم اللغة العربية في الكود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، يمكنك كتابة نصوص عربية داخل HTML مع ضبط dir="rtl" وترميز UTF-8.</div></details>
+    <details class="faq-item" data-category="device"><summary><span class="q-num">142</span><span class="q-text">هل المنصة تدعم RTL في المحرر؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المحرر يعرض الكود من اليسار إلى اليمين (LTR) لأن لغات البرمجة إنجليزية، لكن الواجهة عربية بالكامل RTL.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-problems" data-section="problems"><span class="st-icon"><i data-lucide="alert-triangle"></i></span> المشاكل والحلول<span class="st-count">15 سؤالاً</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">143</span><span class="q-text">لماذا لا يتم تحميل المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تحقق من اتصال الإنترنت، ثم أعد تحميل الصفحة، وتأكد من تسجيل الدخول. إن استمرت المشكلة تواصل مع: <strong>support@ticoarab.com</strong></div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">144</span><span class="q-text">لماذا لا أستطيع تسجيل الدخول؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من صحة البريد وكلمة المرور. بعد 5 محاولات فاشلة يتم حظرك مؤقتاً. تحقق من وجود خطأ إملائي أو Caps Lock مفعّل.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">145</span><span class="q-text">لماذا تظهر رسالة "خطأ في الخادم"؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">قد يكون الخادم غير متاح مؤقتاً أو مشكلة في قاعدة البيانات. انتظر قليلاً وأعد المحاولة. إن استمرت المشكلة: <strong>support@ticoarab.com</strong></div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">146</span><span class="q-text">لماذا لا تعمل المعاينة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من وجود index.html صحيح، ثم اضغط زر تحديث المعاينة. تحقق أيضاً من عدم وجود أخطاء JavaScript في الطرفية.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">147</span><span class="q-text">لماذا لا يظهر الكود في المحرر؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">أعد تحميل الصفحة، وإذا استمرت المشكلة جرب متصفحاً آخر، وتأكد من عدم وجود مشكلة مؤقتة في الاتصال.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">148</span><span class="q-text">لماذا لا يمكنني حفظ الملف؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تحقق من اتصال الإنترنت، ومن أن جلستك ما زالت نشطة. أعد تسجيل الدخول إذا لزم الأمر.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">149</span><span class="q-text">لماذا يظهر خطأ في وحدة التحكم؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">افتح لوحة الطرفية واقرأ نص الخطأ بالتفصيل، فهو يدل على الملف والسطر المسبب للمشكلة.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">150</span><span class="q-text">لماذا لا يعمل الإكمال التلقائي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد أن الملف من النوع المدعوم (HTML/CSS/JS)، وتأكد من تحميل مكتبات الإكمال بشكل صحيح. أعد تحميل الصفحة.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">151</span><span class="q-text">لماذا لا يظهر شريط الأدوات؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">قد تكون في وضع "ملء المحرر" أو "ملء المعاينة". اضغط زر الخروج للعودة للوضع العادي.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">152</span><span class="q-text">لماذا لا تعمل أيقونات lucide في مشروعي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من تضمين مكتبة lucide عبر CDN في ملف HTML، ثم استدعاء lucide.createIcons() بعد تحميل الصفحة.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">153</span><span class="q-text">كيف أحل مشكلة عدم ظهور خط Tajawal؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">أضف رابط Google Fonts في ملف HTML داخل وسم head، وتأكد من وجود اتصال بالإنترنت.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">154</span><span class="q-text">كيف أتعامل مع الأخطاء المتكررة في المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">افتح الطرفية، اقرأ الخطأ، ابحث في Google عن نص الخطأ، ثم صحّح الكود المقابل وأعد التحميل.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">155</span><span class="q-text">لماذا الأكواد العربية تظهر مقلوبة؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من إضافة dir="rtl" للعنصر المناسب، واستخدام charset UTF-8 في meta. استخدم خاصية direction في CSS.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">156</span><span class="q-text">لماذا لا يتم تحديث الصفحة الرئيسية بعد التعديل؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">اضغط زر تحديث المعاينة، أو أعد فتح تبويب المعاينة. تحقق من عدم وجود أخطاء JavaScript تمنع التحديث.</div></details>
+    <details class="faq-item" data-category="problems"><summary><span class="q-num">157</span><span class="q-text">لماذا لا يظهر مشروعي بعد الاستيراد؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">تأكد من نجاح عملية الاستيراد، ثم أعد تحميل صفحة المشاريع. تحقق من حجم ملف HTML المدعوم.</div></details>
+    </div>
+
+    <h2 class="faq-section-title" id="cat-advanced" data-section="advanced"><span class="st-icon"><i data-lucide="sparkles"></i></span> أسئلة متقدمة<span class="st-count">10 أسئلة</span></h2>
+    <div class="faq-list">
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">158</span><span class="q-text">هل يمكنني استخدام مكتبات خارجية مثل jQuery؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، أضف وسم script مع رابط CDN للمكتبة داخل index.html، ثم استخدمها بشكل طبيعي.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">159</span><span class="q-text">هل يمكنني استخدام React أو Vue في مشروعي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، عبر CDN أو رفع ملفات JavaScript مخصصة. لا يوجد دعم لـ JSX مباشرة لكن يمكن استخدام Babel عبر CDN.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">160</span><span class="q-text">هل يمكنني ربط قاعدة بيانات بمشروعي؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">المشروع يعمل كملف واحد بدون خادم خاص، لكن يمكنك استخدام APIs خارجية أو خدمات مثل Firebase عبر JavaScript.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">161</span><span class="q-text">كيف أضيف ملف خطوط مخصص؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">استخدم خدمة Google Fonts عبر رابط link، أو أدرج الخط بصيغة Base64 داخل CSS مباشرة.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">162</span><span class="q-text">هل المنصة تدعم Service Workers؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">Service Workers لا تعمل داخل iframe معزول لأسباب أمنية. تُختبر فقط عند نشر المشروع على استضافة خارجية.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">163</span><span class="q-text">هل يمكنني استخدام WebSockets؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، عبر كود JavaScript في المشروع، لكن قد تحتاج خادم WebSocket خارجي.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">164</span><span class="q-text">هل يمكنني استخدام fetch API؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">نعم، fetch مدعوم بالكامل. لكن بعض الطلبات قد تُمنع بسبب سياسات CORS على الخوادم الخارجية.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">165</span><span class="q-text">ما هي حدود حجم الملف الواحد؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">يُفضّل ألا يتجاوز أي ملف بضعة ميغابايتات لضمان الأداء السريع أثناء المعاينة والحفظ.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">166</span><span class="q-text">هل يمكنني استخدام Node.js داخل المشروع؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">لا، لأن المشروع يعمل في بيئة متصفح فقط. للحصول على Node.js يجب استضافة الكود على خادم خارجي.</div></details>
+    <details class="faq-item" data-category="advanced"><summary><span class="q-num">167</span><span class="q-text">من هي الشركة المطورة لمنصة تيكو كود؟</span><span class="q-toggle"><i data-lucide="chevron-down"></i></span></summary><div class="answer">منصة <strong>تيكو كود</strong> من تطوير وإدارة شركة <strong>تيكو عرب (TicoArab)</strong>. لمعرفة المزيد عن الشركة، يمكنك زيارة الموقع الرسمي: <a href="https://ticoarab.com" target="_blank" rel="noopener">ticoarab.com</a>. للاستفسارات العامة: <strong>code@ticoarab.com</strong>.</div></details>
+    </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      <div class="nr-icon"><i data-lucide="search-x"></i></div>
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب كلمات بحث أخرى أو تصفح الأقسام بالكامل من الأعلى.</p>
+    </div>
+
+    <div class="faq-final-cta">
+      <h3>لم تجد إجابة سؤالك؟</h3>
+      <p>فريق الدعم الفني جاهز لمساعدتك في أي استفسار تقني. للمشاكل التقنية: support@ticoarab.com — للأسئلة العامة: code@ticoarab.com — للاستفسارات القانونية: legal@ticoarab.com</p>
+      <div class="cta-links">
+        <a href="/contact"><i data-lucide="send"></i> تواصل معنا</a>
+        <a href="/help" class="ghost"><i data-lucide="book-open"></i> دليل المساعدة</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="simple-footer">
+  &copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function refreshIcons() { if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch(e) {} } }
+
+  // Theme
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      themeToggle.innerHTML = '<i data-lucide="sun"></i>';
+    }
+    themeToggle.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      this.innerHTML = next === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+      refreshIcons();
+    });
+  }
+
+  var searchInput = document.getElementById('faqSearchInput');
+  var clearBtn = document.getElementById('faqClearBtn');
+  var items = document.querySelectorAll('.faq-item');
+  var sections = document.querySelectorAll('.faq-section-title');
+  var sectionLists = document.querySelectorAll('.faq-section-title + .faq-list');
+  var noResults = document.getElementById('noResults');
+  var visibleCount = document.getElementById('visibleQuestions');
+  var categoryChips = document.querySelectorAll('.faq-chip');
+  var activeCategory = 'all';
+  var isFiltering = false;
+
+  var chipsScroll = document.getElementById('faqChipsScroll');
+  var chipsPrev = document.getElementById('chipsPrev');
+  var chipsNext = document.getElementById('chipsNext');
+
+  function normalizeText(t) {
+    return (t || '').toString().toLowerCase()
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .trim();
+  }
+
+  function applyFilter() {
+    if (isFiltering) return;
+    isFiltering = true;
+    var query = normalizeText(searchInput.value);
+    var visible = 0;
+
+    items.forEach(function(item) {
+      var q = normalizeText(item.querySelector('.q-text').textContent);
+      var a = normalizeText(item.querySelector('.answer').textContent);
+      var cat = item.dataset.category || '';
+      var matchesQuery = !query || q.indexOf(query) !== -1 || a.indexOf(query) !== -1;
+      var matchesCategory = activeCategory === 'all' || cat === activeCategory;
+      if (matchesQuery && matchesCategory) { item.style.display = ''; visible++; }
+      else { item.style.display = 'none'; }
+    });
+
+    sectionLists.forEach(function(list, index) {
+      var sectionTitle = sections[index];
+      var hasVisible = false;
+      var listItems = list.querySelectorAll('.faq-item');
+      for (var i = 0; i < listItems.length; i++) {
+        if (listItems[i].style.display !== 'none') { hasVisible = true; break; }
+      }
+      if (hasVisible) {
+        list.style.display = '';
+        if (sectionTitle) sectionTitle.style.display = '';
+      } else {
+        list.style.display = 'none';
+        if (sectionTitle) sectionTitle.style.display = 'none';
+      }
+    });
+
+    if (visible === 0 && (query || activeCategory !== 'all')) {
+      noResults.classList.add('show');
+    } else {
+      noResults.classList.remove('show');
+    }
+    visibleCount.textContent = visible;
+    isFiltering = false;
+    setTimeout(updateChipsNavState, 60);
+  }
+
+  // Search input
+  var searchScrollTimer = null;
+  searchInput.addEventListener('input', function() {
+    if (clearBtn) clearBtn.classList.toggle('show', this.value.length > 0);
+    applyFilter();
+  });
+
+  // Clear button
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      searchInput.value = '';
+      clearBtn.classList.remove('show');
+      applyFilter();
+      try { searchInput.focus({ preventScroll: true }); } catch(err) { searchInput.focus(); }
+    });
+  }
+
+  // Category chips
+  categoryChips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      categoryChips.forEach(function(c) { c.classList.remove('active'); });
+      this.classList.add('active');
+      activeCategory = this.dataset.category;
+      applyFilter();
+      setTimeout(updateChipsNavState, 60);
+    });
+  });
+
+  // Auto-close other items when opening one
+  items.forEach(function(item) {
+    item.addEventListener('toggle', function() {
+      if (this.open) {
+        var parentList = this.parentElement;
+        if (parentList) {
+          parentList.querySelectorAll('.faq-item[open]').forEach(function(other) {
+            if (other !== item) other.removeAttribute('open');
+          });
+        }
+      }
+    });
+  });
+
+  // Chips navigation
+  function updateChipsNavState() {
+    if (!chipsScroll || !chipsPrev || !chipsNext) return;
+    var sl = chipsScroll.scrollLeft;
+    var maxScroll = chipsScroll.scrollWidth - chipsScroll.clientWidth;
+    if (maxScroll <= 2) { chipsPrev.disabled = true; chipsNext.disabled = true; return; }
+    var absSl = Math.abs(sl);
+    var atStart = absSl <= 2;
+    var atEnd = absSl >= maxScroll - 2;
+    if (sl <= 0) {
+      chipsPrev.disabled = atStart;
+      chipsNext.disabled = atEnd;
+    } else {
+      chipsPrev.disabled = atEnd;
+      chipsNext.disabled = atStart;
+    }
+  }
+  if (chipsPrev) chipsPrev.addEventListener('click', function() { chipsScroll.scrollBy({ left: 200, behavior: 'smooth' }); });
+  if (chipsNext) chipsNext.addEventListener('click', function() { chipsScroll.scrollBy({ left: -200, behavior: 'smooth' }); });
+  if (chipsScroll) {
+    chipsScroll.addEventListener('scroll', function() {
+      requestAnimationFrame(updateChipsNavState);
+    }, { passive: true });
+    addEventListener('resize', updateChipsNavState);
+    setTimeout(updateChipsNavState, 100);
+    setTimeout(updateChipsNavState, 500);
+  }
+
+  // Hash on load
+  if (location.hash) {
+    var targetId = location.hash.substring(1);
+    var targetEl = document.getElementById(targetId);
+    if (targetEl) {
+      setTimeout(function() {
+        var top = targetEl.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }, 300);
+    }
+  }
+
+  refreshIcons();
+  window.addEventListener('load', refreshIcons);
+
+})();
+</script>
+
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

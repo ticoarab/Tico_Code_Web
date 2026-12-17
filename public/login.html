@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>تسجيل الدخول | Tico Code</title>
+<meta name="description" content="سجّل الدخول إلى حسابك في منصة Tico Code — بيئة برمجة سحابية عربية متكاملة. تسجيل سريع عبر Google أو Facebook أو GitHub." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+
+<link rel="icon" type="image/png" href="../Assets/logo.png" />
+<link rel="apple-touch-icon" href="../Assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0b3b5c;
+    --primary-dark: #082b44;
+    --secondary: #00a8cc;
+    --secondary-dark: #0082a0;
+    --accent: #1ed760;
+    --accent-dark: #17b854;
+    --danger: #e74c3c;
+    --warning: #f1c40f;
+
+    --bg: #eef4fb;
+    --bg-2: #dbe9f6;
+    --text-dark: #0a1a2b;
+    --text-muted: #4a6076;
+
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg-strong: rgba(255, 255, 255, 0.78);
+    --glass-bg-soft: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --glass-border-strong: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 12px 40px rgba(11, 59, 92, 0.10);
+    --glass-shadow-lg: 0 24px 60px rgba(11, 59, 92, 0.16);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --glass-inner: inset 0 -1px 0 rgba(11, 59, 92, 0.05);
+
+    --gradient-main: linear-gradient(145deg, #0b3b5c 0%, #1a5f7a 100%);
+
+    --radius: 24px;
+    --radius-lg: 32px;
+    --radius-sm: 14px;
+    --radius-pill: 999px;
+
+    --font: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+    --primary: #7cc4f0;
+    --primary-dark: #0a1628;
+    --secondary: #4dd4f0;
+    --secondary-dark: #00a8cc;
+    --accent: #1ed760;
+    --accent-dark: #17b854;
+
+    --bg: #0a1628;
+    --bg-2: #0e1e35;
+    --text-dark: #eaf2fb;
+    --text-muted: #9ab0c8;
+
+    --glass-bg: rgba(20, 34, 55, 0.55);
+    --glass-bg-strong: rgba(20, 34, 55, 0.78);
+    --glass-bg-soft: rgba(20, 34, 55, 0.35);
+    --glass-border: rgba(120, 170, 220, 0.18);
+    --glass-border-strong: rgba(120, 170, 220, 0.30);
+    --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    --glass-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --glass-inner: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+
+    --gradient-main: linear-gradient(145deg, #1a5f7a 0%, #0b3b5c 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 16px 40px;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    color: var(--text-dark);
+    transition: background 0.5s ease, color 0.5s ease;
+
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+[data-lucide] {
+    width: 1.15em;
+    height: 1.15em;
+    stroke-width: 2;
+    vertical-align: middle;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.liquid-bg .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.55;
+    animation: blobFloat 22s ease-in-out infinite;
+}
+
+.liquid-bg .blob:nth-child(1) {
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, #4dd4f0, transparent 70%);
+    top: -200px;
+    right: -160px;
+}
+
+.liquid-bg .blob:nth-child(2) {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, #7cc4f0, transparent 70%);
+    bottom: -160px;
+    left: -140px;
+    animation-delay: -7s;
+}
+
+.liquid-bg .blob:nth-child(3) {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #1ed760, transparent 70%);
+    top: 45%;
+    left: 42%;
+    opacity: 0.18;
+    animation-delay: -14s;
+}
+
+html[data-theme="dark"] .liquid-bg .blob { opacity: 0.35; }
+html[data-theme="dark"] .liquid-bg .blob:nth-child(3) { opacity: 0.12; }
+
+@keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -40px) scale(1.08); }
+    66% { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+.top-bar {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    left: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    pointer-events: auto;
+}
+
+.back-home:hover {
+    transform: translateY(-2px);
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.back-home [data-lucide] {
+    width: 16px;
+    height: 16px;
+}
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+    box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.06);
+    pointer-events: auto;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.08) rotate(15deg);
+    color: var(--secondary);
+}
+
+.theme-toggle [data-lucide] {
+    width: 20px;
+    height: 20px;
+}
+
+.auth-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    width: 100%;
+    max-width: 500px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow-lg), var(--glass-highlight), var(--glass-inner);
+    padding: 40px 38px 32px;
+    border: 1px solid var(--glass-border);
+    transition: transform var(--transition), box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    pointer-events: none;
+}
+
+.auth-container:hover {
+    box-shadow: 0 32px 90px rgba(11, 59, 92, 0.18), var(--glass-highlight);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.logo-img-wrap {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 12px;
+    border-radius: 22px;
+    background: var(--gradient-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(11, 59, 92, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    transition: transform var(--transition);
+}
+
+.logo-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 50%);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.logo-img-wrap:hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.logo-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo-text {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.logo-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    direction: ltr;
+}
+
+.notification-wrapper {
+    position: relative;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.4s ease,
+                margin-bottom 0.4s ease;
+    margin-bottom: 0;
+}
+
+.notification-wrapper.show {
+    max-height: 600px;
+    opacity: 1;
+    margin-bottom: 20px;
+}
+
+.notification {
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-right: 4px solid transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.65;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.notification-wrapper.show .notification {
+    transform: translateY(0);
+}
+
+.notification-icon-wrap {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.notification-icon-wrap [data-lucide] {
+    width: 18px;
+    height: 18px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notification-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.notification-message {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.6;
+    opacity: 0.92;
+}
+
+.notification.success {
+    background: rgba(30, 215, 96, 0.14);
+    border-right-color: var(--accent);
+    color: #0b6e3a;
+}
+
+.notification.success .notification-icon-wrap {
+    background: rgba(30, 215, 96, 0.22);
+    color: var(--accent-dark);
+}
+
+.notification.error {
+    background: rgba(231, 76, 60, 0.12);
+    border-right-color: var(--danger);
+    color: #a93226;
+}
+
+.notification.error .notification-icon-wrap {
+    background: rgba(231, 76, 60, 0.18);
+    color: var(--danger);
+}
+
+.notification.warning {
+    background: rgba(241, 196, 15, 0.14);
+    border-right-color: var(--warning);
+    color: #7d6608;
+}
+
+.notification.warning .notification-icon-wrap {
+    background: rgba(241, 196, 15, 0.22);
+    color: #b8860b;
+}
+
+.notification.info {
+    background: rgba(0, 168, 204, 0.12);
+    border-right-color: var(--secondary);
+    color: var(--secondary-dark);
+}
+
+.notification.info .notification-icon-wrap {
+    background: rgba(0, 168, 204, 0.18);
+    color: var(--secondary);
+}
+
+.notification.blocked {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.14), rgba(192, 57, 43, 0.10));
+    border-right-color: var(--danger);
+    color: #a93226;
+}
+
+.notification.blocked .notification-icon-wrap {
+    background: linear-gradient(135deg, var(--danger), #c0392b);
+    color: #fff;
+    animation: lockPulse 2s ease-in-out infinite;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.35);
+}
+
+.notification.blocked .notification-title {
+    color: #a93226;
+    font-size: 0.96rem;
+}
+
+.notification.blacklisted {
+    background: linear-gradient(135deg, rgba(20, 20, 25, 0.94), rgba(40, 15, 15, 0.96));
+    border-right: 4px solid #8b0000;
+    color: #ff8a7a;
+}
+
+.notification.blacklisted .notification-title {
+    color: #ff5a4a;
+    font-size: 1rem;
+    text-shadow: 0 0 12px rgba(231, 76, 60, 0.4);
+}
+
+.notification.blacklisted .notification-icon-wrap {
+    background: linear-gradient(135deg, #8b0000, #c0392b);
+    color: #fff;
+    animation: blacklistPulse 1.6s ease-in-out infinite;
+    box-shadow: 0 4px 16px rgba(139, 0, 0, 0.6), 0 0 24px rgba(231, 76, 60, 0.4);
+}
+
+.notification.blacklisted .notification-message {
+    color: #ffb3aa;
+    font-size: 0.86rem;
+}
+
+@keyframes lockPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes blacklistPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 16px rgba(139, 0, 0, 0.6), 0 0 24px rgba(231, 76, 60, 0.4);
+    }
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 4px 20px rgba(139, 0, 0, 0.8), 0 0 36px rgba(231, 76, 60, 0.7);
+    }
+}
+
+.block-countdown {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(231, 76, 60, 0.25);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+html[data-theme="dark"] .block-countdown {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: rgba(231, 76, 60, 0.35);
+}
+
+.notification.blacklisted .block-countdown {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(139, 0, 0, 0.6);
+    box-shadow: inset 0 0 20px rgba(139, 0, 0, 0.25);
+}
+
+.block-countdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.block-countdown-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.notification.blacklisted .block-countdown-label { color: #ff8a7a; }
+
+.block-countdown-label [data-lucide] {
+    width: 14px;
+    height: 14px;
+    color: var(--danger);
+}
+
+.block-countdown-value {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--danger);
+    letter-spacing: 2px;
+    font-feature-settings: "tnum";
+    text-shadow: 0 2px 8px rgba(231, 76, 60, 0.25);
+}
+
+.notification.blacklisted .block-countdown-value {
+    color: #ff5a4a;
+    text-shadow: 0 2px 12px rgba(231, 76, 60, 0.6), 0 0 20px rgba(139, 0, 0, 0.5);
+    font-size: 1.65rem;
+    letter-spacing: 2.5px;
+}
+
+.block-countdown-units {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.notification.blacklisted .block-countdown-units { color: #ff8a7a; }
+
+.block-countdown-units span {
+    flex: 1;
+    text-align: center;
+}
+
+.block-progress {
+    width: 100%;
+    height: 6px;
+    background: rgba(231, 76, 60, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.block-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--danger), #c0392b);
+    border-radius: 4px;
+    transition: width 1s linear;
+    box-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
+}
+
+.notification.blacklisted .block-progress-bar {
+    background: linear-gradient(90deg, #8b0000, #ff5a4a, #8b0000);
+    background-size: 200% 100%;
+    animation: blacklistProgress 2s linear infinite;
+    box-shadow: 0 0 12px rgba(231, 76, 60, 0.8);
+}
+
+@keyframes blacklistProgress {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.social-signup {
+    margin-bottom: 22px;
+}
+
+.social-title {
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.social-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: var(--glass-bg-strong);
+    border: 1.5px solid var(--glass-border-strong);
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--text-dark);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+}
+
+.social-btn svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.social-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 168, 204, 0.15);
+}
+
+.social-btn:hover:not(:disabled) svg {
+    transform: scale(1.08);
+}
+
+.social-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.social-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.social-btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.social-btn.loading svg {
+    animation: spin 0.9s linear infinite;
+}
+
+.social-btn span {
+    white-space: nowrap;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 20px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border-strong);
+}
+
+.divider span {
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.input-wrapper .icon [data-lucide] {
+    width: 18px;
+    height: 18px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 50px 14px 18px;
+    border: 1.5px solid var(--glass-border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    background: var(--glass-bg-strong);
+    color: var(--text-dark);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    min-height: 48px;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(0, 168, 204, 0.16);
+}
+
+.input-wrapper input:focus ~ .icon {
+    color: var(--secondary);
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.55;
+}
+
+.input-wrapper input.input-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.12);
+}
+
+.input-wrapper input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--glass-bg-soft);
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+
+.password-wrapper .icon [data-lucide] {
+    width: 18px;
+    height: 18px;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding: 14px 50px 14px 52px;
+    border: 1.5px solid var(--glass-border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    background: var(--glass-bg-strong);
+    color: var(--text-dark);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    min-height: 48px;
+}
+
+.password-wrapper input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(0, 168, 204, 0.16);
+}
+
+.password-wrapper input.input-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.12);
+}
+
+.password-wrapper input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--glass-bg-soft);
+}
+
+.toggle-password {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 6px;
+    transition: color var(--transition-fast), background var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: var(--secondary);
+    background: rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .toggle-password:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.toggle-password [data-lucide] {
+    width: 18px;
+    height: 18px;
+}
+
+.toggle-password:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.field-error {
+    font-size: 0.8rem;
+    color: var(--danger);
+    margin-top: 4px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.field-error.show {
+    display: flex;
+}
+
+.field-error [data-lucide] {
+    width: 14px;
+    height: 14px;
+}
+
+.remember-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.remember-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.remember-choice input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.forgot-link {
+    font-size: 0.82rem;
+    color: var(--secondary);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+    color: var(--primary);
+}
+
+.forgot-link [data-lucide] {
+    width: 13px;
+    height: 13px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    min-height: 50px;
+    background: var(--gradient-main);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(11, 59, 92, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    margin-top: 4px;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(11, 59, 92, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-submit [data-lucide] {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-submit.btn-blocked {
+    background: linear-gradient(135deg, #7f8c8d, #566573);
+    box-shadow: 0 8px 22px rgba(80, 80, 80, 0.3);
+}
+
+.btn-submit.btn-blacklisted {
+    background: linear-gradient(135deg, #8b0000, #c0392b);
+    box-shadow: 0 8px 22px rgba(139, 0, 0, 0.5), 0 0 20px rgba(231, 76, 60, 0.3);
+    animation: btnBlacklistPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes btnBlacklistPulse {
+    0%, 100% { box-shadow: 0 8px 22px rgba(139, 0, 0, 0.5), 0 0 20px rgba(231, 76, 60, 0.3); }
+    50% { box-shadow: 0 8px 22px rgba(139, 0, 0, 0.8), 0 0 36px rgba(231, 76, 60, 0.6); }
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--glass-border-strong);
+}
+
+.form-footer a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.form-footer a:hover {
+    color: var(--primary);
+}
+
+.form-footer a [data-lucide] {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 70px 12px 30px;
+    }
+
+    .auth-container {
+        padding: 32px 22px 26px;
+        border-radius: 26px;
+    }
+
+    .logo-img-wrap {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+    }
+
+    .logo-text {
+        font-size: 1.3rem;
+    }
+
+    .social-buttons {
+        gap: 8px;
+    }
+
+    .social-btn {
+        padding: 10px 6px;
+        font-size: 0.72rem;
+        border-radius: 12px;
+    }
+
+    .social-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .btn-submit {
+        padding: 13px 16px;
+        font-size: 0.9rem;
+        min-height: 48px;
+    }
+
+    .input-wrapper input,
+    .password-wrapper input {
+        padding: 12px 46px 12px 16px;
+        font-size: 16px;
+    }
+
+    .password-wrapper input {
+        padding-left: 46px;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .back-home {
+        padding: 8px 14px;
+        font-size: 0.78rem;
+    }
+
+    .top-bar {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .block-countdown-value {
+        font-size: 1.25rem;
+    }
+
+    .notification.blacklisted .block-countdown-value {
+        font-size: 1.35rem;
+    }
+
+    .remember-row {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="liquid-bg" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<div class="top-bar">
+    <a href="/" class="back-home">
+        <i data-lucide="arrow-right"></i>
+        الرئيسية
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">
+        <i data-lucide="moon"></i>
+    </button>
+</div>
+
+<div class="auth-container">
+    <div class="logo">
+        <div class="logo-img-wrap">
+            <img src="../Assets/logo.png" alt="Tico Code" />
+        </div>
+        <div class="logo-text">مرحباً بعودتك</div>
+        <div class="logo-sub">Tico Code</div>
+    </div>
+
+    <div id="notificationWrapper" class="notification-wrapper">
+        <div id="notification" class="notification" role="alert"></div>
+    </div>
+
+    <form id="login-form" class="auth-form" novalidate autocomplete="off">
+
+        <div class="social-signup">
+            <p class="social-title">تسجيل سريع بواسطة</p>
+            <div class="social-buttons">
+                <button type="button" class="social-btn" data-provider="Google" aria-label="الدخول بواسطة Google">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
+                <button type="button" class="social-btn" data-provider="Facebook" aria-label="الدخول بواسطة Facebook">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#1877F2" aria-hidden="true">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span>Facebook</span>
+                </button>
+                <button type="button" class="social-btn" data-provider="GitHub" aria-label="الدخول بواسطة GitHub">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                    <span>GitHub</span>
+                </button>
+            </div>
+            <div class="divider">
+                <span>أو تابع بالبريد الإلكتروني</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="login-email">البريد الإلكتروني</label>
+            <div class="input-wrapper">
+                <input type="email" id="login-email" name="email" placeholder="example@ticoarab.com" required autocomplete="email" maxlength="190" inputmode="email" />
+                <span class="icon"><i data-lucide="mail"></i></span>
+            </div>
+            <div id="email-error" class="field-error">
+                <i data-lucide="alert-circle"></i>
+                <span>يرجى إدخال بريد إلكتروني صحيح.</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="login-password">كلمة المرور</label>
+            <div class="password-wrapper">
+                <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password" maxlength="100" />
+                <span class="icon"><i data-lucide="lock"></i></span>
+                <button type="button" class="toggle-password" data-target="login-password" aria-label="إظهار أو إخفاء كلمة المرور">
+                    <i data-lucide="eye"></i>
+                </button>
+            </div>
+            <div id="password-error" class="field-error">
+                <i data-lucide="alert-circle"></i>
+                <span>كلمة المرور مطلوبة.</span>
+            </div>
+        </div>
+
+        <div class="remember-row">
+            <label class="remember-choice">
+                <input type="checkbox" id="rememberMe" name="remember_me" checked />
+                <span>تذكرني</span>
+            </label>
+            <button type="button" id="forgotBtn" class="forgot-link">نسيت كلمة المرور؟</button>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i data-lucide="log-in"></i>
+            <span id="submitBtnText">دخول إلى حسابي</span>
+        </button>
+
+    </form>
+
+    <div class="form-footer">
+        ليس لديك حساب؟
+        <a href="/signup">
+            أنشئ حساباً الآن
+            <i data-lucide="arrow-left"></i>
+        </a>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    const API_BASE = window.location.origin + '/api/';
+
+    const STORAGE_KEY = 'theme';
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+
+    /* ============================================================
+       THEME
+       ============================================================ */
+    function getSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function getStoredTheme() {
+        try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    }
+
+    function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (themeToggle) {
+            themeToggle.innerHTML = theme === 'dark'
+                ? '<i data-lucide="sun"></i>'
+                : '<i data-lucide="moon"></i>';
+            if (window.lucide) window.lucide.createIcons();
+        }
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+            const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+            applyTheme(next);
+        });
+    }
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!getStoredTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    });
+
+    applyTheme(getStoredTheme() || getSystemTheme());
+
+    if (window.lucide) window.lucide.createIcons();
+
+    /* ============================================================
+       SESSION CHECK — Redirect if already logged in
+       ============================================================ */
+    (async function checkSession() {
+        try {
+            const res = await fetch(API_BASE + 'check-session', { credentials: 'include' });
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.loggedIn) {
+                    window.location.replace('/dashboard');
+                }
+            }
+        } catch (e) {}
+    })();
+
+    /* ============================================================
+       DOM REFERENCES
+       ============================================================ */
+    const form = document.getElementById('login-form');
+    const notificationWrapper = document.getElementById('notificationWrapper');
+    const notificationEl = document.getElementById('notification');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const rememberMe = document.getElementById('rememberMe');
+
+    const emailError = document.getElementById('email-error');
+    const passwordError = document.getElementById('password-error');
+
+    let isBlocked = false;
+    let isBlacklisted = false;
+    let isSubmitting = false;
+    let isOAuthRedirecting = false;
+
+    let countdownInterval = null;
+    let hideNotificationTimeout = null;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const OAUTH_PROVIDERS = {
+        'Google': {
+            label: 'Google',
+            labelAr: 'جوجل',
+            endpoint: 'oauth/google.php'
+        },
+        'Facebook': {
+            label: 'Facebook',
+            labelAr: 'فيسبوك',
+            endpoint: 'oauth/facebook.php'
+        },
+        'GitHub': {
+            label: 'GitHub',
+            labelAr: 'GitHub',
+            endpoint: 'oauth/github.php'
+        }
+    };
+
+    const NOTIFICATION_DURATIONS = {
+        success: 4000,
+        info: 4500,
+        warning: 6000,
+        error: 7000
+    };
+
+    const NOTIFICATION_ICONS = {
+        success: 'check-circle-2',
+        error: 'x-circle',
+        warning: 'alert-triangle',
+        info: 'info',
+        blocked: 'lock',
+        blacklisted: 'shield-x'
+    };
+
+    const NOTIFICATION_TITLES = {
+        success: 'تم بنجاح',
+        error: 'خطأ',
+        warning: 'تنبيه',
+        info: 'معلومة'
+    };
+
+    /* ============================================================
+       DEVICE CAPABILITY — Auto-focus only on desktop
+       ============================================================ */
+    function shouldAutoFocus() {
+        try {
+            return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    /* ============================================================
+       NOTIFICATION SYSTEM
+       ============================================================ */
+    function clearNotificationTimers() {
+        if (hideNotificationTimeout) {
+            clearTimeout(hideNotificationTimeout);
+            hideNotificationTimeout = null;
+        }
+    }
+
+    function showNotification(message, type, options) {
+        options = options || {};
+        type = type || 'info';
+
+        clearNotificationTimers();
+
+        const iconName = NOTIFICATION_ICONS[type] || 'info';
+        const title = options.title || NOTIFICATION_TITLES[type] || '';
+
+        let html = `
+            <div class="notification-icon-wrap">
+                <i data-lucide="${iconName}"></i>
+            </div>
+            <div class="notification-content">
+                ${title ? '<div class="notification-title">' + title + '</div>' : ''}
+                <div class="notification-message">${message}</div>
+            </div>
+        `;
+
+        notificationEl.innerHTML = html;
+        notificationEl.className = 'notification ' + type;
+        notificationWrapper.classList.add('show');
+
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    function hideNotification() {
+        clearNotificationTimers();
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+        notificationWrapper.classList.remove('show');
+
+        setTimeout(function() {
+            if (!notificationWrapper.classList.contains('show')) {
+                notificationEl.innerHTML = '';
+                notificationEl.className = 'notification';
+            }
+        }, 550);
+    }
+
+    function showTemporaryNotification(message, type, duration) {
+        if (isBlocked || isBlacklisted || isOAuthRedirecting) return;
+        if (duration === undefined || duration === null) {
+            duration = NOTIFICATION_DURATIONS[type] || 5000;
+        }
+        showNotification(message, type);
+        clearNotificationTimers();
+        hideNotificationTimeout = setTimeout(function() {
+            hideNotification();
+        }, duration);
+    }
+
+    /* ============================================================
+       COUNTDOWN FORMATTING
+       ============================================================ */
+    function formatCountdownWithUnits(seconds) {
+        seconds = Math.max(0, Math.floor(seconds));
+
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+
+        if (days > 0) {
+            return {
+                text: String(days).padStart(2, '0') + ':' + String(hours).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0'),
+                units: ['يوم', 'ساعة', 'دقيقة', 'ثانية']
+            };
+        }
+        if (hours > 0) {
+            return {
+                text: String(hours).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0'),
+                units: ['ساعة', 'دقيقة', 'ثانية']
+            };
+        }
+        return {
+            text: String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0'),
+            units: ['دقيقة', 'ثانية']
+        };
+    }
+
+    /* ============================================================
+       FORM DISABLING
+       ============================================================ */
+    function disableForm(disable) {
+        document.querySelectorAll('input, button.toggle-password, .btn-submit, .social-btn').forEach(function(el) {
+            el.disabled = disable;
+        });
+        if (!disable) {
+            updateSubmitButton();
+            updateSocialButtons();
+        }
+    }
+
+    /* ============================================================
+       BLOCK NOTIFICATIONS
+       ============================================================ */
+    function showBlockedNotification(seconds, message, blockLevel) {
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+
+        isBlocked = true;
+        isBlacklisted = false;
+        let remaining = Math.max(1, Math.floor(seconds));
+        const totalSeconds = remaining;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.remove('btn-blacklisted');
+        submitBtn.classList.add('btn-blocked');
+        submitBtn.innerHTML = '<i data-lucide="lock"></i><span>محظور مؤقتاً</span>';
+        disableForm(true);
+        if (window.lucide) window.lucide.createIcons();
+
+        const blockedUntil = Math.floor(Date.now() / 1000) + remaining;
+        localStorage.setItem('tico_blocked_until', String(blockedUntil));
+        localStorage.setItem('tico_blocked_message', message || '');
+        localStorage.setItem('tico_blocked_total', String(totalSeconds));
+        if (blockLevel) localStorage.setItem('tico_blocked_level', String(blockLevel));
+
+        function render() {
+            const formatted = formatCountdownWithUnits(remaining);
+            const progressPercent = totalSeconds > 0
+                ? ((totalSeconds - remaining) / totalSeconds) * 100
+                : 100;
+
+            const levelBadge = blockLevel
+                ? '<span style="display:inline-block;padding:2px 8px;background:rgba(231,76,60,0.2);border-radius:8px;font-size:0.7rem;font-weight:800;margin-right:6px;">مستوى ' + blockLevel + '</span>'
+                : '';
+
+            const unitsHTML = formatted.units.map(u => '<span>' + u + '</span>').join('');
+
+            const html = `
+                <div class="notification-icon-wrap">
+                    <i data-lucide="lock"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${levelBadge}🚫 تم حظر حسابك مؤقتاً</div>
+                    <div class="notification-message">${message || 'حاول مجدداً بعد انتهاء المدة'}</div>
+                    <div class="block-countdown">
+                        <div class="block-countdown-header">
+                            <span class="block-countdown-label">
+                                <i data-lucide="timer"></i>
+                                الوقت المتبقي
+                            </span>
+                            <span class="block-countdown-value">${formatted.text}</span>
+                        </div>
+                        <div class="block-countdown-units">${unitsHTML}</div>
+                        <div class="block-progress">
+                            <div class="block-progress-bar" style="width:${progressPercent}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            notificationEl.innerHTML = html;
+            notificationEl.className = 'notification blocked';
+            notificationWrapper.classList.add('show');
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        render();
+
+        countdownInterval = setInterval(function() {
+            remaining--;
+
+            if (remaining <= 0) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                isBlocked = false;
+
+                localStorage.removeItem('tico_blocked_until');
+                localStorage.removeItem('tico_blocked_message');
+                localStorage.removeItem('tico_blocked_total');
+                localStorage.removeItem('tico_blocked_level');
+
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-blocked');
+                submitBtn.innerHTML = '<i data-lucide="log-in"></i><span id="submitBtnText">دخول إلى حسابي</span>';
+                disableForm(false);
+                if (window.lucide) window.lucide.createIcons();
+
+                hideNotification();
+                setTimeout(function() {
+                    showNotification(
+                        'انتهت مدة الحظر. يمكنك محاولة تسجيل الدخول الآن.',
+                        'success',
+                        { title: '✅ تم رفع الحظر' }
+                    );
+                    hideNotificationTimeout = setTimeout(hideNotification, 5000);
+                }, 600);
+
+                return;
+            }
+
+            render();
+        }, 1000);
+    }
+
+    function showBlacklistedNotification(seconds, message) {
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+
+        isBlocked = true;
+        isBlacklisted = true;
+        let remaining = Math.max(1, Math.floor(seconds));
+        const totalSeconds = remaining;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.remove('btn-blocked');
+        submitBtn.classList.add('btn-blacklisted');
+        submitBtn.innerHTML = '<i data-lucide="shield-x"></i><span>في القائمة السوداء</span>';
+        disableForm(true);
+        if (window.lucide) window.lucide.createIcons();
+
+        const blacklistedUntil = Math.floor(Date.now() / 1000) + remaining;
+        localStorage.setItem('tico_blacklisted_until', String(blacklistedUntil));
+        localStorage.setItem('tico_blacklisted_message', message || '');
+        localStorage.setItem('tico_blacklisted_total', String(totalSeconds));
+
+        localStorage.removeItem('tico_blocked_until');
+        localStorage.removeItem('tico_blocked_message');
+        localStorage.removeItem('tico_blocked_total');
+        localStorage.removeItem('tico_blocked_level');
+
+        function render() {
+            const formatted = formatCountdownWithUnits(remaining);
+            const progressPercent = totalSeconds > 0
+                ? ((totalSeconds - remaining) / totalSeconds) * 100
+                : 100;
+
+            const unitsHTML = formatted.units.map(u => '<span>' + u + '</span>').join('');
+
+            const html = `
+                <div class="notification-icon-wrap">
+                    <i data-lucide="shield-x"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">⛔ أنت في القائمة السوداء</div>
+                    <div class="notification-message">${message || 'تم إدراج عنوان IP الخاص بك في القائمة السوداء. لا يمكنك تسجيل الدخول حتى انتهاء المدة.'}</div>
+                    <div class="block-countdown">
+                        <div class="block-countdown-header">
+                            <span class="block-countdown-label">
+                                <i data-lucide="timer"></i>
+                                المتبقي من الحظر الشامل
+                            </span>
+                            <span class="block-countdown-value">${formatted.text}</span>
+                        </div>
+                        <div class="block-countdown-units">${unitsHTML}</div>
+                        <div class="block-progress">
+                            <div class="block-progress-bar" style="width:${progressPercent}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            notificationEl.innerHTML = html;
+            notificationEl.className = 'notification blacklisted';
+            notificationWrapper.classList.add('show');
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        render();
+
+        countdownInterval = setInterval(function() {
+            remaining--;
+
+            if (remaining <= 0) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                isBlocked = false;
+                isBlacklisted = false;
+
+                localStorage.removeItem('tico_blacklisted_until');
+                localStorage.removeItem('tico_blacklisted_message');
+                localStorage.removeItem('tico_blacklisted_total');
+
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-blacklisted');
+                submitBtn.innerHTML = '<i data-lucide="log-in"></i><span id="submitBtnText">دخول إلى حسابي</span>';
+                disableForm(false);
+                if (window.lucide) window.lucide.createIcons();
+
+                hideNotification();
+                setTimeout(function() {
+                    showNotification(
+                        'انتهت مدة القائمة السوداء. يمكنك المحاولة مجدداً.',
+                        'success',
+                        { title: '✅ تم رفع الحظر الشامل' }
+                    );
+                    hideNotificationTimeout = setTimeout(hideNotification, 6000);
+                }, 600);
+
+                return;
+            }
+
+            render();
+        }, 1000);
+    }
+
+    /* ============================================================
+       RESTORE BLOCKED STATE ON PAGE LOAD
+       ============================================================ */
+    (function restoreBlockedState() {
+        const now = Math.floor(Date.now() / 1000);
+
+        const blacklistedUntilStr = localStorage.getItem('tico_blacklisted_until');
+        if (blacklistedUntilStr) {
+            const blacklistedUntil = parseInt(blacklistedUntilStr, 10);
+            const remaining = blacklistedUntil - now;
+            if (remaining > 0) {
+                const message = localStorage.getItem('tico_blacklisted_message') || '';
+                showBlacklistedNotification(remaining, message);
+                return;
+            } else {
+                localStorage.removeItem('tico_blacklisted_until');
+                localStorage.removeItem('tico_blacklisted_message');
+                localStorage.removeItem('tico_blacklisted_total');
+            }
+        }
+
+        const blockedUntilStr = localStorage.getItem('tico_blocked_until');
+        if (blockedUntilStr) {
+            const blockedUntil = parseInt(blockedUntilStr, 10);
+            const remaining = blockedUntil - now;
+            if (remaining > 0) {
+                const message = localStorage.getItem('tico_blocked_message') || '';
+                const level = parseInt(localStorage.getItem('tico_blocked_level') || '0', 10);
+                showBlockedNotification(remaining, message, level);
+            } else {
+                localStorage.removeItem('tico_blocked_until');
+                localStorage.removeItem('tico_blocked_message');
+                localStorage.removeItem('tico_blocked_total');
+                localStorage.removeItem('tico_blocked_level');
+            }
+        }
+    })();
+
+    /* ============================================================
+       FORM STATE
+       ============================================================ */
+    function isFormDisabled() {
+        return isBlocked || isBlacklisted || isSubmitting || isOAuthRedirecting;
+    }
+
+    function updateSubmitButton() {
+        if (isFormDisabled()) {
+            submitBtn.disabled = true;
+            return;
+        }
+        submitBtn.disabled = false;
+    }
+
+    function updateSocialButtons() {
+        const disabled = isFormDisabled();
+        document.querySelectorAll('.social-btn').forEach(function(b) {
+            b.disabled = disabled;
+            if (!disabled) {
+                b.classList.remove('loading');
+                const providerKey = b.getAttribute('data-provider');
+                const span = b.querySelector('span');
+                if (span && providerKey && OAUTH_PROVIDERS[providerKey]) {
+                    span.textContent = OAUTH_PROVIDERS[providerKey].label;
+                }
+            }
+        });
+    }
+
+    /* ============================================================
+       TOGGLE PASSWORD VISIBILITY
+       ============================================================ */
+    document.querySelectorAll('.toggle-password').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            if (this.disabled) return;
+            const targetId = this.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.innerHTML = '<i data-lucide="eye-off"></i>';
+            } else {
+                input.type = 'password';
+                this.innerHTML = '<i data-lucide="eye"></i>';
+            }
+            if (window.lucide) window.lucide.createIcons();
+        });
+    });
+
+    /* ============================================================
+       EMAIL VALIDATION
+       ============================================================ */
+    emailInput.addEventListener('input', function() {
+        if (isFormDisabled()) return;
+        const val = this.value.trim().toLowerCase();
+        if (!val || !emailRegex.test(val)) {
+            this.classList.add('input-invalid');
+            emailError.classList.add('show');
+        } else {
+            this.classList.remove('input-invalid');
+            emailError.classList.remove('show');
+        }
+    });
+
+    emailInput.addEventListener('blur', function() {
+        if (isFormDisabled()) return;
+        const val = this.value.trim();
+        if (val && !emailRegex.test(val)) {
+            this.classList.add('input-invalid');
+            emailError.classList.add('show');
+        }
+    });
+
+    /* ============================================================
+       PASSWORD VALIDATION
+       ============================================================ */
+    passwordInput.addEventListener('input', function() {
+        if (isFormDisabled()) return;
+        if (this.value.length > 0) {
+            this.classList.remove('input-invalid');
+            passwordError.classList.remove('show');
+        }
+    });
+
+    passwordInput.addEventListener('blur', function() {
+        if (isFormDisabled()) return;
+        if (!this.value) {
+            this.classList.add('input-invalid');
+            passwordError.classList.add('show');
+        }
+    });
+
+    /* ============================================================
+       OAUTH LOGIN HANDLING
+       ============================================================ */
+    function handleOAuthLogin(providerKey) {
+        if (isFormDisabled()) return;
+
+        const provider = OAUTH_PROVIDERS[providerKey];
+        if (!provider) return;
+
+        isOAuthRedirecting = true;
+        disableForm(true);
+
+        const clickedBtn = document.querySelector('.social-btn[data-provider="' + providerKey + '"]');
+        if (clickedBtn) {
+            clickedBtn.classList.add('loading');
+            const span = clickedBtn.querySelector('span');
+            if (span) span.textContent = 'جاري التحويل...';
+        }
+
+        hideNotification();
+        showNotification(
+            'جاري تحويلك إلى ' + provider.labelAr + ' لإكمال عملية الدخول الآمن...',
+            'info',
+            { title: '🔗 التحويل' }
+        );
+
+        const redirectUrl = API_BASE + provider.endpoint + '?action=start&redirect=login';
+
+        setTimeout(function() {
+            window.location.href = redirectUrl;
+        }, 900);
+    }
+
+    document.querySelectorAll('.social-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const providerKey = this.getAttribute('data-provider');
+            if (providerKey) {
+                handleOAuthLogin(providerKey);
+            }
+        });
+    });
+
+    /* ============================================================
+       OAUTH CALLBACK HANDLING ON PAGE LOAD
+       ============================================================ */
+    (function handleOAuthCallback() {
+        let params;
+        try {
+            params = new URLSearchParams(window.location.search);
+        } catch (e) {
+            return;
+        }
+
+        const oauthError = params.get('oauth_error');
+        const oauthProvider = params.get('oauth_provider');
+        const oauthCancelled = params.get('oauth_cancelled');
+        const oauthSuccess = params.get('oauth_success');
+
+        function cleanUrl() {
+            try {
+                history.replaceState(null, '', window.location.pathname);
+            } catch (e) {}
+        }
+
+        if (oauthSuccess === '1' || oauthSuccess === 'true') {
+            setTimeout(function() {
+                window.location.replace('/dashboard');
+            }, 300);
+            cleanUrl();
+            return;
+        }
+
+        if (oauthCancelled === '1' || oauthCancelled === 'true') {
+            let providerLabel = '';
+            if (oauthProvider && OAUTH_PROVIDERS[oauthProvider]) {
+                providerLabel = OAUTH_PROVIDERS[oauthProvider].labelAr;
+            } else if (oauthProvider) {
+                providerLabel = oauthProvider;
+            }
+
+            const msg = providerLabel
+                ? 'تم إلغاء عملية الدخول عبر ' + providerLabel + '. يمكنك المحاولة مجدداً أو استخدام البريد الإلكتروني.'
+                : 'تم إلغاء عملية الدخول الخارجي. يمكنك المحاولة مجدداً.';
+
+            setTimeout(function() {
+                showNotification(msg, 'info', { title: 'تم الإلغاء' });
+                hideNotificationTimeout = setTimeout(hideNotification, 6000);
+            }, 400);
+
+            cleanUrl();
+            return;
+        }
+
+        if (oauthError) {
+            const errorMap = {
+                'access_denied': 'تم رفض الوصول من قبل مزود الخدمة. يمكنك المحاولة مجدداً.',
+                'invalid_state': 'فشل التحقق الأمني. يرجى المحاولة مجدداً.',
+                'token_exchange_failed': 'فشل الاتصال بمزود الخدمة. يرجى المحاولة لاحقاً.',
+                'email_not_available': 'لم نتمكن من الحصول على بريدك الإلكتروني من مزود الخدمة. تأكد من أن بريدك متاح للعامة أو استخدم طريقة تسجيل أخرى.',
+                'email_already_exists': 'هذا البريد الإلكتروني مرتبط بحساب آخر بالفعل. يرجى تسجيل الدخول بالطريقة الأصلية.',
+                'user_creation_failed': 'تعذر إنشاء الحساب أو تسجيل الدخول. يرجى المحاولة لاحقاً.',
+                'provider_error': 'حدث خطأ غير متوقع من مزود الخدمة. يرجى المحاولة لاحقاً.',
+                'network_error': 'تعذر الاتصال بمزود الخدمة. تحقق من اتصالك بالإنترنت.',
+                'not_configured': 'هذه الخدمة غير مفعّلة حالياً. يرجى استخدام البريد الإلكتروني.'
+            };
+
+            let code;
+            try {
+                code = decodeURIComponent(oauthError);
+            } catch (e) {
+                code = oauthError;
+            }
+
+            const errorMessage = errorMap[code] || 'تعذر إكمال عملية الدخول عبر الخدمة الخارجية. يرجى المحاولة مجدداً.';
+
+            setTimeout(function() {
+                showNotification(errorMessage, 'error', { title: 'تعذر الدخول الخارجي' });
+                hideNotificationTimeout = setTimeout(hideNotification, 8000);
+            }, 400);
+
+            cleanUrl();
+        }
+    })();
+
+    /* ============================================================
+       FORM SUBMISSION
+       ============================================================ */
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (isFormDisabled()) return;
+
+        hideNotification();
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        let valid = true;
+
+        if (!email || !emailRegex.test(email)) {
+            emailInput.classList.add('input-invalid');
+            emailError.classList.add('show');
+            valid = false;
+        } else {
+            emailInput.classList.remove('input-invalid');
+            emailError.classList.remove('show');
+        }
+
+        if (!password) {
+            passwordInput.classList.add('input-invalid');
+            passwordError.classList.add('show');
+            valid = false;
+        } else {
+            passwordInput.classList.remove('input-invalid');
+            passwordError.classList.remove('show');
+        }
+
+        if (!valid) return;
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-2" style="animation:spin 0.9s linear infinite;"></i><span>جاري الدخول...</span>';
+        if (window.lucide) window.lucide.createIcons();
+
+        try {
+            const res = await fetch(API_BASE + 'login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    remember_me: rememberMe.checked
+                })
+            });
+
+            const data = await res.json();
+
+            /* Blacklist */
+            if (data.blocked && data.blacklisted && data.retry_after) {
+                isSubmitting = false;
+                showBlacklistedNotification(data.retry_after, data.message);
+                return;
+            }
+
+            /* Login block */
+            if (data.blocked && data.retry_after) {
+                isSubmitting = false;
+                showBlockedNotification(data.retry_after, data.message, data.block_level);
+                return;
+            }
+
+            /* Success */
+            if (data.success) {
+                submitBtn.innerHTML = '<i data-lucide="check-circle-2"></i><span>تم الدخول!</span>';
+                if (window.lucide) window.lucide.createIcons();
+
+                showNotification(
+                    data.message || 'تم تسجيل الدخول بنجاح، جاري تحويلك...',
+                    'success',
+                    { title: '✅ مرحباً بك' }
+                );
+
+                if (data.user) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                }
+                if (data.preferences) {
+                    localStorage.setItem('userPreferences', JSON.stringify(data.preferences));
+                }
+                if (data.timeData) {
+                    localStorage.setItem('totalTimeSeconds', data.timeData.seconds);
+                    localStorage.setItem('timeUnit', data.timeData.unit);
+                }
+                localStorage.setItem('loggedIn', 'true');
+
+                setTimeout(function() {
+                    window.location.href = '/dashboard';
+                }, 1200);
+                return;
+            }
+
+            /* Generic error */
+            let notifTitle = 'خطأ';
+            if (data.code === 'account_not_found') {
+                notifTitle = 'الحساب غير موجود';
+            } else if (data.code === 'wrong_password') {
+                notifTitle = 'كلمة المرور غير صحيحة';
+            }
+
+            showNotification(data.message || 'فشل تسجيل الدخول', 'error', { title: notifTitle });
+
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="log-in"></i><span id="submitBtnText">دخول إلى حسابي</span>';
+            if (window.lucide) window.lucide.createIcons();
+
+            clearNotificationTimers();
+            hideNotificationTimeout = setTimeout(hideNotification, 7000);
+
+        } catch (err) {
+            console.error('Login error:', err);
+            showNotification(
+                'تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.',
+                'error',
+                { title: 'فشل الاتصال' }
+            );
+
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="log-in"></i><span id="submitBtnText">دخول إلى حسابي</span>';
+            if (window.lucide) window.lucide.createIcons();
+
+            clearNotificationTimers();
+            hideNotificationTimeout = setTimeout(hideNotification, 7000);
+        }
+    });
+
+    /* ============================================================
+       KEYBOARD SUBMIT (Enter)
+       ============================================================ */
+    form.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter') return;
+        if (isFormDisabled()) return;
+
+        const target = e.target;
+        if (!target || target.tagName !== 'INPUT') return;
+
+        e.preventDefault();
+        const submitEvent = new Event('submit', { cancelable: true, bubbles: true });
+        form.dispatchEvent(submitEvent);
+    });
+
+    /* ============================================================
+       RESET OAUTH STATE ON BFCACHE RESTORE
+       ============================================================ */
+    window.addEventListener('pageshow', function(e) {
+        if (!e.persisted) return;
+
+        isOAuthRedirecting = false;
+
+        document.querySelectorAll('.social-btn').forEach(function(b) {
+            b.classList.remove('loading');
+            const provider = b.getAttribute('data-provider');
+            const span = b.querySelector('span');
+            if (span && provider && OAUTH_PROVIDERS[provider]) {
+                span.textContent = OAUTH_PROVIDERS[provider].label;
+            }
+        });
+
+        updateSocialButtons();
+        updateSubmitButton();
+    });
+
+    /* ============================================================
+       PREVENT KEYBOARD FROM AUTO-OPENING ON MOBILE
+       ============================================================ */
+    (function preventMobileAutoFocus() {
+        if (shouldAutoFocus()) return;
+
+        let userHasInteracted = false;
+
+        function markInteraction() {
+            userHasInteracted = true;
+            document.removeEventListener('touchstart', markInteraction, true);
+            document.removeEventListener('mousedown', markInteraction, true);
+            document.removeEventListener('keydown', markInteraction, true);
+        }
+
+        document.addEventListener('touchstart', markInteraction, true);
+        document.addEventListener('mousedown', markInteraction, true);
+        document.addEventListener('keydown', markInteraction, true);
+
+        setTimeout(function() {
+            if (userHasInteracted) return;
+            const active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+                try { active.blur(); } catch (e) {}
+            }
+        }, 120);
+    })();
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        if (window.lucide) window.lucide.createIcons();
+        updateSubmitButton();
+        updateSocialButtons();
+
+        /* Auto-focus ONLY on desktop devices (fine pointer + hover). */
+        if (shouldAutoFocus()) {
+            setTimeout(function() {
+                if (!isFormDisabled() && emailInput) {
+                    try {
+                        emailInput.focus({ preventScroll: true });
+                    } catch (e) {
+                        try { emailInput.focus(); } catch (err) {}
+                    }
+                }
+            }, 600);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    window.addEventListener('load', function() {
+        if (window.lucide) window.lucide.createIcons();
+        updateSubmitButton();
+        updateSocialButtons();
+    });
+
+    (function pollIcons() {
+        let tries = 0;
+        function tick() {
+            if (window.lucide && window.lucide.createIcons) {
+                try { window.lucide.createIcons(); } catch (e) {}
+                return;
+            }
+            if (++tries > 40) return;
+            setTimeout(tick, 60);
+        }
+        tick();
+    })();
+
+})();
+</script>
+<style>
+.forgot-link{background:none;border:0;color:var(--primary);font:inherit;cursor:pointer;margin-inline-start:auto}
+#resetDialog{width:min(92vw,380px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:22px;background:var(--bg);color:var(--text-dark);font-family:inherit}
+#resetDialog::backdrop{background:rgba(0,0,0,.55)}
+#resetDialog input,#resetDialog button{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:var(--radius-sm);font:inherit}
+#resetDialog input{border:1px solid var(--text-muted);background:transparent;color:inherit}
+#resetDialog button{border:0;cursor:pointer;background:var(--gradient-main);color:#fff}
+#resetDialog #resetClose{background:transparent;color:var(--text-muted)}
+#resetStep2[hidden]{display:none}
+</style>
+<dialog id="resetDialog">
+  <h3>استعادة كلمة المرور</h3>
+  <input id="resetEmail" type="email" placeholder="بريدك الإلكتروني" autocomplete="email">
+  <div id="resetStep2" hidden>
+    <input id="resetCode" inputmode="numeric" maxlength="6" placeholder="رمز التحقق (6 أرقام)" autocomplete="one-time-code">
+    <input id="resetPass" type="password" placeholder="كلمة المرور الجديدة" autocomplete="new-password">
+  </div>
+  <p id="resetMsg" role="status"></p>
+  <button type="button" id="resetGo">إرسال الرمز</button>
+  <button type="button" id="resetClose">إغلاق</button>
+</dialog>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var step = 1;
+  $('forgotBtn').onclick = function () {
+    step = 1;
+    $('resetStep2').hidden = true;
+    $('resetGo').textContent = 'إرسال الرمز';
+    $('resetMsg').textContent = '';
+    $('resetEmail').value = $('login-email').value;
+    $('resetDialog').showModal();
+  };
+  $('resetClose').onclick = function () { $('resetDialog').close(); };
+  $('resetGo').onclick = async function () {
+    var button = this;
+    button.disabled = true;
+    try {
+      var res = await fetch('/api/password/' + (step === 1 ? 'forgot' : 'reset'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: $('resetEmail').value, code: $('resetCode').value, password: $('resetPass').value })
+      });
+      var data = await res.json();
+      $('resetMsg').textContent = data.message || data.error || 'حدث خطأ';
+      if (res.ok && step === 1) {
+        step = 2;
+        $('resetStep2').hidden = false;
+        button.textContent = 'تغيير كلمة المرور';
+      } else if (res.ok) {
+        setTimeout(function () { $('resetDialog').close(); }, 1500);
+      }
+    } catch (e) {
+      $('resetMsg').textContent = 'تعذر الاتصال بالخادم';
+    }
+    button.disabled = false;
+  };
+})();
+</script>
+</body>
+</html>

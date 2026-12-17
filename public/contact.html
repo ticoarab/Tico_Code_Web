@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-plan="unknown">
+<head>
+<meta charset="UTF-8" />
+<script>
+(function(){
+  try {
+    var c = localStorage.getItem('tico_cached_plan');
+    if (c === 'guest' || c === 'free' || c === 'pro' || c === 'business') {
+      document.documentElement.setAttribute('data-plan', c);
+    }
+  } catch(e){}
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme',
+      (t === 'dark' || t === 'light') ? t :
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>تواصل معنا | تيكو كود</title>
+<meta name="description" content="تواصل مع فريق تيكو كود — Support@ticoarab.com للمشاكل، code@ticoarab.com للاستفسارات، legal@ticoarab.com للقانوني." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://tico-code-web.ticoarab.workers.dev/contact" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="apple-touch-icon" href="/assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<style>
+body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
+
+/* Header */
+.simple-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: calc(56px + var(--safe-top));
+  padding-top: var(--safe-top);
+  padding-left: calc(20px + var(--safe-left));
+  padding-right: calc(20px + var(--safe-right));
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-bottom: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.simple-header .logo { display: flex; align-items: center; gap: 10px; }
+.simple-header .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--gradient-main); display: flex; align-items: center;
+  justify-content: center; overflow: hidden;
+}
+.simple-header .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+.simple-header .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.simple-header .logo-text .ar { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.simple-header .logo-text .en { font-size: 0.55rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1.2px; }
+.simple-header .actions { display: flex; align-items: center; gap: 8px; }
+.simple-header .back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
+  color: var(--text-dark); font-weight: 700; font-size: 0.82rem;
+  transition: border-color .2s, color .2s;
+}
+.simple-header .back-link:hover { border-color: var(--secondary); color: var(--secondary); }
+.simple-header .back-link [data-lucide] { width: 14px; height: 14px; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
+  color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .2s, border-color .2s, color .2s;
+}
+.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary); transform: rotate(15deg); }
+.theme-toggle [data-lucide] { width: 18px; height: 18px; }
+
+/* Hero */
+.page-hero {
+  padding: 50px 0 30px;
+  background: var(--gradient-hero);
+  border-bottom: 1px solid var(--panel-border);
+  position: relative; overflow: hidden;
+}
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero .badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass-bg-strong); border: 1px solid var(--panel-border);
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 700; color: var(--secondary-dark);
+  margin-bottom: 16px;
+}
+.page-hero .badge [data-lucide] { width: 14px; height: 14px; }
+.page-hero h1 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 900; color: var(--text-dark);
+  letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px;
+}
+.page-hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-hero .sub {
+  color: var(--text-muted); font-size: 1rem; line-height: 1.8;
+  max-width: 720px;
+}
+
+/* Main */
+.contact-wrap { padding: 40px 0 60px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Form card */
+.form-card {
+  background: var(--panel-bg);
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 30px;
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.form-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.form-card-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.form-card-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: var(--gradient-main); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(11,59,92,0.24);
+  flex-shrink: 0;
+}
+.form-card-icon [data-lucide] { width: 23px; height: 23px; }
+.form-card-head h2 {
+  font-size: 1.25rem; font-weight: 900; color: var(--text-dark);
+  margin-bottom: 3px;
+}
+.form-card-head p {
+  font-size: 0.85rem; color: var(--text-muted); margin: 0;
+}
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-size: 0.85rem; font-weight: 800; color: var(--text-dark);
+  display: flex; align-items: center; gap: 6px;
+}
+.form-group label .req { color: var(--danger); font-weight: 900; }
+.form-group label .opt { color: var(--text-muted); font-weight: 600; font-size: 0.75rem; }
+.form-group label [data-lucide] { width: 14px; height: 14px; color: var(--secondary); }
+
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap input,
+.input-wrap textarea {
+  width: 100%;
+  padding: 12px 42px 12px 14px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text-dark);
+  background: var(--panel-bg-soft);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  resize: vertical;
+}
+.input-wrap input:focus,
+.input-wrap textarea:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(0,168,204,0.12);
+  background: var(--panel-bg);
+}
+.input-wrap textarea { min-height: 120px; padding-top: 13px; line-height: 1.7; }
+.input-wrap input.invalid,
+.input-wrap textarea.invalid { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(231,76,60,0.12); }
+.input-wrap .icon {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); pointer-events: none; display: flex; align-items: center;
+}
+.input-wrap textarea ~ .icon { top: 20px; transform: none; }
+.input-wrap .icon [data-lucide] { width: 17px; height: 17px; }
+.input-wrap input:focus ~ .icon,
+.input-wrap textarea:focus ~ .icon { color: var(--secondary); }
+.input-wrap.ltr input { direction: ltr; text-align: left; padding-left: 42px; padding-right: 14px; }
+.input-wrap.ltr .icon { right: auto; left: 14px; }
+
+.field-error {
+  font-size: 0.76rem; color: var(--danger); font-weight: 700;
+  display: none; align-items: center; gap: 5px;
+}
+.field-error.show { display: flex; }
+.field-error [data-lucide] { width: 13px; height: 13px; }
+
+.hp-field {
+  position: absolute; left: -9999px; width: 1px; height: 1px;
+  opacity: 0; pointer-events: none;
+}
+
+.btn-submit {
+  background: var(--gradient-accent);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 8px 22px rgba(30,215,96,0.28);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 4px;
+}
+.btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(30,215,96,0.35); }
+.btn-submit:active:not(:disabled) { transform: scale(0.98); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-submit [data-lucide] { width: 18px; height: 18px; }
+.spinner-icon { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Notifications */
+.notif {
+  display: none;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700; font-size: 0.88rem;
+  align-items: flex-start; gap: 11px;
+  margin-bottom: 16px;
+  border-right: 4px solid transparent;
+  line-height: 1.6;
+}
+.notif.show { display: flex; animation: notifIn .35s ease; }
+@keyframes notifIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.notif [data-lucide] { width: 19px; height: 19px; flex-shrink: 0; margin-top: 2px; }
+.notif.success { background: var(--accent-soft); border-right-color: var(--accent); color: #0b6e3a; }
+.notif.error { background: var(--danger-soft); border-right-color: var(--danger); color: #a93226; }
+.notif.info { background: var(--secondary-soft); border-right-color: var(--secondary); color: var(--secondary-dark); }
+html[data-theme="dark"] .notif.success { color: #4ef08b; }
+html[data-theme="dark"] .notif.error { color: #ff8a7a; }
+html[data-theme="dark"] .notif.info { color: var(--secondary); }
+
+/* Info sidebar */
+.info-column { display: flex; flex-direction: column; position: sticky; top: 76px; }
+.info-card {
+  background: var(--panel-bg);
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--glass-shadow);
+  position: relative; overflow: hidden;
+}
+.info-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-main);
+}
+.info-head {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.info-head-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: var(--gradient-main); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(11,59,92,0.22);
+  flex-shrink: 0;
+}
+.info-head-icon [data-lucide] { width: 22px; height: 22px; }
+.info-head h3 { font-size: 1.1rem; font-weight: 900; color: var(--text-dark); margin-bottom: 2px; }
+.info-head p { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin: 0; }
+
+.info-section { margin-bottom: 20px; }
+.info-section:last-child { margin-bottom: 0; }
+.info-section-title {
+  font-size: 0.74rem; font-weight: 800; color: var(--secondary-dark);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.info-section-title [data-lucide] { width: 13px; height: 13px; }
+
+.location-box {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--secondary-soft), var(--accent-soft));
+  border: 1px solid var(--panel-border);
+}
+.loc-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--panel-bg); color: var(--secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.loc-icon [data-lucide] { width: 18px; height: 18px; }
+.loc-text strong { display: block; font-size: 0.9rem; font-weight: 800; color: var(--text-dark); }
+.loc-text span { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+.email-list { display: flex; flex-direction: column; gap: 8px; }
+.email-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border-radius: var(--radius-sm);
+  background: var(--panel-bg-soft);
+  border: 1px solid var(--panel-border);
+  color: var(--text-dark);
+  transition: transform .15s, border-color .15s;
+}
+.email-item:hover { transform: translateY(-1px); border-color: var(--secondary); }
+.email-item .em-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--gradient-main); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.email-item .em-icon [data-lucide] { width: 17px; height: 17px; }
+.email-item .em-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.email-item .em-text {
+  font-size: 0.83rem; font-weight: 800;
+  direction: ltr; text-align: left;
+  font-family: 'SF Mono', 'Courier New', monospace;
+  color: var(--text-dark);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.email-item .em-desc { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+
+.hours-box {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  background: var(--panel-bg-soft);
+  border: 1px solid var(--panel-border);
+}
+.hours-box .hours-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--panel-bg); color: var(--accent-dark);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hours-box .hours-icon [data-lucide] { width: 18px; height: 18px; }
+.hours-text strong { display: block; font-size: 0.88rem; font-weight: 800; color: var(--text-dark); }
+.hours-text span { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+
+/* Simple footer */
+.simple-footer {
+  background: var(--primary-dark); color: rgba(255,255,255,0.7);
+  padding: 20px; text-align: center; font-size: 0.82rem;
+}
+.simple-footer strong { color: #fff; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+  .info-column { position: static; }
+  .page-hero { padding: 36px 0 24px; }
+  .page-hero h1 { font-size: 1.7rem; }
+  .page-hero .sub { font-size: 0.92rem; }
+  .form-card { padding: 24px 20px; }
+  .form-card-head h2 { font-size: 1.1rem; }
+  .form-row { grid-template-columns: 1fr; gap: 10px; }
+  .info-card { padding: 22px 18px; }
+}
+@media (max-width: 480px) {
+  .page-hero h1 { font-size: 1.5rem; }
+  .form-card { padding: 20px 16px; }
+  .simple-header .back-link span { display: none; }
+  .simple-header .back-link { padding: 8px; }
+  .input-wrap input,
+  .input-wrap textarea { font-size: 16px; }
+}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+
+<header class="simple-header">
+  <a href="/" class="logo">
+    <span class="logo-icon"><img src="/assets/logo.png" alt="تيكو كود" /></span>
+    <div class="logo-text"><span class="ar">تيكو كود</span><span class="en">TICO CODE</span></div>
+  </a>
+  <div class="actions">
+    <a href="/" class="back-link">
+      <i data-lucide="arrow-right"></i>
+      <span>الرئيسية</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
+      <i data-lucide="moon"></i>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="badge"><i data-lucide="mail"></i> نحن هنا من أجلك</span>
+    <h1>تواصل <span class="gradient-text">معنا</span></h1>
+    <p class="sub">فريق تيكو كود في خدمتك. أرسل لنا رسالة عبر النموذج، أو تواصل معنا مباشرة عبر البريد المناسب لاحتياجك.</p>
+  </div>
+</section>
+
+<section class="contact-wrap">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Form -->
+      <div class="form-card">
+        <div class="form-card-head">
+          <div class="form-card-icon"><i data-lucide="send"></i></div>
+          <div>
+            <h2>أرسل لنا رسالة</h2>
+            <p>املأ النموذج وسنرد عليك خلال 24-48 ساعة</p>
+          </div>
+        </div>
+
+        <div id="formNotif" class="notif" role="alert"></div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+
+          <!-- Honeypot -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName"><i data-lucide="user"></i> الاسم الكامل <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input type="text" id="fullName" name="fullName" placeholder="مثال: محمد أحمد" autocomplete="name" required maxlength="100" />
+                <span class="icon"><i data-lucide="user"></i></span>
+              </div>
+              <div class="field-error" id="err-fullName"><i data-lucide="alert-circle"></i><span>الاسم الكامل مطلوب</span></div>
+            </div>
+            <div class="form-group">
+              <label for="email"><i data-lucide="mail"></i> البريد الإلكتروني <span class="req">*</span></label>
+              <div class="input-wrap ltr">
+                <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email" required maxlength="190" />
+                <span class="icon"><i data-lucide="mail"></i></span>
+              </div>
+              <div class="field-error" id="err-email"><i data-lucide="alert-circle"></i><span>بريد إلكتروني غير صحيح</span></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone"><i data-lucide="phone"></i> رقم الهاتف <span class="opt">(اختياري)</span></label>
+              <div class="input-wrap ltr">
+                <input type="tel" id="phone" name="phone" placeholder="+212 6XX XXX XXX" autocomplete="tel" maxlength="25" />
+                <span class="icon"><i data-lucide="phone"></i></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject"><i data-lucide="tag"></i> الموضوع <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input type="text" id="subject" name="subject" placeholder="مثال: استفسار عن التصدير" required maxlength="200" />
+                <span class="icon"><i data-lucide="tag"></i></span>
+              </div>
+              <div class="field-error" id="err-subject"><i data-lucide="alert-circle"></i><span>الموضوع مطلوب</span></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message"><i data-lucide="message-square"></i> الرسالة <span class="req">*</span></label>
+            <div class="input-wrap">
+              <textarea id="message" name="message" placeholder="اكتب رسالتك هنا بالتفصيل... (10 أحرف على الأقل)" required maxlength="5000"></textarea>
+              <span class="icon"><i data-lucide="message-square"></i></span>
+            </div>
+            <div class="field-error" id="err-message"><i data-lucide="alert-circle"></i><span>الرسالة يجب أن تكون 10 أحرف على الأقل</span></div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i data-lucide="send"></i>
+            <span id="submitText">إرسال الرسالة</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Info sidebar -->
+      <aside class="info-column">
+        <div class="info-card">
+          <div class="info-head">
+            <span class="info-head-icon"><i data-lucide="contact"></i></span>
+            <div>
+              <h3>معلومات التواصل</h3>
+              <p>كل ما تحتاجه للوصول إلينا</p>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4 class="info-section-title"><i data-lucide="map-pin"></i> الموقع الجغرافي</h4>
+            <div class="location-box">
+              <span class="loc-icon"><i data-lucide="map-pin"></i></span>
+              <div class="loc-text">
+                <strong>المملكة المغربية</strong>
+                <span>مدينة تطوان</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4 class="info-section-title"><i data-lucide="mail"></i> البريد الإلكتروني</h4>
+            <div class="email-list">
+              <a href="mailto:support@ticoarab.com" class="email-item">
+                <span class="em-icon"><i data-lucide="life-buoy"></i></span>
+                <span class="em-content">
+                  <span class="em-text">support@ticoarab.com</span>
+                  <span class="em-desc">للمشاكل التقنية والأعطال</span>
+                </span>
+              </a>
+              <a href="mailto:code@ticoarab.com" class="email-item">
+                <span class="em-icon"><i data-lucide="code-2"></i></span>
+                <span class="em-content">
+                  <span class="em-text">code@ticoarab.com</span>
+                  <span class="em-desc">للاستفسارات العامة</span>
+                </span>
+              </a>
+              <a href="mailto:legal@ticoarab.com" class="email-item">
+                <span class="em-icon"><i data-lucide="scale"></i></span>
+                <span class="em-content">
+                  <span class="em-text">legal@ticoarab.com</span>
+                  <span class="em-desc">للمسائل القانونية</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4 class="info-section-title"><i data-lucide="clock"></i> ساعات الرد</h4>
+            <div class="hours-box">
+              <span class="hours-icon"><i data-lucide="clock"></i></span>
+              <div class="hours-text">
+                <strong>خلال 24-48 ساعة</strong>
+                <span>الاثنين - الجمعة، 9:00 - 18:00 (توقيت المغرب)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<footer class="simple-footer">
+  &copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var API = '/api/';
+
+  function $(s) { return document.querySelector(s); }
+  function refreshIcons() {
+    if (window.lucide && window.lucide.createIcons) {
+      try { window.lucide.createIcons(); } catch(e) {}
+    }
+  }
+
+  // Theme
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      themeToggle.innerHTML = '<i data-lucide="sun"></i>';
+    }
+    themeToggle.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e) {}
+      this.innerHTML = next === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+      refreshIcons();
+    });
+  }
+
+  // Elements
+  var form = document.getElementById('contactForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitText = document.getElementById('submitText');
+  var notif = document.getElementById('formNotif');
+  var fullNameInput = document.getElementById('fullName');
+  var emailInput = document.getElementById('email');
+  var phoneInput = document.getElementById('phone');
+  var subjectInput = document.getElementById('subject');
+  var messageInput = document.getElementById('message');
+  var websiteInput = document.getElementById('website');
+
+  var isSubmitting = false;
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function showNotif(type, msg) {
+    var icons = { success: 'check-circle-2', error: 'x-circle', info: 'info' };
+    notif.innerHTML = '<i data-lucide="' + (icons[type] || 'info') + '"></i><span>' + msg + '</span>';
+    notif.className = 'notif show ' + type;
+    refreshIcons();
+  }
+  function hideNotif() {
+    notif.className = 'notif';
+    notif.innerHTML = '';
+  }
+
+  function validateField(input, errorEl, isValid) {
+    if (isValid) {
+      input.classList.remove('invalid');
+      if (errorEl) errorEl.classList.remove('show');
+      return true;
+    } else {
+      input.classList.add('invalid');
+      if (errorEl) errorEl.classList.add('show');
+      return false;
+    }
+  }
+
+  // Live validation on input
+  emailInput.addEventListener('input', function() {
+    var v = this.value.trim();
+    if (v && emailRegex.test(v)) {
+      this.classList.remove('invalid');
+      document.getElementById('err-email').classList.remove('show');
+    }
+  });
+  ['fullName', 'subject', 'message'].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function() {
+      var minLen = (id === 'message') ? 10 : ((id === 'subject') ? 3 : 2);
+      if (this.value.trim().length >= minLen) {
+        this.classList.remove('invalid');
+        document.getElementById('err-' + id).classList.remove('show');
+      }
+    });
+  });
+
+  // Submit
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (isSubmitting) return;
+    hideNotif();
+
+    var fullName = fullNameInput.value.trim();
+    var email = emailInput.value.trim().toLowerCase();
+    var phone = phoneInput.value.trim();
+    var subject = subjectInput.value.trim();
+    var message = messageInput.value.trim();
+    var website = websiteInput.value;
+
+    var valid = true;
+    if (!fullName || fullName.length < 2) { valid = validateField(fullNameInput, document.getElementById('err-fullName'), false) && valid; }
+    else { validateField(fullNameInput, document.getElementById('err-fullName'), true); }
+
+    if (!email || !emailRegex.test(email)) { valid = validateField(emailInput, document.getElementById('err-email'), false) && valid; }
+    else { validateField(emailInput, document.getElementById('err-email'), true); }
+
+    if (!subject || subject.length < 3) { valid = validateField(subjectInput, document.getElementById('err-subject'), false) && valid; }
+    else { validateField(subjectInput, document.getElementById('err-subject'), true); }
+
+    if (!message || message.length < 10) { valid = validateField(messageInput, document.getElementById('err-message'), false) && valid; }
+    else { validateField(messageInput, document.getElementById('err-message'), true); }
+
+    if (!valid) {
+      showNotif('error', 'يرجى تصحيح الحقول المطلوبة قبل الإرسال');
+      return;
+    }
+
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i data-lucide="loader-2" class="spinner-icon"></i><span>جاري الإرسال...</span>';
+    refreshIcons();
+
+    try {
+      var res = await fetch(API + 'contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          full_name: fullName,
+          email: email,
+          phone: phone,
+          subject: subject,
+          message: message,
+          website: website
+        })
+      });
+
+      var data = null;
+      try { data = await res.json(); } catch(e) {}
+
+      if (res.ok && data && data.success) {
+        showNotif('success', data.message || 'تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
+        form.reset();
+        submitBtn.innerHTML = '<i data-lucide="check-circle-2"></i><span>تم الإرسال</span>';
+        refreshIcons();
+        setTimeout(function() {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="send"></i><span id="submitText">إرسال الرسالة</span>';
+          refreshIcons();
+        }, 3500);
+      } else {
+        var msg = (data && data.message) || 'تعذر إرسال الرسالة';
+        showNotif('error', msg);
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="send"></i><span>إرسال الرسالة</span>';
+        refreshIcons();
+      }
+    } catch (err) {
+      console.error('contact error:', err);
+      showNotif('error', 'تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.');
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i data-lucide="send"></i><span>إرسال الرسالة</span>';
+      refreshIcons();
+    }
+  });
+
+  refreshIcons();
+  window.addEventListener('load', refreshIcons);
+})();
+</script>
+
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

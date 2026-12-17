@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>اختبار الاشتراكات — تيكو كود</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:#0a1628;color:#eaf2fb;padding:20px;line-height:1.6;direction:rtl}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.6rem;margin-bottom:8px;color:#4dd4f0}
+.sub{color:#9ab0c8;margin-bottom:24px;font-size:.9rem}
+.card{background:#142237;border:1px solid #22374f;border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1rem;color:#4dd4f0;margin-bottom:12px}
+label{display:block;font-size:.82rem;font-weight:700;color:#9ab0c8;margin-bottom:6px;margin-top:10px}
+label:first-of-type{margin-top:0}
+input,select{width:100%;padding:10px 12px;background:#0a1628;border:1.5px solid #22374f;border-radius:9px;color:#eaf2fb;font-family:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#4dd4f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:linear-gradient(135deg,#0b3b5c,#00a8cc);color:#fff;border:none;padding:11px 18px;border-radius:9px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:12px;width:100%}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+button.success{background:linear-gradient(135deg,#1ed760,#17b854)}
+button.ghost{background:#22374f}
+.result{margin-top:12px;padding:12px;border-radius:9px;font-family:'Courier New',monospace;font-size:.78rem;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow-y:auto;direction:ltr;text-align:left}
+.result.ok{background:rgba(30,215,96,.1);border:1px solid rgba(30,215,96,.3);color:#7ef0a4}
+.result.err{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#ff8a7a}
+.result.idle{background:#0a1628;border:1px solid #22374f;color:#7a90a8}
+.status-bar{background:#142237;border:1px solid #22374f;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.85rem}
+.status-bar strong{color:#4dd4f0}
+.plan-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:800;margin-right:6px}
+.plan-free{background:rgba(154,176,200,.2);color:#9ab0c8}
+.plan-pro{background:rgba(30,215,96,.2);color:#1ed760}
+.plan-business{background:rgba(241,196,15,.2);color:#f1c40f}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+<div class="container">
+<h1>💳 اختبار الاشتراكات</h1>
+<p class="sub">تأكد من تسجيل الدخول أولاً. تجاوز حقل "manual" إذا لم تكن تريد استخدام Stripe.</p>
+
+<div class="status-bar" id="statusBar">الحالة: <strong>جارٍ الفحص...</strong></div>
+
+<div class="card">
+<h2>1. الخطط المتاحة (public)</h2>
+<button onclick="testPlans()">GET /api/subscriptions/plans</button>
+<div class="result idle" id="r-plans">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>2. اشتراكي الحالي</h2>
+<button onclick="testCurrent()">GET /api/subscriptions/current</button>
+<div class="result idle" id="r-current">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>3. إنشاء جلسة Stripe Checkout</h2>
+<div class="row">
+<div><label>الخطة</label>
+<select id="ck-plan">
+<option value="pro">Pro</option>
+<option value="business">Business</option>
+</select>
+</div>
+<div><label>الفوترة</label>
+<select id="ck-billing">
+<option value="monthly">شهري</option>
+<option value="yearly">سنوي</option>
+</select>
+</div>
+</div>
+<button onclick="testCheckout()">POST /api/subscriptions/checkout</button>
+<div class="result idle" id="r-checkout">لم يُختبر</div>
+<p id="checkoutLink" style="margin-top:10px;font-size:.85rem;color:#4dd4f0"></p>
+</div>
+
+<div class="card">
+<h2>4. التحقق من جلسة (بعد redirect من Stripe)</h2>
+<label>Session ID</label>
+<input id="verify-session" placeholder="cs_test_..."/>
+<button onclick="testVerify()">POST /api/subscriptions/verify</button>
+<div class="result idle" id="r-verify">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>5. تفعيل يدوي (Admin — لاختبار بدون Stripe)</h2>
+<div class="row">
+<div><label>User ID</label><input id="manual-user-id" type="number" value="1"/></div>
+<div><label>الخطة</label>
+<select id="manual-plan">
+<option value="pro">Pro</option>
+<option value="business">Business</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div><label>الفوترة</label>
+<select id="manual-billing">
+<option value="monthly">شهري</option>
+<option value="yearly">سنوي</option>
+</select>
+</div>
+</div>
+<button class="success" onclick="testManualActivate()">POST /api/subscriptions/admin-activate</button>
+<div class="result idle" id="r-manual">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>6. إلغاء اشتراكي</h2>
+<button class="danger" onclick="testCancel()">POST /api/subscriptions/cancel</button>
+<div class="result idle" id="r-cancel">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>7. كل الاشتراكات (Admin)</h2>
+<button onclick="testAdminAll()">GET /api/subscriptions/admin-all</button>
+<div class="result idle" id="r-admin-all">لم يُختبر</div>
+</div>
+
+<div class="card">
+<h2>🧹 أدوات</h2>
+<button class="ghost" onclick="clearAll()">مسح النتائج</button>
+</div>
+
+</div>
+
+<script>
+const API = window.location.origin + '/api';
+const $ = (id) => document.getElementById(id);
+
+function show(id, ok, data) {
+  const el = $('r-' + id);
+  el.className = 'result ' + (ok ? 'ok' : 'err');
+  el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+}
+function busy(id) { const el = $('r-' + id); el.className = 'result idle'; el.textContent = 'جارٍ...'; }
+
+async function call(method, path, body) {
+  const opts = { method, credentials: 'include', headers: { 'Accept': 'application/json' } };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const res = await fetch(API + path, opts);
+    const text = await res.text();
+    let json; try { json = JSON.parse(text); } catch { json = { raw: text }; }
+    return { ok: res.ok, status: res.status, data: json };
+  } catch (e) { return { ok: false, status: 0, data: { error: String(e) } }; }
+}
+
+async function updateStatus() {
+  const r = await call('GET', '/subscriptions/current');
+  const el = $('statusBar');
+  if (r.ok && r.data.subscription) {
+    const s = r.data.subscription;
+    const planCls = 'plan-' + s.effective_plan;
+    el.innerHTML = 'الحالة: <strong>مسجل</strong> · الخطة: <span class="plan-badge ' + planCls + '">' + s.effective_plan + '</span>' +
+      (s.billing ? ' (' + s.billing + ')' : '') +
+      ' · الحالة: ' + s.status +
+      (s.next_payment_at ? ' · التجديد: ' + s.next_payment_at : '');
+  } else {
+    el.innerHTML = 'الحالة: <strong>غير مسجل أو غير مشترك</strong>';
+  }
+}
+updateStatus();
+
+async function testPlans() { busy('plans'); const r = await call('GET', '/subscriptions/plans'); show('plans', r.ok && r.data.success, r.data); }
+async function testCurrent() { busy('current'); const r = await call('GET', '/subscriptions/current'); show('current', r.ok && r.data.success, r.data); updateStatus(); }
+
+async function testCheckout() {
+  busy('checkout');
+  $('checkoutLink').innerHTML = '';
+  const r = await call('POST', '/subscriptions/checkout', {
+    plan: $('ck-plan').value,
+    billing: $('ck-billing').value
+  });
+  show('checkout', r.ok && r.data.success, r.data);
+  if (r.ok && r.data.url) {
+    $('checkoutLink').innerHTML = '🔗 <a href="' + r.data.url + '" target="_blank" style="color:#1ed760;text-decoration:underline">افتح صفحة الدفع في Stripe</a> · Session: <code>' + r.data.session_id + '</code>';
+    $('verify-session').value = r.data.session_id || '';
+  }
+}
+
+async function testVerify() {
+  busy('verify');
+  const r = await call('POST', '/subscriptions/verify', { session_id: $('verify-session').value.trim() });
+  show('verify', r.ok && r.data.success, r.data);
+  updateStatus();
+}
+
+async function testManualActivate() {
+  busy('manual');
+  const r = await call('POST', '/subscriptions/admin-activate', {
+    user_id: parseInt($('manual-user-id').value, 10),
+    plan: $('manual-plan').value,
+    billing: $('manual-billing').value
+  });
+  show('manual', r.ok && r.data.success, r.data);
+  updateStatus();
+}
+
+async function testCancel() {
+  busy('cancel');
+  const r = await call('POST', '/subscriptions/cancel', {});
+  show('cancel', r.ok && r.data.success, r.data);
+  updateStatus();
+}
+
+async function testAdminAll() { busy('admin-all'); const r = await call('GET', '/subscriptions/admin-all'); show('admin-all', r.ok && r.data.success, r.data); }
+function clearAll() { document.querySelectorAll('.result').forEach(el => { el.className = 'result idle'; el.textContent = 'لم يُختبر'; }); }
+</script>
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>
