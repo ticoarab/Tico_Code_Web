@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>لوحة المشرف (القديمة) — تيكو كود</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --primary:#0b3b5c;--primary-dark:#082b44;--primary-soft:rgba(11,59,92,0.08);
+    --secondary:#00a8cc;--secondary-dark:#0082a0;--secondary-soft:rgba(0,168,204,0.12);
+    --accent:#1ed760;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.12);
+    --danger:#e74c3c;--danger-dark:#c0392b;--danger-soft:rgba(231,76,60,0.10);
+    --warning:#f1c40f;--warning-dark:#d4ac0d;--warning-soft:rgba(241,196,15,0.14);
+    --purple:#8e44ad;--purple-dark:#6c3483;--purple-soft:rgba(142,68,173,0.12);
+    --bg:#eef4fb;--text-dark:#0a1a2b;--text-muted:#4a6076;--text-soft:#6b8299;
+    --panel-bg:#ffffff;--panel-bg-soft:#f5f9fe;--panel-border:#d4e2ee;--panel-border-strong:#b8cee0;
+    --radius:16px;--radius-lg:20px;--radius-sm:10px;--radius-pill:999px;
+    --font:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --header-height:64px;--sidebar-width:250px;
+    --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+    --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+}
+html[data-theme="dark"]{
+    --primary:#7cc4f0;--primary-dark:#0a1628;--primary-soft:rgba(124,196,240,0.10);
+    --secondary:#4dd4f0;--secondary-dark:#00a8cc;--secondary-soft:rgba(77,212,240,0.14);
+    --bg:#0a1628;--text-dark:#eaf2fb;--text-muted:#9ab0c8;--text-soft:#7a90a8;
+    --panel-bg:#142237;--panel-bg-soft:#1a2c45;--panel-border:#22374f;--panel-border-strong:#2d4661;
+}
+html{-webkit-text-size-adjust:100%;height:100%;height:100dvh}
+body{font-family:var(--font);background:var(--bg);color:var(--text-dark);min-height:100vh;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+body.modal-open{overflow:hidden}
+[data-lucide]{width:1.15em;height:1.15em;stroke-width:2;vertical-align:middle;display:inline-block;flex-shrink:0;pointer-events:none}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font);border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+
+/* HEADER */
+.app-header{position:fixed;top:0;left:0;right:0;z-index:500;height:calc(var(--header-height) + var(--safe-top));padding-top:var(--safe-top);padding-left:calc(20px + var(--safe-left));padding-right:calc(20px + var(--safe-right));background:var(--panel-bg);border-bottom:1px solid var(--panel-border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.header-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.header-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.header-icon img{width:100%;height:100%;object-fit:cover}
+.header-title{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.header-title .name{font-size:1.05rem;font-weight:800;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-title .sub{font-size:0.72rem;color:var(--text-muted);font-weight:700;letter-spacing:0.5px}
+.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.admin-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;border-radius:var(--radius-pill);font-size:0.74rem;font-weight:800;box-shadow:0 4px 12px rgba(142,68,173,0.3)}
+.admin-badge [data-lucide]{width:13px;height:13px}
+.header-btn{width:40px;height:40px;border-radius:12px;background:var(--panel-bg-soft);border:1.5px solid var(--panel-border);color:var(--text-dark);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,border-color .15s,color .15s}
+.header-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+.header-btn [data-lucide]{width:18px;height:18px}
+
+/* WRAPPER */
+.app-wrapper{display:flex;flex:1;padding-top:calc(var(--header-height) + var(--safe-top));min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-width);background:var(--panel-bg);border-left:1px solid var(--panel-border);padding:18px 12px;position:fixed;top:calc(var(--header-height) + var(--safe-top));bottom:0;right:0;overflow-y:auto;flex-shrink:0;z-index:100}
+.sidebar-section-label{font-size:0.68rem;font-weight:800;color:var(--text-soft);letter-spacing:1.3px;text-transform:uppercase;padding:12px 14px 6px}
+.sidebar nav{display:flex;flex-direction:column;gap:3px}
+.sidebar nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text-muted);font-weight:700;font-size:0.93rem;cursor:pointer;transition:background .15s,color .15s}
+.sidebar nav a [data-lucide]{width:19px;height:19px}
+.sidebar nav a.active{background:var(--primary);color:#fff}
+.sidebar nav a:hover:not(.active){background:var(--panel-bg-soft);color:var(--text-dark)}
+
+/* MAIN */
+.main-content{flex:1;margin-right:var(--sidebar-width);padding:24px 24px 60px;min-width:0}
+.page{display:none}
+.page.active{display:block;animation:pageIn .2s ease-out}
+@keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.page-title{display:flex;align-items:center;gap:14px}
+.page-title-icon{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(11,59,92,0.22)}
+.page-title-icon [data-lucide]{width:26px;height:26px}
+.page-title-text h2{font-size:1.5rem;font-weight:800;color:var(--text-dark);line-height:1.2}
+.page-title-text p{font-size:0.86rem;color:var(--text-muted);margin-top:2px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{padding:10px 18px;border-radius:12px;font-weight:700;font-size:0.88rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent;font-family:var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.btn [data-lucide]{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 14px rgba(11,59,92,0.22)}
+.btn-primary:hover{box-shadow:0 8px 22px rgba(11,59,92,0.28)}
+.btn-secondary{background:var(--panel-bg);color:var(--text-dark);border-color:var(--panel-border-strong)}
+.btn-secondary:hover{border-color:var(--secondary);color:var(--secondary)}
+.btn-danger{background:linear-gradient(135deg,var(--danger),var(--danger-dark));color:#fff;box-shadow:0 4px 14px rgba(231,76,60,0.22)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff}
+.btn-purple{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff}
+.btn-warning{background:linear-gradient(135deg,var(--warning),var(--warning-dark));color:#7d6608}
+.btn-sm{padding:7px 14px;font-size:0.8rem}
+.btn-sm [data-lucide]{width:14px;height:14px}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.stat-card.green::before{background:linear-gradient(90deg,var(--accent),var(--accent-dark))}
+.stat-card.orange::before{background:linear-gradient(90deg,var(--warning),var(--warning-dark))}
+.stat-card.red::before{background:linear-gradient(90deg,var(--danger),var(--danger-dark))}
+.stat-card.purple::before{background:linear-gradient(90deg,var(--purple),var(--purple-dark))}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.stat-icon{width:38px;height:38px;border-radius:11px;background:rgba(0,168,204,0.12);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center}
+.stat-card.green .stat-icon{background:var(--accent-soft);color:var(--accent-dark)}
+.stat-card.orange .stat-icon{background:var(--warning-soft);color:var(--warning-dark)}
+.stat-card.red .stat-icon{background:var(--danger-soft);color:var(--danger)}
+.stat-card.purple .stat-icon{background:var(--purple-soft);color:var(--purple)}
+.stat-icon [data-lucide]{width:19px;height:19px}
+.stat-number{font-size:1.9rem;font-weight:900;color:var(--text-dark);line-height:1.1;direction:ltr;text-align:right;font-feature-settings:"tnum"}
+.stat-label{font-size:0.8rem;color:var(--text-muted);font-weight:700;margin-top:2px}
+
+/* SECTION CARD */
+.section-card{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px}
+.section-card-title{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;color:var(--text-dark);margin-bottom:16px}
+.section-card-title [data-lucide]{width:20px;height:20px;color:var(--secondary)}
+
+/* TOOLBAR */
+.toolbar{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.search-box{position:relative;flex:1;min-width:220px}
+.search-box input{width:100%;padding:10px 40px 10px 14px;border:1.5px solid var(--panel-border);border-radius:11px;font-family:var(--font);font-size:15px;background:var(--panel-bg-soft);color:var(--text-dark);outline:none;min-height:42px}
+.search-box input:focus{border-color:var(--secondary)}
+.search-box [data-lucide]{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--secondary);pointer-events:none;width:16px;height:16px}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:var(--radius-pill);background:var(--panel-bg-soft);border:1px solid var(--panel-border);color:var(--text-muted);font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-family:var(--font)}
+.chip:hover{border-color:var(--secondary)}
+.chip.active{background:var(--primary);color:#fff;border-color:transparent}
+.chip [data-lucide]{width:13px;height:13px}
+
+/* TABLE */
+.data-table{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:var(--radius);overflow:hidden}
+.data-table-head,.data-table-row{display:grid;gap:8px;padding:12px 14px;align-items:center}
+.data-table-head{background:var(--panel-bg-soft);border-bottom:1px solid var(--panel-border);font-weight:800;font-size:0.74rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px}
+.data-table-head > div{display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.data-table-body{display:flex;flex-direction:column}
+.data-table-row{border-bottom:1px solid var(--panel-border);transition:background .15s}
+.data-table-row:last-child{border-bottom:none}
+.data-table-row:hover{background:var(--panel-bg-soft)}
+.data-table-row.banned{background:linear-gradient(90deg,transparent,rgba(231,76,60,0.04))}
+
+.users-grid{grid-template-columns:minmax(180px,1.5fr) 90px 70px 70px 110px 95px 260px}
+.projects-grid-template{grid-template-columns:minmax(180px,1.4fr) minmax(120px,1fr) 70px 80px 90px 90px 240px}
+
+.user-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;flex-shrink:0;position:relative}
+.data-table-row.is-admin .user-avatar{background:linear-gradient(135deg,var(--purple),var(--purple-dark))}
+.status-dot{position:absolute;bottom:-2px;left:-2px;width:12px;height:12px;border-radius:50%;background:#95a5a6;border:2px solid var(--panel-bg)}
+.status-dot.online{background:var(--accent)}
+
+.user-cell{display:flex;align-items:center;gap:10px;min-width:0}
+.user-cell-info{min-width:0;flex:1}
+.user-cell-name{font-weight:800;font-size:0.88rem;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-cell-email{font-size:0.74rem;color:var(--text-muted);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cell-center{text-align:center;font-weight:700;font-size:0.85rem;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-center.muted{color:var(--text-muted);font-size:0.8rem;font-weight:600}
+
+.role-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:8px;font-size:0.68rem;font-weight:800;white-space:nowrap}
+.role-tag.admin{background:var(--purple-soft);color:var(--purple)}
+.role-tag.user{background:var(--secondary-soft);color:var(--secondary-dark)}
+.role-tag [data-lucide]{width:10px;height:10px}
+
+.status-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:8px;font-size:0.68rem;font-weight:800;white-space:nowrap}
+.status-tag.active{background:var(--accent-soft);color:var(--accent-dark)}
+.status-tag.inactive{background:rgba(149,165,166,0.18);color:#5a6b6e}
+.status-tag.banned{background:var(--danger-soft);color:var(--danger)}
+.status-tag [data-lucide]{width:10px;height:10px}
+
+.actions-cell{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.btn-act{padding:5px 8px;border-radius:7px;font-size:0.7rem;font-weight:800;display:inline-flex;align-items:center;gap:3px;border:1px solid var(--panel-border);background:var(--panel-bg-soft);color:var(--text-dark);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+.btn-act [data-lucide]{width:11px;height:11px}
+.btn-act:hover{background:var(--secondary);color:#fff;border-color:var(--secondary)}
+.btn-act.danger:hover{background:var(--danger);border-color:var(--danger)}
+.btn-act.success:hover{background:var(--accent);border-color:var(--accent)}
+.btn-act.purple:hover{background:var(--purple);border-color:var(--purple)}
+.btn-act.warning:hover{background:var(--warning);border-color:var(--warning);color:#7d6608}
+
+/* Empty/Loading */
+.empty-state{text-align:center;padding:60px 20px;background:var(--panel-bg);border:2px dashed var(--panel-border-strong);border-radius:var(--radius)}
+.empty-state-icon{width:72px;height:72px;border-radius:20px;background:var(--panel-bg-soft);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
+.empty-state-icon [data-lucide]{width:34px;height:34px}
+.empty-state h3{font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:6px}
+.empty-state p{color:var(--text-muted);font-size:0.9rem}
+.loading-state{text-align:center;padding:60px 20px;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:14px}
+.spinner{width:36px;height:36px;border:3px solid var(--panel-border-strong);border-top-color:var(--secondary);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 0.9s linear infinite}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,0.55);z-index:9999;display:none;justify-content:center;align-items:center;padding:calc(20px + var(--safe-top)) calc(20px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(20px + var(--safe-left));overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal-container{background:var(--panel-bg);border-radius:var(--radius-lg);width:100%;max-width:600px;max-height:calc(100dvh - 40px - var(--safe-top) - var(--safe-bottom));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--panel-border);box-shadow:0 24px 60px rgba(11,59,92,0.35);animation:modalIn .25s ease-out}
+.modal-container.modal-lg{max-width:820px}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--panel-bg-soft);border-bottom:1px solid var(--panel-border);flex-shrink:0;gap:10px}
+.modal-header h3{font-size:1.1rem;font-weight:800;color:var(--text-dark);display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.modal-header h3 [data-lucide]{width:20px;height:20px;color:var(--secondary)}
+.modal-close{width:36px;height:36px;border-radius:50%;background:var(--panel-bg);border:1.5px solid var(--panel-border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.modal-close:hover{background:var(--danger);color:#fff;border-color:var(--danger);transform:rotate(90deg)}
+.modal-close [data-lucide]{width:18px;height:18px}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1}
+.modal-actions{padding:14px 22px 18px;background:var(--panel-bg-soft);border-top:1px solid var(--panel-border);display:flex;gap:10px;justify-content:flex-end;flex-shrink:0;flex-wrap:wrap}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-group:last-child{margin-bottom:0}
+.form-group label{display:block;font-size:0.86rem;font-weight:700;color:var(--text-dark);margin-bottom:6px}
+.form-group .required{color:var(--danger)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--panel-border);border-radius:11px;font-family:var(--font);font-size:15px;background:var(--panel-bg-soft);color:var(--text-dark);outline:none;min-height:44px}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--secondary)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.7}
+.form-group .hint{font-size:0.78rem;color:var(--text-muted);margin-top:4px;font-weight:600;display:flex;align-items:center;gap:4px}
+.form-group .hint.success{color:var(--accent-dark)}
+.form-group .hint.error{color:var(--danger)}
+.form-group .hint.checking{color:var(--warning-dark)}
+.form-group .hint [data-lucide]{width:12px;height:12px}
+
+.password-strength{margin-top:8px;display:none}
+.password-strength.show{display:block}
+.strength-bar{height:6px;background:var(--panel-border-strong);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.strength-fill{height:100%;width:0;background:var(--danger);border-radius:4px;transition:width .3s,background .3s}
+.strength-label{font-size:0.74rem;font-weight:700;color:var(--danger);display:flex;align-items:center;gap:6px}
+
+/* USER DETAILS */
+.user-details-header{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--panel-bg-soft);border-radius:12px;margin-bottom:14px;border:1px solid var(--panel-border)}
+.user-details-header .udh-avatar{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;flex-shrink:0}
+.user-details-header.is-admin .udh-avatar{background:linear-gradient(135deg,var(--purple),var(--purple-dark))}
+.user-details-header .udh-content{flex:1;min-width:0}
+.user-details-header .udh-name{font-weight:900;font-size:1.1rem;color:var(--text-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-details-header .udh-email{font-size:0.84rem;color:var(--text-muted);direction:ltr;text-align:right;word-break:break-all}
+
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:14px}
+.mini-stat{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:10px;padding:10px 12px;text-align:center}
+.mini-stat .num{font-size:1.15rem;font-weight:900;color:var(--text-dark);line-height:1.1;direction:ltr;font-feature-settings:"tnum"}
+.mini-stat .lbl{font-size:0.68rem;color:var(--text-muted);font-weight:700;margin-top:2px}
+
+.ban-alert{background:linear-gradient(135deg,rgba(231,76,60,0.12),rgba(192,57,43,0.06));border:1.5px solid rgba(231,76,60,0.3);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px}
+.ban-alert [data-lucide]{width:22px;height:22px;color:var(--danger);flex-shrink:0;margin-top:2px}
+.ban-alert .ba-content{flex:1;min-width:0}
+.ban-alert .ba-title{font-weight:800;color:var(--danger);font-size:0.92rem;margin-bottom:4px}
+.ban-alert .ba-desc{font-size:0.84rem;color:var(--text-muted);line-height:1.6}
+.ban-alert .ba-countdown{font-family:monospace;font-size:1.05rem;font-weight:900;color:var(--danger);margin-top:6px;direction:ltr;letter-spacing:1px}
+
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.qa-card{background:var(--panel-bg-soft);border:1.5px solid var(--panel-border);border-radius:10px;padding:10px 8px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.qa-card:hover{border-color:var(--secondary);background:var(--panel-bg)}
+.qa-card .qa-icon{width:30px;height:30px;border-radius:9px;background:var(--panel-bg);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:5px}
+.qa-card .qa-icon [data-lucide]{width:15px;height:15px}
+.qa-card .qa-title{font-weight:800;color:var(--text-dark);font-size:0.74rem;line-height:1.25}
+.qa-card.danger .qa-icon{color:var(--danger)}
+.qa-card.danger:hover{border-color:var(--danger)}
+.qa-card.success .qa-icon{color:var(--accent-dark)}
+.qa-card.purple .qa-icon{color:var(--purple)}
+.qa-card.warning .qa-icon{color:var(--warning-dark)}
+
+.detail-section{background:var(--panel-bg-soft);border:1px solid var(--panel-border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.detail-section-title{font-size:0.86rem;font-weight:800;color:var(--text-dark);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.detail-section-title [data-lucide]{width:15px;height:15px;color:var(--secondary)}
+.detail-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--panel-border);gap:12px;flex-wrap:wrap;font-size:0.84rem}
+.detail-row:last-child{border-bottom:none;padding-bottom:0}
+.detail-label{font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:5px}
+.detail-label [data-lucide]{width:12px;height:12px;color:var(--secondary)}
+.detail-value{font-weight:700;color:var(--text-dark);text-align:left;direction:ltr;word-break:break-word;max-width:65%}
+
+/* MESSAGES/REPORTS */
+.message-card{background:var(--panel-bg);border:1.5px solid var(--panel-border);border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:border-color .15s,box-shadow .15s}
+.message-card:hover{border-color:var(--secondary);box-shadow:0 4px 14px rgba(11,59,92,0.08)}
+.msg-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.msg-icon{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.msg-icon [data-lucide]{width:18px;height:18px}
+.msg-content{flex:1;min-width:0}
+.msg-title{font-weight:800;color:var(--text-dark);font-size:0.94rem;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.msg-body{font-size:0.85rem;color:var(--text-muted);line-height:1.6;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg-meta{display:flex;align-items:center;gap:10px;font-size:0.72rem;color:var(--text-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--panel-border);flex-wrap:wrap;font-weight:700}
+.msg-meta span{display:inline-flex;align-items:center;gap:3px}
+.msg-meta [data-lucide]{width:11px;height:11px}
+.msg-actions{display:flex;gap:5px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
+.msg-type-tag{padding:2px 7px;border-radius:6px;font-size:0.64rem;font-weight:800;display:inline-flex;align-items:center;gap:2px;background:var(--secondary-soft);color:var(--secondary-dark)}
+.msg-status-tag{padding:2px 7px;border-radius:6px;font-size:0.64rem;font-weight:800;background:var(--accent-soft);color:var(--accent-dark)}
+
+/* RECIPIENTS */
+.recipients-mode{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.recipients-mode-btn{flex:1;padding:9px 12px;border-radius:9px;background:var(--panel-bg-soft);border:1.5px solid var(--panel-border);color:var(--text-muted);font-weight:700;font-size:0.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:100px;font-family:var(--font)}
+.recipients-mode-btn:hover{border-color:var(--secondary)}
+.recipients-mode-btn.active{background:var(--primary);color:#fff;border-color:transparent}
+.recipients-mode-btn [data-lucide]{width:13px;height:13px}
+.recipients-selector{max-height:180px;overflow-y:auto;border:1.5px solid var(--panel-border);border-radius:10px;padding:6px;background:var(--panel-bg-soft)}
+.recipient-checkbox{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer}
+.recipient-checkbox:hover{background:var(--panel-bg)}
+.recipient-checkbox input{width:15px;height:15px;accent-color:var(--secondary);cursor:pointer;flex-shrink:0}
+.recipient-checkbox .rc-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.7rem;flex-shrink:0}
+.recipient-checkbox .rc-info{flex:1;min-width:0}
+.recipient-checkbox .rc-name{font-weight:700;font-size:0.82rem;color:var(--text-dark);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recipient-checkbox .rc-email{font-size:0.68rem;color:var(--text-muted);direction:ltr;text-align:right;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recipient-search{width:100%;padding:8px 12px;border:1.5px solid var(--panel-border);border-radius:8px;margin-bottom:6px;background:var(--panel-bg);color:var(--text-dark);font-size:14px;outline:none;font-family:var(--font)}
+.recipient-search:focus{border-color:var(--secondary)}
+
+.delivery-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.delivery-option{background:var(--panel-bg-soft);border:2px solid var(--panel-border);border-radius:12px;padding:12px 10px;cursor:pointer;text-align:center;position:relative}
+.delivery-option:hover{border-color:var(--secondary)}
+.delivery-option.selected{border-color:var(--primary);background:linear-gradient(135deg,var(--secondary-soft),var(--accent-soft))}
+.delivery-option .del-icon{width:36px;height:36px;border-radius:10px;background:var(--panel-bg);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:5px}
+.delivery-option.selected .del-icon{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
+.delivery-option .del-icon [data-lucide]{width:18px;height:18px}
+.delivery-option .del-title{font-weight:800;color:var(--text-dark);font-size:0.85rem}
+.delivery-option .del-desc{font-size:0.7rem;color:var(--text-muted);font-weight:600;margin-top:2px}
+
+/* SECURITY TABS */
+.security-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:2px solid var(--panel-border);flex-wrap:wrap;overflow-x:auto;padding-bottom:0}
+.security-tab{padding:11px 18px;background:transparent;color:var(--text-muted);font-weight:800;font-size:0.86rem;border:none;border-bottom:3px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin-bottom:-2px;transition:color .15s,border-color .15s;font-family:var(--font)}
+.security-tab:hover{color:var(--text-dark)}
+.security-tab.active{color:var(--secondary);border-bottom-color:var(--secondary)}
+.security-tab [data-lucide]{width:15px;height:15px}
+.security-tab .count-badge{background:var(--danger);color:#fff;font-size:0.65rem;font-weight:800;padding:1px 6px;border-radius:8px;min-width:18px;text-align:center;margin-right:4px}
+.security-content{display:none}
+.security-content.active{display:block}
+.remaining-time{font-family:'Courier New',monospace;font-weight:900;color:var(--danger);direction:ltr;font-feature-settings:"tnum"}
+
+/* CONFIRM */
+.confirm-modal-body{text-align:center;padding:12px 0}
+.confirm-icon{width:72px;height:72px;border-radius:20px;background:var(--danger-soft);color:var(--danger);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.confirm-icon [data-lucide]{width:36px;height:36px}
+
+/* BAN MODAL */
+.ban-warning-box{background:linear-gradient(135deg,rgba(231,76,60,0.12),rgba(192,57,43,0.06));border:1px solid rgba(231,76,60,0.3);border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px}
+.ban-warning-box [data-lucide]{width:20px;height:20px;color:var(--danger);flex-shrink:0;margin-top:2px}
+.ban-warning-box .bw-content{flex:1;min-width:0}
+.ban-warning-box .bw-title{font-weight:800;color:var(--danger);font-size:0.88rem;margin-bottom:2px}
+.ban-warning-box .bw-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.55}
+
+.permissions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.perm-checkbox{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel-bg-soft);border:1.5px solid var(--panel-border);border-radius:8px;cursor:pointer;font-weight:700;font-size:0.82rem;color:var(--text-dark)}
+.perm-checkbox input{width:16px;height:16px;accent-color:var(--secondary);cursor:pointer;flex-shrink:0}
+.perm-checkbox [data-lucide]{width:14px;height:14px;color:var(--secondary)}
+
+.color-options{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.color-option{width:32px;height:32px;border-radius:9px;cursor:pointer;border:3px solid transparent;flex-shrink:0}
+.color-option.selected{border-color:var(--text-dark);box-shadow:0 0 0 3px var(--panel-bg)}
+.color-option.danger{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+.color-option.warning{background:linear-gradient(135deg,#f1c40f,#d4ac0d)}
+.color-option.primary{background:linear-gradient(135deg,#0b3b5c,#00a8cc)}
+.color-option.purple{background:linear-gradient(135deg,#8e44ad,#6c3483)}
+
+/* TOAST */
+.toast-container{position:fixed;top:calc(var(--header-height) + 12px);left:50%;transform:translateX(-50%);z-index:100000;display:flex;flex-direction:column;gap:8px;max-width:92vw;align-items:center;pointer-events:none}
+.toast{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:12px;padding:11px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 32px rgba(11,59,92,0.16);font-weight:700;font-size:0.88rem;color:var(--text-dark);animation:toastIn .24s ease-out;max-width:92vw;pointer-events:auto}
+.toast [data-lucide]{width:18px;height:18px;flex-shrink:0}
+.toast.success{border-color:rgba(30,215,96,0.4);color:#0b6e3a}
+.toast.success [data-lucide]{color:var(--accent-dark)}
+.toast.error{border-color:rgba(231,76,60,0.4);color:#a93226}
+.toast.error [data-lucide]{color:var(--danger)}
+.toast.info{border-color:rgba(0,168,204,0.4);color:var(--secondary-dark)}
+.toast.info [data-lucide]{color:var(--secondary)}
+.toast.warning{border-color:rgba(241,196,15,0.45);color:#7d6608}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--panel-bg);border-top:1px solid var(--panel-border);padding:6px calc(8px + var(--safe-left)) calc(6px + var(--safe-bottom)) calc(8px + var(--safe-right));justify-content:space-around;align-items:center;z-index:500;overflow-x:auto;gap:2px}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text-muted);font-size:0.62rem;font-weight:700;padding:6px 8px;border-radius:12px;min-width:56px;cursor:pointer;background:none;border:none;font-family:var(--font);position:relative}
+.bottom-nav a [data-lucide]{width:20px;height:20px}
+.bottom-nav a.active{color:var(--secondary);background:rgba(0,168,204,0.10)}
+
+/* RESPONSIVE */
+@media (max-width:1200px){
+    .users-grid{grid-template-columns:minmax(150px,1.4fr) 80px 60px 60px 100px 85px 220px}
+    .projects-grid-template{grid-template-columns:minmax(150px,1.3fr) minmax(100px,0.9fr) 60px 70px 80px 80px 200px}
+}
+@media (max-width:1000px){
+    .users-grid > div:nth-child(4){display:none}
+    .users-grid{grid-template-columns:minmax(150px,1.5fr) 80px 70px 100px 85px 220px}
+    .projects-grid-template > div:nth-child(5){display:none}
+    .projects-grid-template{grid-template-columns:minmax(150px,1.4fr) minmax(100px,1fr) 60px 70px 80px 80px 200px}
+}
+@media (max-width:900px){
+    .sidebar{display:none}
+    .main-content{margin-right:0;padding:16px 12px 92px}
+    .bottom-nav{display:flex}
+    .admin-badge{display:none}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .stat-card{padding:14px}
+    .stat-number{font-size:1.5rem}
+    .page-title-icon{width:44px;height:44px}
+    .page-title-icon [data-lucide]{width:22px;height:22px}
+    .page-title-text h2{font-size:1.25rem}
+    .page-header{flex-direction:column;align-items:stretch}
+    .page-actions{justify-content:stretch}
+    .page-actions .btn{flex:1}
+    .data-table-head{display:none}
+    .data-table-row{grid-template-columns:1fr auto;padding:12px 10px;gap:8px}
+    .data-table-row > div:not(.user-cell):not(.actions-cell):not(.cell-name){display:none}
+    .actions-cell{grid-column:1 / -1;justify-content:flex-start;padding-top:8px;border-top:1px dashed var(--panel-border);margin-top:6px}
+    .delivery-toggle{grid-template-columns:1fr}
+    .modal-container.modal-lg{max-width:100%}
+    .permissions-grid{grid-template-columns:1fr}
+    .security-tab{padding:9px 12px;font-size:0.78rem}
+}
+@media (max-width:600px){
+    .stats-grid{grid-template-columns:1fr}
+    .filter-chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+    .quick-actions{grid-template-columns:repeat(2,1fr)}
+    .mini-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<header class="app-header">
+    <div class="header-brand">
+        <div class="header-icon"><img src="/assets/logo.png" alt="Tico Code" /></div>
+        <div class="header-title">
+            <span class="name">لوحة المشرف</span>
+            <span class="sub">Tico Code · Admin</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="admin-badge"><i data-lucide="shield-check"></i><span id="adminName">...</span></span>
+        <button class="header-btn" id="themeToggle" aria-label="تبديل المظهر"><i data-lucide="moon"></i></button>
+        <a href="/dashboard" class="header-btn" aria-label="العودة"><i data-lucide="arrow-right"></i></a>
+    </div>
+</header>
+
+<div class="app-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-section-label">الإدارة</div>
+        <nav>
+            <a href="#" class="active" data-page="overview"><i data-lucide="layout-dashboard"></i> نظرة عامة</a>
+            <a href="#" data-page="users"><i data-lucide="users"></i> المستخدمون</a>
+            <a href="#" data-page="projects"><i data-lucide="folder-open"></i> المشاريع</a>
+            <a href="#" data-page="messages"><i data-lucide="mail"></i> الرسائل والتقارير</a>
+            <a href="#" data-page="security"><i data-lucide="shield-alert"></i> الحظر والأمان</a>
+        </nav>
+        <div class="sidebar-section-label" style="margin-top:20px">أدوات</div>
+        <nav>
+            <a href="/dashboard"><i data-lucide="arrow-right"></i> العودة للمنصة</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="page-overview" class="page active">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i data-lucide="layout-dashboard"></i></div>
+                    <div class="page-title-text"><h2>نظرة عامة</h2><p>ملخص شامل لحالة المنصة</p></div>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-secondary btn-sm" id="refreshStatsBtn"><i data-lucide="refresh-cw"></i> تحديث</button>
+                </div>
+            </div>
+            <div id="statsContainer"><div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+        </section>
+
+        <section id="page-users" class="page">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i data-lucide="users"></i></div>
+                    <div class="page-title-text"><h2>المستخدمون</h2><p id="usersCountText">إدارة جميع المستخدمين</p></div>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary btn-sm" id="addUserBtn"><i data-lucide="user-plus"></i> مستخدم جديد</button>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="toolbar-row">
+                    <div class="search-box"><input type="text" id="usersSearch" placeholder="ابحث بالاسم أو البريد..." autocomplete="off" /><i data-lucide="search"></i></div>
+                </div>
+                <div class="toolbar-row">
+                    <div class="filter-chips" id="filterChips">
+                        <button class="chip active" data-filter="all"><i data-lucide="users"></i> الكل</button>
+                        <button class="chip" data-filter="online"><i data-lucide="circle-dot"></i> متصلون</button>
+                        <button class="chip" data-filter="admins"><i data-lucide="shield"></i> مشرفون</button>
+                        <button class="chip" data-filter="banned"><i data-lucide="ban"></i> محظورون</button>
+                        <button class="chip" data-filter="new"><i data-lucide="sparkles"></i> جدد</button>
+                    </div>
+                </div>
+            </div>
+            <div id="usersContainer"><div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+        </section>
+
+        <section id="page-projects" class="page">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i data-lucide="folder-open"></i></div>
+                    <div class="page-title-text"><h2>المشاريع</h2><p id="projectsCountText">إدارة مشاريع جميع المستخدمين</p></div>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="toolbar-row">
+                    <div class="search-box"><input type="text" id="projectsSearch" placeholder="ابحث باسم المشروع، المالك، أو المعرف..." autocomplete="off" /><i data-lucide="search"></i></div>
+                </div>
+            </div>
+            <div id="projectsContainer"><div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+        </section>
+
+        <section id="page-messages" class="page">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i data-lucide="mail"></i></div>
+                    <div class="page-title-text"><h2>الرسائل والتقارير</h2><p>إدارة الرسائل المرسلة والتقارير الواردة</p></div>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary btn-sm" id="newMessageBtn"><i data-lucide="plus"></i> رسالة جديدة</button>
+                </div>
+            </div>
+            <div class="security-tabs">
+                <button class="security-tab active" data-mtab="messages"><i data-lucide="send"></i> الإشعارات المرسلة</button>
+                <button class="security-tab" data-mtab="reports"><i data-lucide="inbox"></i> الرسائل الواردة</button>
+            </div>
+            <div class="security-content active" id="mcontent-messages">
+                <div class="toolbar">
+                    <div class="toolbar-row">
+                        <div class="search-box"><input type="text" id="messagesSearch" placeholder="ابحث في الإشعارات..." autocomplete="off" /><i data-lucide="search"></i></div>
+                    </div>
+                </div>
+                <div id="messagesContainer"><div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+            </div>
+            <div class="security-content" id="mcontent-reports">
+                <div class="toolbar">
+                    <div class="toolbar-row">
+                        <div class="search-box"><input type="text" id="reportsSearch" placeholder="ابحث في التقارير..." autocomplete="off" /><i data-lucide="search"></i></div>
+                    </div>
+                </div>
+                <div id="reportsContainer"><div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div></div>
+            </div>
+        </section>
+
+        <section id="page-security" class="page">
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i data-lucide="shield-alert"></i></div>
+                    <div class="page-title-text"><h2>الحظر والأمان</h2><p>إدارة الحظر التصاعدي والقائمة السوداء والحظر الإداري</p></div>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-secondary btn-sm" id="refreshSecurityBtn"><i data-lucide="refresh-cw"></i> تحديث</button>
+                </div>
+            </div>
+            <div class="security-tabs">
+                <button class="security-tab active" data-stab="blocks"><i data-lucide="timer"></i> الحظر التصاعدي <span class="count-badge" id="tabBlocksCount" style="display:none">0</span></button>
+                <button class="security-tab" data-stab="blacklist"><i data-lucide="ban"></i> القائمة السوداء <span class="count-badge" id="tabBlacklistCount" style="display:none">0</span></button>
+                <button class="security-tab" data-stab="failures"><i data-lucide="alert-triangle"></i> محاولات فاشلة <span class="count-badge" id="tabFailuresCount" style="display:none">0</span></button>
+                <button class="security-tab" data-stab="adminbans"><i data-lucide="shield-x"></i> الحظر الإداري <span class="count-badge" id="tabAdminBansCount" style="display:none">0</span></button>
+            </div>
+            <div class="security-content active" id="scontent-blocks"><div id="blocksContainer"><div class="loading-state"><div class="spinner"></div></div></div></div>
+            <div class="security-content" id="scontent-blacklist"><div id="blacklistContainer"><div class="loading-state"><div class="spinner"></div></div></div></div>
+            <div class="security-content" id="scontent-failures"><div id="failuresContainer"><div class="loading-state"><div class="spinner"></div></div></div></div>
+            <div class="security-content" id="scontent-adminbans"><div id="adminBansContainer"><div class="loading-state"><div class="spinner"></div></div></div></div>
+        </section>
+
+    </main>
+</div>
+
+<nav class="bottom-nav">
+    <a href="#" class="active" data-page="overview"><i data-lucide="layout-dashboard"></i><span>نظرة</span></a>
+    <a href="#" data-page="users"><i data-lucide="users"></i><span>المستخدمون</span></a>
+    <a href="#" data-page="projects"><i data-lucide="folder-open"></i><span>المشاريع</span></a>
+    <a href="#" data-page="messages"><i data-lucide="mail"></i><span>الرسائل</span></a>
+    <a href="#" data-page="security"><i data-lucide="shield-alert"></i><span>الأمان</span></a>
+</nav>
+
+<!-- ================== MODALS ================== -->
+
+<!-- User Details -->
+<div class="modal-overlay" id="userDetailsModal">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3><i data-lucide="user"></i> <span id="userDetailsTitle">تفاصيل المستخدم</span></h3>
+            <button class="modal-close" data-close-modal="userDetailsModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" id="userDetailsBody"><div class="loading-state"><div class="spinner"></div></div></div>
+    </div>
+</div>
+
+<!-- Edit User Field -->
+<div class="modal-overlay" id="editUserFieldModal">
+    <div class="modal-container" style="max-width:480px">
+        <div class="modal-header">
+            <h3><i data-lucide="pencil"></i> <span id="editFieldTitle">تعديل</span></h3>
+            <button class="modal-close" data-close-modal="editUserFieldModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body"><form id="editFieldForm" autocomplete="off"><div id="editFieldDynamicContent"></div></form></div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="saveEditFieldBtn"><i data-lucide="save"></i> حفظ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Create User -->
+<div class="modal-overlay" id="createUserModal">
+    <div class="modal-container" style="max-width:520px">
+        <div class="modal-header">
+            <h3><i data-lucide="user-plus"></i> مستخدم جديد</h3>
+            <button class="modal-close" data-close-modal="createUserModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="createUserForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="cuUsername">اسم المستخدم <span class="required">*</span></label>
+                    <input type="text" id="cuUsername" placeholder="3-30 حرفاً، بدون رموز" maxlength="30" autocomplete="off" />
+                    <div id="cuUsernameHint" class="hint"></div>
+                </div>
+                <div class="form-group">
+                    <label for="cuEmail">البريد الإلكتروني <span class="required">*</span></label>
+                    <input type="email" id="cuEmail" placeholder="example@mail.com" style="direction:ltr;text-align:left" maxlength="190" autocomplete="off" />
+                    <div id="cuEmailHint" class="hint"></div>
+                </div>
+                <div class="form-group">
+                    <label for="cuPassword">كلمة المرور <span class="required">*</span></label>
+                    <input type="text" id="cuPassword" placeholder="8 أحرف على الأقل، أحرف وأرقام" maxlength="100" autocomplete="off" />
+                    <div class="password-strength" id="cuPasswordStrength">
+                        <div class="strength-bar"><div class="strength-fill" id="cuStrengthFill"></div></div>
+                        <div class="strength-label" id="cuStrengthLabel"><i data-lucide="shield"></i><span>ضعيفة</span></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cuRole">الدور</label>
+                    <select id="cuRole"><option value="user">مستخدم عادي</option><option value="admin">مشرف</option></select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="createUserBtn"><i data-lucide="user-plus"></i> إنشاء الحساب</button>
+        </div>
+    </div>
+</div>
+
+<!-- Ban Modal -->
+<div class="modal-overlay" id="banModal">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3><i data-lucide="ban"></i> <span id="banModalTitle">حظر مستخدم</span></h3>
+            <button class="modal-close" data-close-modal="banModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="ban-warning-box">
+                <i data-lucide="alert-triangle"></i>
+                <div class="bw-content">
+                    <div class="bw-title" id="banWarnTitle">سيتم حظر المستخدم فوراً</div>
+                    <div class="bw-desc" id="banWarnDesc">سيرى المستخدم نافذة حظر لا يمكنه إغلاقها حتى تنتهي المدة أو يتم رفع الحظر.</div>
+                </div>
+            </div>
+            <div class="form-group"><label>المستخدم</label><input type="text" id="banTarget" readonly style="opacity:0.7;cursor:not-allowed" /></div>
+            <div class="form-group"><label for="banReason">السبب <span class="required">*</span></label><textarea id="banReason" maxlength="500" rows="2"></textarea></div>
+            <div class="form-group"><label for="banMessage">رسالة إضافية</label><textarea id="banMessage" maxlength="2000" rows="2"></textarea></div>
+            <div class="form-group">
+                <label>لون النافذة</label>
+                <div class="color-options" id="banColorOptions">
+                    <div class="color-option danger selected" data-color="danger"></div>
+                    <div class="color-option warning" data-color="warning"></div>
+                    <div class="color-option primary" data-color="primary"></div>
+                    <div class="color-option purple" data-color="purple"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>الصلاحيات المتاحة</label>
+                <div class="permissions-grid">
+                    <label class="perm-checkbox"><input type="checkbox" id="banPermLogout" checked /><i data-lucide="log-out"></i> تسجيل الخروج</label>
+                    <label class="perm-checkbox"><input type="checkbox" id="banPermDelete" /><i data-lucide="user-x"></i> حذف الحساب</label>
+                    <label class="perm-checkbox"><input type="checkbox" id="banPermExport" checked /><i data-lucide="download"></i> تصدير</label>
+                    <label class="perm-checkbox"><input type="checkbox" id="banPermContact" checked /><i data-lucide="mail"></i> التواصل</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="banDuration">المدة</label>
+                <select id="banDuration">
+                    <option value="1">ساعة</option>
+                    <option value="6">6 ساعات</option>
+                    <option value="24">24 ساعة</option>
+                    <option value="168" selected>7 أيام</option>
+                    <option value="720">30 يوماً</option>
+                    <option value="0">دائم</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-danger" id="confirmBanBtn"><i data-lucide="ban"></i> تأكيد</button>
+        </div>
+    </div>
+</div>
+
+<!-- Send Message -->
+<div class="modal-overlay" id="sendMessageModal">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3><i data-lucide="mail-plus"></i> رسالة جديدة</h3>
+            <button class="modal-close" data-close-modal="sendMessageModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+            <label style="display:block;font-size:0.86rem;font-weight:700;color:var(--text-dark);margin-bottom:8px">نوع الرسالة</label>
+            <div class="delivery-toggle">
+                <div class="delivery-option selected" data-delivery="notification">
+                    <div class="del-icon"><i data-lucide="bell"></i></div>
+                    <div class="del-title">إشعار</div>
+                    <div class="del-desc">في مركز الإشعارات</div>
+                </div>
+                <div class="delivery-option" data-delivery="popup">
+                    <div class="del-icon"><i data-lucide="message-square"></i></div>
+                    <div class="del-title">نافذة منبثقة</div>
+                    <div class="del-desc">عند فتح المنصة</div>
+                </div>
+            </div>
+
+            <label style="display:block;font-size:0.86rem;font-weight:700;color:var(--text-dark);margin-bottom:8px">المستلمون <span style="color:var(--danger)">*</span></label>
+            <div class="recipients-mode">
+                <button type="button" class="recipients-mode-btn active" data-mode="all"><i data-lucide="users"></i> الجميع</button>
+                <button type="button" class="recipients-mode-btn" data-mode="specific"><i data-lucide="user-check"></i> محددون</button>
+            </div>
+            <div id="specificRecipientsSection" style="display:none">
+                <input type="text" class="recipient-search" id="recipientSearchInput" placeholder="ابحث عن مستخدم..." autocomplete="off" />
+                <div class="recipients-selector" id="recipientsSelector"></div>
+                <div class="hint" id="recipientsSelectedHint" style="margin-top:6px;display:none"><i data-lucide="check-circle"></i> <span id="recipientsSelectedCount">0</span> مستخدم مختار</div>
+            </div>
+
+            <div class="form-group" style="margin-top:14px"><label for="msgTitle">العنوان <span class="required">*</span></label><input type="text" id="msgTitle" maxlength="200" autocomplete="off" /></div>
+            <div class="form-group"><label for="msgBody">النص <span class="required">*</span></label><textarea id="msgBody" maxlength="5000" rows="3"></textarea></div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="form-group"><label for="msgIcon">الأيقونة</label><select id="msgIcon">
+                    <option value="bell">إشعار</option><option value="info">ℹ️ معلومة</option>
+                    <option value="alert-triangle">تنبيه</option><option value="gift">هدية</option>
+                    <option value="megaphone">إعلان</option><option value="shield-check">أمان</option>
+                    <option value="heart">تحية</option>
+                </select></div>
+                <div class="form-group"><label for="msgActionColor">لون الزر</label><select id="msgActionColor">
+                    <option value="primary">أزرق</option><option value="accent">أخضر</option>
+                    <option value="danger">أحمر</option><option value="purple">بنفسجي</option>
+                </select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="form-group"><label for="msgActionLabel">نص الزر</label><input type="text" id="msgActionLabel" placeholder="اختياري" maxlength="100" /></div>
+                <div class="form-group"><label for="msgActionUrl">رابط الزر</label><input type="text" id="msgActionUrl" placeholder="https://..." /></div>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="sendMessageBtn"><i data-lucide="send"></i> إرسال</button>
+        </div>
+    </div>
+</div>
+
+<!-- Report Details -->
+<div class="modal-overlay" id="reportDetailsModal">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3><i data-lucide="inbox"></i> تفاصيل التقرير</h3>
+            <button class="modal-close" data-close-modal="reportDetailsModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" id="reportDetailsBody"></div>
+    </div>
+</div>
+
+<!-- Confirm Action -->
+<div class="modal-overlay" id="confirmActionModal">
+    <div class="modal-container" style="max-width:440px">
+        <div class="modal-header">
+            <h3><i data-lucide="alert-triangle"></i> <span id="confirmTitle">تأكيد</span></h3>
+            <button class="modal-close" data-close-modal="confirmActionModal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="confirm-modal-body">
+                <div class="confirm-icon"><i data-lucide="alert-triangle"></i></div>
+                <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.6" id="confirmMessage">هل أنت متأكد؟</p>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-danger" id="confirmActionBtn"><i data-lucide="check"></i> تأكيد</button>
+        </div>
+    </div>
+</div>
+<script>
+(function() {
+    'use strict';
+
+    const API = '/api/';
+    const STORAGE_KEY = 'theme';
+    const htmlEl = document.documentElement;
+
+    let CURRENT_ADMIN_ID = 0;
+    let CURRENT_ADMIN_NAME = 'مشرف';
+    let currentPage = 'overview';
+
+    /* state */
+    let usersFilter = 'all';
+    let usersSearch = '';
+    let usersSearchTimer = null;
+    let usersCache = {};
+    let messagesSearch = '';
+    let messagesSearchTimer = null;
+    let messagesCache = {};
+    let reportsSearch = '';
+    let reportsSearchTimer = null;
+    let reportsCache = {};
+    let projectsSearch = '';
+    let projectsSearchTimer = null;
+    let projectsCache = {};
+    let securityData = { blocks: [], blacklist: [], failures: [], admin_bans: [] };
+
+    /* ============================================================
+       THEME
+       ============================================================ */
+    function getSystemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function getStoredTheme() { try { return localStorage.getItem(STORAGE_KEY); } catch(e) { return null; } }
+    function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        const btn = document.getElementById('themeToggle');
+        if (btn) { btn.innerHTML = t === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>'; refreshIcons(); }
+    }
+    document.getElementById('themeToggle').addEventListener('click', function() {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch(e) {}
+        applyTheme(next);
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!getStoredTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    });
+    applyTheme(getStoredTheme() || getSystemTheme());
+
+    /* ============================================================
+       UTILS
+       ============================================================ */
+    function refreshIcons() {
+        if (window.lucide && window.lucide.createIcons) {
+            try { window.lucide.createIcons(); } catch(e) {}
+        }
+    }
+    function escapeHtml(s) {
+        if (s === null || s === undefined) return '';
+        const d = document.createElement('div');
+        d.textContent = String(s);
+        return d.innerHTML;
+    }
+    function formatNumber(n) { return new Intl.NumberFormat('en-US').format(Number(n) || 0); }
+    function formatBytes(b) {
+        const n = Number(b) || 0;
+        if (n < 1024) return n + ' B';
+        if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+        return (n / 1048576).toFixed(2) + ' MB';
+    }
+    function formatTimeRemaining(s) {
+        if (s === null || s === undefined) return 'دائم';
+        s = Math.max(0, Math.floor(s));
+        if (s < 60) return s + 'ث';
+        if (s < 3600) return Math.floor(s / 60) + 'د ' + (s % 60) + 'ث';
+        if (s < 86400) return Math.floor(s / 3600) + 'س ' + Math.floor((s % 3600) / 60) + 'د';
+        return Math.floor(s / 86400) + 'ي ' + Math.floor((s % 86400) / 3600) + 'س';
+    }
+    function formatDate(d) {
+        if (!d) return '—';
+        try {
+            const x = new Date(d);
+            if (isNaN(x.getTime())) return '—';
+            return x.toLocaleString('ar-MA', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch(e) { return '—'; }
+    }
+    function timeAgo(seconds) {
+        if (seconds === null || seconds === undefined) return '—';
+        seconds = Math.max(0, Math.floor(seconds));
+        if (seconds < 60) return 'الآن';
+        if (seconds < 3600) return Math.floor(seconds / 60) + 'د';
+        if (seconds < 86400) return Math.floor(seconds / 3600) + 'س';
+        if (seconds < 2592000) return Math.floor(seconds / 86400) + 'ي';
+        return Math.floor(seconds / 2592000) + 'شهر';
+    }
+    function timeAgoFromDate(d) {
+        if (!d) return '—';
+        try { return timeAgo(Math.floor((Date.now() - new Date(d).getTime()) / 1000)); } catch(e) { return '—'; }
+    }
+
+    function toast(message, type) {
+        type = type || 'info';
+        const icons = { success: 'check-circle-2', error: 'x-circle', warning: 'alert-triangle', info: 'info' };
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.innerHTML = '<i data-lucide="' + (icons[type] || 'info') + '"></i><span>' + escapeHtml(message) + '</span>';
+        document.getElementById('toastContainer').appendChild(el);
+        refreshIcons();
+        setTimeout(function() {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity .24s';
+            setTimeout(function() { if (el.parentNode) el.remove(); }, 240);
+        }, 3500);
+    }
+
+    async function apiFetch(path, opts) {
+        opts = opts || {};
+        const url = API + path;
+        const init = { credentials: 'include', headers: { 'Accept': 'application/json' } };
+        if (opts.method) init.method = opts.method;
+        if (opts.body) {
+            init.headers['Content-Type'] = 'application/json';
+            init.body = JSON.stringify(opts.body);
+        }
+        try {
+            const res = await fetch(url, init);
+            let data = null;
+            try { data = await res.json(); } catch(e) {}
+            return { ok: res.ok, status: res.status, data: data };
+        } catch(e) {
+            return { ok: false, status: 0, data: { message: 'تعذر الاتصال بالخادم' } };
+        }
+    }
+
+    /* ============================================================
+       MODALS
+       ============================================================ */
+    function openModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        document.body.classList.add('modal-open');
+        m.classList.add('show');
+        refreshIcons();
+    }
+    function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.classList.remove('show');
+        if (!document.querySelector('.modal-overlay.show')) {
+            document.body.classList.remove('modal-open');
+        }
+        const active = document.activeElement;
+        if (active && typeof active.blur === 'function' && m.contains(active)) active.blur();
+    }
+    document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeModal(this.getAttribute('data-close-modal'));
+        });
+    });
+    document.querySelectorAll('.modal-overlay').forEach(function(ov) {
+        ov.addEventListener('click', function(e) { if (e.target === ov) e.stopPropagation(); });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const open = document.querySelector('.modal-overlay.show');
+            if (open) closeModal(open.id);
+        }
+    });
+
+    /* ============================================================
+       CONFIRM
+       ============================================================ */
+    let confirmCb = null;
+    function confirmAction(title, message, cb, isDanger) {
+        document.getElementById('confirmTitle').textContent = title || 'تأكيد';
+        document.getElementById('confirmMessage').textContent = message || 'هل أنت متأكد؟';
+        document.getElementById('confirmActionBtn').className = 'btn ' + (isDanger !== false ? 'btn-danger' : 'btn-primary');
+        confirmCb = cb;
+        openModal('confirmActionModal');
+    }
+    document.getElementById('confirmActionBtn').addEventListener('click', function() {
+        if (confirmCb) {
+            const cb = confirmCb;
+            confirmCb = null;
+            closeModal('confirmActionModal');
+            cb();
+        }
+    });
+
+    /* ============================================================
+       AUTH GUARD
+       ============================================================ */
+    (async function guard() {
+        try {
+            const res = await apiFetch('admin/check');
+            if (!res.ok || !res.data || !res.data.success || !res.data.is_admin) {
+                window.location.replace('/dashboard');
+                return;
+            }
+            CURRENT_ADMIN_ID = res.data.user_id || 0;
+            try {
+                const usr = JSON.parse(localStorage.getItem('user') || '{}');
+                if (usr && usr.username) CURRENT_ADMIN_NAME = usr.username;
+            } catch(e) {}
+            document.getElementById('adminName').textContent = CURRENT_ADMIN_NAME;
+            loadStats();
+        } catch(e) {
+            window.location.replace('/dashboard');
+        }
+    })();
+
+    /* ============================================================
+       PAGE NAV
+       ============================================================ */
+    function switchPage(id) {
+        if (!document.getElementById('page-' + id)) return;
+        currentPage = id;
+        document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+        document.getElementById('page-' + id).classList.add('active');
+        document.querySelectorAll('.sidebar nav a[data-page], .bottom-nav a[data-page]').forEach(function(a) {
+            a.classList.toggle('active', a.dataset.page === id);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (id === 'users') loadUsers();
+        else if (id === 'projects') loadProjects();
+        else if (id === 'messages') { loadMessages(); }
+        else if (id === 'security') loadSecurity();
+        else if (id === 'overview') loadStats();
+    }
+    document.querySelectorAll('.sidebar nav a[data-page], .bottom-nav a[data-page]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            switchPage(this.dataset.page);
+        });
+    });
+
+    /* ============================================================
+       STATS — Overview
+       ============================================================ */
+    async function loadStats() {
+        const c = document.getElementById('statsContainer');
+        c.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+        const res = await apiFetch('admin/stats');
+        if (!res.ok || !res.data || !res.data.success) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        const s = res.data.stats || {};
+        const now = Math.floor(Date.now() / 1000);
+
+        const recentHtml = (res.data.recent_users || []).map(function(u) {
+            const ago = u.created_at ? Math.floor(now - new Date(u.created_at).getTime() / 1000) : 0;
+            return '<div style="background:var(--panel-bg-soft);border:1px solid var(--panel-border);border-radius:9px;padding:9px 12px;font-size:0.82rem;margin-bottom:5px"><strong>' + escapeHtml(u.username) + '</strong><div style="font-size:0.72rem;color:var(--text-muted);margin-top:1px">' + escapeHtml(u.email) + ' · ' + timeAgo(ago) + '</div></div>';
+        }).join('') || '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.86rem">لا يوجد</div>';
+
+        const activeHtml = (res.data.active_users || []).map(function(u) {
+            const ago = u.last_activity_at ? Math.floor(now - new Date(u.last_activity_at).getTime() / 1000) : null;
+            return '<div style="background:var(--panel-bg-soft);border:1px solid var(--panel-border);border-radius:9px;padding:9px 12px;font-size:0.82rem;margin-bottom:5px"><strong>' + escapeHtml(u.username) + '</strong><div style="font-size:0.72rem;color:var(--text-muted);margin-top:1px">' + timeAgo(ago) + '</div></div>';
+        }).join('') || '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.86rem">لا يوجد</div>';
+
+        c.innerHTML =
+            '<div class="stats-grid">' +
+                '<div class="stat-card"><div class="stat-top"><span class="stat-icon"><i data-lucide="users"></i></span></div><div class="stat-number">' + formatNumber(s.total_users) + '</div><div class="stat-label">المستخدمون</div></div>' +
+                '<div class="stat-card green"><div class="stat-top"><span class="stat-icon"><i data-lucide="circle-dot"></i></span></div><div class="stat-number">' + formatNumber(s.online_users) + '</div><div class="stat-label">متصلون الآن</div></div>' +
+                '<div class="stat-card"><div class="stat-top"><span class="stat-icon"><i data-lucide="folder"></i></span></div><div class="stat-number">' + formatNumber(s.total_projects) + '</div><div class="stat-label">المشاريع</div></div>' +
+                '<div class="stat-card"><div class="stat-top"><span class="stat-icon"><i data-lucide="file-code"></i></span></div><div class="stat-number">' + formatNumber(s.total_files) + '</div><div class="stat-label">الملفات</div></div>' +
+                '<div class="stat-card orange"><div class="stat-top"><span class="stat-icon"><i data-lucide="sparkles"></i></span></div><div class="stat-number">' + formatNumber(s.new_today) + '</div><div class="stat-label">جدد اليوم</div></div>' +
+                '<div class="stat-card red"><div class="stat-top"><span class="stat-icon"><i data-lucide="ban"></i></span></div><div class="stat-number">' + formatNumber(s.active_bans) + '</div><div class="stat-label">محظورون</div></div>' +
+                '<div class="stat-card purple"><div class="stat-top"><span class="stat-icon"><i data-lucide="shield-alert"></i></span></div><div class="stat-number">' + formatNumber(s.blocked_ips) + '</div><div class="stat-label">IPs محظورة</div></div>' +
+                '<div class="stat-card"><div class="stat-top"><span class="stat-icon"><i data-lucide="mail"></i></span></div><div class="stat-number">' + formatNumber(s.unread_messages) + '</div><div class="stat-label">رسائل جديدة</div></div>' +
+            '</div>' +
+            '<div class="section-card"><div class="section-card-title"><i data-lucide="user-plus"></i> أحدث المسجلين</div>' + recentHtml + '</div>' +
+            '<div class="section-card"><div class="section-card-title"><i data-lucide="activity"></i> الأكثر نشاطاً</div>' + activeHtml + '</div>';
+        refreshIcons();
+    }
+    document.getElementById('refreshStatsBtn').addEventListener('click', loadStats);
+
+    /* ============================================================
+       USERS
+       ============================================================ */
+    async function loadUsers() {
+        const c = document.getElementById('usersContainer');
+        c.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+        const p = new URLSearchParams();
+        if (usersSearch) p.set('search', usersSearch);
+        p.set('filter', usersFilter);
+        p.set('limit', '200');
+        const res = await apiFetch('admin/users?' + p.toString());
+        if (!res.ok || !res.data || !res.data.success) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        document.getElementById('usersCountText').textContent = formatNumber(res.data.total) + ' مستخدم';
+        if (!res.data.users || res.data.users.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="users"></i></div><h3>لا يوجد مستخدمون</h3></div>';
+            refreshIcons();
+            return;
+        }
+        usersCache = {};
+        let body = '';
+        res.data.users.forEach(function(u) {
+            usersCache[u.id] = u;
+            const initial = (u.username || '?').charAt(0).toUpperCase();
+            const statusClass = u.status === 'banned' ? 'banned' : (u.status === 'active' ? 'active' : 'inactive');
+            const statusLabel = u.status === 'banned' ? 'محظور' : (u.status === 'active' ? 'نشط' : 'غير نشط');
+            const statusIcon = u.status === 'banned' ? 'ban' : (u.status === 'active' ? 'circle-dot' : 'circle');
+            const lastAgo = u.last_activity_ago !== null ? timeAgo(u.last_activity_ago) : '—';
+
+            body +=
+                '<div class="data-table-row users-grid ' + (u.is_admin ? 'is-admin' : '') + ' ' + (u.status === 'banned' ? 'banned' : '') + '">' +
+                    '<div class="user-cell cell-name">' +
+                        '<div class="user-avatar">' + initial + '<span class="status-dot ' + (u.is_online ? 'online' : '') + '"></span></div>' +
+                        '<div class="user-cell-info">' +
+                            '<div class="user-cell-name">' + escapeHtml(u.username) + '</div>' +
+                            '<div class="user-cell-email">' + escapeHtml(u.email) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="cell-center"><span class="role-tag ' + (u.is_admin ? 'admin' : 'user') + '"><i data-lucide="' + (u.is_admin ? 'shield' : 'user') + '"></i> ' + (u.is_admin ? 'مشرف' : 'مستخدم') + '</span></div>' +
+                    '<div class="cell-center">' + formatNumber(u.projects_count) + '</div>' +
+                    '<div class="cell-center">' + formatNumber(u.login_count) + '</div>' +
+                    '<div class="cell-center muted">' + lastAgo + '</div>' +
+                    '<div class="cell-center"><span class="status-tag ' + statusClass + '"><i data-lucide="' + statusIcon + '"></i> ' + statusLabel + '</span></div>' +
+                    '<div class="actions-cell">' +
+                        '<button class="btn-act" data-action="view" data-id="' + u.id + '"><i data-lucide="eye"></i> عرض</button>' +
+                        '<button class="btn-act" data-action="message" data-id="' + u.id + '" data-username="' + escapeHtml(u.username) + '"><i data-lucide="mail"></i></button>' +
+                        (u.status === 'banned'
+                            ? '<button class="btn-act success" data-action="unban" data-id="' + u.id + '"><i data-lucide="unlock"></i></button>'
+                            : (u.is_admin
+                                ? '<button class="btn-act warning" data-action="demote" data-id="' + u.id + '"><i data-lucide="shield-off"></i></button>'
+                                : '<button class="btn-act danger" data-action="ban" data-id="' + u.id + '" data-username="' + escapeHtml(u.username) + '"><i data-lucide="ban"></i></button>' +
+                                  '<button class="btn-act purple" data-action="promote" data-id="' + u.id + '"><i data-lucide="shield"></i></button>')) +
+                        (u.id === CURRENT_ADMIN_ID ? '' : '<button class="btn-act danger" data-action="delete" data-id="' + u.id + '" data-username="' + escapeHtml(u.username) + '"><i data-lucide="trash-2"></i></button>') +
+                    '</div>' +
+                '</div>';
+        });
+
+        c.innerHTML =
+            '<div class="data-table">' +
+                '<div class="data-table-head users-grid"><div><i data-lucide="user"></i> المستخدم</div><div><i data-lucide="shield"></i> الدور</div><div><i data-lucide="folder"></i> مشاريع</div><div><i data-lucide="log-in"></i> دخولات</div><div><i data-lucide="clock"></i> آخر نشاط</div><div><i data-lucide="circle-dot"></i> الحالة</div><div style="text-align:left"><i data-lucide="settings"></i></div></div>' +
+                '<div class="data-table-body">' + body + '</div>' +
+            '</div>';
+        refreshIcons();
+
+        c.querySelectorAll('[data-action]').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const a = this.dataset.action;
+                const id = parseInt(this.dataset.id, 10);
+                const un = this.dataset.username || '';
+                if (a === 'view') openUserDetails(id);
+                else if (a === 'message') openSendMessage(un);
+                else if (a === 'ban') openBanModal(id, un);
+                else if (a === 'unban') unbanUser(id);
+                else if (a === 'promote') promoteUser(id, true);
+                else if (a === 'demote') promoteUser(id, false);
+                else if (a === 'delete') deleteUser(id, un);
+            });
+        });
+    }
+
+    document.getElementById('usersSearch').addEventListener('input', function() {
+        clearTimeout(usersSearchTimer);
+        const v = this.value.trim();
+        usersSearchTimer = setTimeout(function() { usersSearch = v; loadUsers(); }, 350);
+    });
+
+    document.querySelectorAll('#filterChips .chip').forEach(function(ch) {
+        ch.addEventListener('click', function() {
+            document.querySelectorAll('#filterChips .chip').forEach(function(x) { x.classList.remove('active'); });
+            this.classList.add('active');
+            usersFilter = this.dataset.filter;
+            loadUsers();
+        });
+    });
+
+    /* ============================================================
+       USER DETAILS
+       ============================================================ */
+    async function openUserDetails(userId) {
+        const body = document.getElementById('userDetailsBody');
+        body.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+        openModal('userDetailsModal');
+        const res = await apiFetch('admin/user-details?id=' + userId);
+        if (!res.ok || !res.data || !res.data.success) {
+            body.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        const u = res.data.user;
+        const subscription = res.data.subscription || null;
+        const bans = res.data.bans || [];
+        const activity = res.data.activity || [];
+        const projects = res.data.projects || [];
+        const activeBan = bans.find(function(b) { return parseInt(b.is_active) === 1; }) || null;
+        const now = Math.floor(Date.now() / 1000);
+        const initial = (u.username || '?').charAt(0).toUpperCase();
+        const lastAgo = u.last_activity_at ? timeAgo(Math.floor(now - new Date(u.last_activity_at).getTime() / 1000)) : '—';
+
+        let banAlert = '';
+        if (activeBan) {
+            const rem = activeBan.banned_until ? Math.max(0, parseInt(activeBan.banned_until) - now) : null;
+            banAlert = '<div class="ban-alert"><i data-lucide="alert-triangle"></i><div class="ba-content"><div class="ba-title">⛔ محظور إدارياً</div><div class="ba-desc">' + escapeHtml(activeBan.reason) + '</div>' + (rem !== null ? '<div class="ba-countdown">⏱️ ' + formatTimeRemaining(rem) + '</div>' : '<div class="ba-countdown">⏱️ دائم</div>') + '</div></div>';
+        }
+
+        const planLabel = subscription && subscription.plan ? String(subscription.plan).toUpperCase() : 'FREE';
+        const planStatus = subscription && subscription.status ? subscription.status : 'active';
+
+        let projectsHtml = '';
+        if (projects.length === 0) {
+            projectsHtml = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:0.84rem">لا توجد مشاريع</div>';
+        } else {
+            projectsHtml = '<div style="display:flex;flex-direction:column;gap:6px">' + projects.slice(0, 10).map(function(p) {
+                return '<div style="background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="folder" style="width:15px;height:15px"></i></div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:0.86rem;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escapeHtml(p.project_name) + '</div><div style="font-size:0.72rem;color:var(--text-muted)">' + formatNumber(p.files_count) + ' ملف · ' + formatBytes(p.total_size) + '</div></div></div>';
+            }).join('') + '</div>';
+        }
+
+        document.getElementById('userDetailsTitle').textContent = 'المستخدم: ' + u.username;
+
+        body.innerHTML =
+            '<div class="user-details-header ' + (u.is_admin ? 'is-admin' : '') + '">' +
+                '<div class="udh-avatar">' + initial + '</div>' +
+                '<div class="udh-content">' +
+                    '<div class="udh-name">' + escapeHtml(u.username) + (u.is_admin ? ' <span class="role-tag admin"><i data-lucide="shield"></i> مشرف</span>' : '') + '</div>' +
+                    '<div class="udh-email">' + escapeHtml(u.email) + '</div>' +
+                '</div>' +
+            '</div>' +
+            banAlert +
+            '<div class="mini-stats">' +
+                '<div class="mini-stat"><div class="num">' + formatNumber(projects.length) + '</div><div class="lbl">مشاريع</div></div>' +
+                '<div class="mini-stat"><div class="num">' + formatNumber(u.login_count) + '</div><div class="lbl">دخولات</div></div>' +
+                '<div class="mini-stat"><div class="num">' + planLabel + '</div><div class="lbl">الخطة</div></div>' +
+                '<div class="mini-stat"><div class="num">' + planStatus + '</div><div class="lbl">حالة الاشتراك</div></div>' +
+            '</div>' +
+            '<div class="quick-actions">' +
+                (activeBan
+                    ? '<div class="qa-card success" data-qa="unban"><div class="qa-icon"><i data-lucide="unlock"></i></div><div class="qa-title">رفع الحظر</div></div>'
+                    : (u.is_admin ? '' : '<div class="qa-card danger" data-qa="ban"><div class="qa-icon"><i data-lucide="ban"></i></div><div class="qa-title">حظر</div></div>')) +
+                '<div class="qa-card" data-qa="reset-password"><div class="qa-icon"><i data-lucide="key-round"></i></div><div class="qa-title">تعيين كلمة مرور</div></div>' +
+                '<div class="qa-card warning" data-qa="revoke-sessions"><div class="qa-icon"><i data-lucide="log-out"></i></div><div class="qa-title">إبطال الجلسات</div></div>' +
+                (u.id === CURRENT_ADMIN_ID ? '' : (u.is_admin
+                    ? '<div class="qa-card warning" data-qa="demote"><div class="qa-icon"><i data-lucide="shield-off"></i></div><div class="qa-title">إزالة صلاحية</div></div>'
+                    : '<div class="qa-card purple" data-qa="promote"><div class="qa-icon"><i data-lucide="shield"></i></div><div class="qa-title">ترقية</div></div>')) +
+                '<div class="qa-card" data-qa="message"><div class="qa-icon"><i data-lucide="mail-plus"></i></div><div class="qa-title">رسالة</div></div>' +
+                (u.id === CURRENT_ADMIN_ID ? '' : '<div class="qa-card danger" data-qa="delete"><div class="qa-icon"><i data-lucide="trash-2"></i></div><div class="qa-title">حذف</div></div>') +
+            '</div>' +
+            '<div class="detail-section"><div class="detail-section-title"><i data-lucide="user"></i> بيانات الحساب</div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="at-sign"></i> الاسم</span><span class="detail-value">' + escapeHtml(u.username) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="mail"></i> البريد</span><span class="detail-value">' + escapeHtml(u.email) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="shield"></i> الدور</span><span class="detail-value">' + (u.is_admin ? 'مشرف' : 'مستخدم') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="calendar"></i> التسجيل</span><span class="detail-value">' + formatDate(u.created_at) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="activity"></i> آخر نشاط</span><span class="detail-value">' + lastAgo + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="log-in"></i> آخر دخول</span><span class="detail-value">' + formatDate(u.last_login_at) + '</span></div>' +
+            '</div>' +
+            '<div class="detail-section"><div class="detail-section-title"><i data-lucide="monitor"></i> الجهاز والشبكة</div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="globe"></i> آخر IP</span><span class="detail-value">' + escapeHtml(u.last_ip || '—') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="compass"></i> المتصفح</span><span class="detail-value">' + escapeHtml(u.last_browser || '—') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="monitor"></i> النظام</span><span class="detail-value">' + escapeHtml(u.last_os || '—') + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label"><i data-lucide="smartphone"></i> الجهاز</span><span class="detail-value">' + escapeHtml(u.last_device || '—') + '</span></div>' +
+            '</div>' +
+            '<div class="detail-section"><div class="detail-section-title"><i data-lucide="folder-open"></i> المشاريع (' + projects.length + ')</div>' + projectsHtml + '</div>';
+        refreshIcons();
+
+        body.querySelectorAll('[data-qa]').forEach(function(card) {
+            card.addEventListener('click', function() {
+                const a = this.dataset.qa;
+                if (a === 'ban') { closeModal('userDetailsModal'); openBanModal(u.id, u.username); }
+                else if (a === 'unban') unbanUser(u.id, true);
+                else if (a === 'reset-password') openUserPasswordReset(u);
+                else if (a === 'revoke-sessions') revokeSessions(u.id, true);
+                else if (a === 'promote') promoteUser(u.id, true, true);
+                else if (a === 'demote') promoteUser(u.id, false, true);
+                else if (a === 'message') { closeModal('userDetailsModal'); openSendMessage(u.username); }
+                else if (a === 'delete') { closeModal('userDetailsModal'); deleteUser(u.id, u.username); }
+            });
+        });
+    }
+
+    /* ============================================================
+       PASSWORD RESET
+       ============================================================ */
+    let editPasswordUserId = 0;
+    function openUserPasswordReset(user) {
+        editPasswordUserId = user.id;
+        document.getElementById('editFieldTitle').textContent = 'تعيين كلمة مرور لـ ' + user.username;
+        document.getElementById('editFieldDynamicContent').innerHTML =
+            '<div class="form-group">' +
+                '<label>كلمة المرور الجديدة</label>' +
+                '<input type="text" id="efPassword" placeholder="8 أحرف على الأقل، أحرف وأرقام" maxlength="100" autocomplete="off" />' +
+                '<div class="hint"><i data-lucide="info"></i> سيتم إبطال جميع جلسات المستخدم</div>' +
+            '</div>';
+        refreshIcons();
+        openModal('editUserFieldModal');
+    }
+    document.getElementById('saveEditFieldBtn').addEventListener('click', async function() {
+        const btn = this;
+        const pwd = document.getElementById('efPassword').value.trim();
+        if (pwd.length < 8) return toast('كلمة المرور 8 أحرف على الأقل', 'error');
+        if (!/[a-zA-Z]/.test(pwd) || !/[0-9]/.test(pwd)) return toast('يجب أن تحتوي أحرفاً وأرقاماً', 'error');
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> حفظ...';
+        refreshIcons();
+        const res = await apiFetch('admin/user-action', {
+            method: 'POST',
+            body: { id: editPasswordUserId, act: 'reset_password', password: pwd }
+        });
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="save"></i> حفظ';
+        refreshIcons();
+        if (res.ok && res.data && res.data.success) {
+            toast('تم تعيين كلمة المرور بنجاح', 'success');
+            closeModal('editUserFieldModal');
+            closeModal('userDetailsModal');
+            loadUsers();
+        } else {
+            toast((res.data && res.data.message) || 'فشل', 'error');
+        }
+    });
+
+    /* ============================================================
+       PROMOTE / DEMOTE / REVOKE / DELETE
+       ============================================================ */
+    async function promoteUser(userId, makeAdmin, fromDetails) {
+        confirmAction(
+            makeAdmin ? 'ترقية إلى مشرف' : 'إزالة صلاحية المشرف',
+            makeAdmin ? 'سيحصل المستخدم على صلاحيات كاملة.' : 'سيعود مستخدماً عادياً.',
+            async function() {
+                const res = await apiFetch('admin/user-action', {
+                    method: 'POST',
+                    body: { id: userId, act: makeAdmin ? 'promote' : 'demote' }
+                });
+                if (res.ok && res.data && res.data.success) {
+                    toast(res.data.message || 'تم', 'success');
+                    if (fromDetails) closeModal('userDetailsModal');
+                    loadUsers();
+                } else toast((res.data && res.data.message) || 'فشل', 'error');
+            },
+            !makeAdmin
+        );
+    }
+
+    async function revokeSessions(userId, fromDetails) {
+        confirmAction('إبطال الجلسات', 'سيتم طرد المستخدم من جميع الأجهزة.', async function() {
+            const res = await apiFetch('admin/user-action', {
+                method: 'POST',
+                body: { id: userId, act: 'revoke_sessions' }
+            });
+            if (res.ok && res.data && res.data.success) {
+                toast(res.data.message || 'تم', 'success');
+                if (fromDetails) closeModal('userDetailsModal');
+            } else toast((res.data && res.data.message) || 'فشل', 'error');
+        }, true);
+    }
+
+    async function deleteUser(userId, username) {
+        confirmAction('حذف نهائي', 'سيتم حذف "' + username + '" وكل مشاريعه وبياناته.', async function() {
+            const res = await apiFetch('admin/user-action', {
+                method: 'POST',
+                body: { id: userId, act: 'delete' }
+            });
+            if (res.ok && res.data && res.data.success) {
+                toast(res.data.message || 'تم الحذف', 'success');
+                closeModal('userDetailsModal');
+                loadUsers();
+            } else toast((res.data && res.data.message) || 'فشل', 'error');
+        }, true);
+    }
+
+    /* ============================================================
+       CREATE USER
+       ============================================================ */
+    let cuUsernameOk = false, cuEmailOk = false;
+    let cuUserTimer = null, cuEmailTimer = null;
+
+    document.getElementById('addUserBtn').addEventListener('click', function() {
+        document.getElementById('createUserForm').reset();
+        document.getElementById('cuUsernameHint').textContent = '';
+        document.getElementById('cuUsernameHint').className = 'hint';
+        document.getElementById('cuEmailHint').textContent = '';
+        document.getElementById('cuEmailHint').className = 'hint';
+        document.getElementById('cuPasswordStrength').classList.remove('show');
+        cuUsernameOk = false; cuEmailOk = false;
+        openModal('createUserModal');
+    });
+
+    document.getElementById('cuUsername').addEventListener('input', function() {
+        const v = this.value.trim();
+        const hint = document.getElementById('cuUsernameHint');
+        if (cuUserTimer) clearTimeout(cuUserTimer);
+        if (!v) { hint.textContent = ''; hint.className = 'hint'; cuUsernameOk = false; return; }
+        if (v.length < 3) { hint.innerHTML = '<i data-lucide="alert-circle"></i> 3 أحرف على الأقل'; hint.className = 'hint error'; cuUsernameOk = false; refreshIcons(); return; }
+        if (v.indexOf('@') !== -1 || v.indexOf('.') !== -1) { hint.innerHTML = '<i data-lucide="alert-circle"></i> بدون بريد'; hint.className = 'hint error'; cuUsernameOk = false; refreshIcons(); return; }
+        if (!/^[a-zA-Z0-9_\u0600-\u06FF]+$/.test(v)) { hint.innerHTML = '<i data-lucide="alert-circle"></i> بدون رموز'; hint.className = 'hint error'; cuUsernameOk = false; refreshIcons(); return; }
+        hint.innerHTML = '<i data-lucide="loader-2" class="spin"></i> جاري التحقق...';
+        hint.className = 'hint checking';
+        refreshIcons();
+        const self = this;
+        cuUserTimer = setTimeout(async function() {
+            const res = await apiFetch('check-availability?type=username&value=' + encodeURIComponent(v));
+            if (res.ok && res.data && res.data.available) {
+                cuUsernameOk = true;
+                hint.innerHTML = '<i data-lucide="check-circle-2"></i> ' + (res.data.message || 'متاح');
+                hint.className = 'hint success';
+            } else {
+                cuUsernameOk = false;
+                hint.innerHTML = '<i data-lucide="x-circle"></i> ' + ((res.data && res.data.message) || 'غير متاح');
+                hint.className = 'hint error';
+            }
+            refreshIcons();
+        }, 400);
+    });
+
+    document.getElementById('cuEmail').addEventListener('input', function() {
+        const v = this.value.trim().toLowerCase();
+        const hint = document.getElementById('cuEmailHint');
+        if (cuEmailTimer) clearTimeout(cuEmailTimer);
+        if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { hint.textContent = ''; hint.className = 'hint'; cuEmailOk = false; return; }
+        hint.innerHTML = '<i data-lucide="loader-2" class="spin"></i> جاري التحقق...';
+        hint.className = 'hint checking';
+        refreshIcons();
+        cuEmailTimer = setTimeout(async function() {
+            const res = await apiFetch('check-availability?type=email&value=' + encodeURIComponent(v));
+            if (res.ok && res.data && res.data.available) {
+                cuEmailOk = true;
+                hint.innerHTML = '<i data-lucide="check-circle-2"></i> ' + (res.data.message || 'متاح');
+                hint.className = 'hint success';
+            } else {
+                cuEmailOk = false;
+                hint.innerHTML = '<i data-lucide="x-circle"></i> ' + ((res.data && res.data.message) || 'غير متاح');
+                hint.className = 'hint error';
+            }
+            refreshIcons();
+        }, 400);
+    });
+
+    document.getElementById('cuPassword').addEventListener('input', function() {
+        const v = this.value;
+        const s = document.getElementById('cuPasswordStrength');
+        if (!v) { s.classList.remove('show'); return; }
+        s.classList.add('show');
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (v.length >= 12) score++;
+        if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^a-zA-Z0-9]/.test(v)) score++;
+        let label, color, width;
+        if (score <= 1) { label = 'ضعيفة'; color = '#e74c3c'; width = 25; }
+        else if (score === 2) { label = 'مقبولة'; color = '#f1c40f'; width = 50; }
+        else if (score === 3) { label = 'جيدة'; color = '#00a8cc'; width = 75; }
+        else { label = 'قوية'; color = '#1ed760'; width = 100; }
+        document.getElementById('cuStrengthFill').style.width = width + '%';
+        document.getElementById('cuStrengthFill').style.background = color;
+        const lbl = document.getElementById('cuStrengthLabel');
+        lbl.style.color = color;
+        lbl.innerHTML = '<i data-lucide="' + (score >= 3 ? 'shield-check' : 'shield') + '"></i><span>' + label + '</span>';
+        refreshIcons();
+    });
+
+    document.getElementById('createUserBtn').addEventListener('click', async function() {
+        const btn = this;
+        const username = document.getElementById('cuUsername').value.trim();
+        const email = document.getElementById('cuEmail').value.trim().toLowerCase();
+        const password = document.getElementById('cuPassword').value.trim();
+        const role = document.getElementById('cuRole').value;
+
+        if (!username || username.length < 3) return toast('اسم المستخدم 3 أحرف على الأقل', 'error');
+        if (!cuUsernameOk) return toast('تحقق من الاسم أولاً', 'error');
+        if (!email || !cuEmailOk) return toast('تحقق من البريد أولاً', 'error');
+        if (password.length < 8) return toast('كلمة المرور 8 أحرف على الأقل', 'error');
+        if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) return toast('يجب أن تحتوي أحرفاً وأرقاماً', 'error');
+
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> إنشاء...';
+        refreshIcons();
+
+        const res = await apiFetch('admin/user-create', {
+            method: 'POST',
+            body: { username, email, password, is_admin: role === 'admin' }
+        });
+
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="user-plus"></i> إنشاء الحساب';
+        refreshIcons();
+
+        if (res.ok && res.data && res.data.success) {
+            toast(res.data.message || 'تم إنشاء المستخدم', 'success');
+            closeModal('createUserModal');
+            loadUsers();
+        } else {
+            toast((res.data && res.data.message) || 'فشل', 'error');
+        }
+    });
+
+    /* ============================================================
+       BAN MODAL
+       ============================================================ */
+    let banTargetId = 0;
+    let selectedBanColor = 'danger';
+
+    function openBanModal(userId, username) {
+        banTargetId = userId;
+        document.getElementById('banTarget').value = username;
+        document.getElementById('banReason').value = '';
+        document.getElementById('banMessage').value = '';
+        document.getElementById('banDuration').value = '168';
+        document.getElementById('banPermLogout').checked = true;
+        document.getElementById('banPermDelete').checked = false;
+        document.getElementById('banPermExport').checked = true;
+        document.getElementById('banPermContact').checked = true;
+        selectedBanColor = 'danger';
+        document.querySelectorAll('#banColorOptions .color-option').forEach(function(o) {
+            o.classList.toggle('selected', o.dataset.color === 'danger');
+        });
+        document.getElementById('banModalTitle').textContent = 'حظر مستخدم';
+        document.getElementById('confirmBanBtn').innerHTML = '<i data-lucide="ban"></i> تأكيد الحظر';
+        refreshIcons();
+        openModal('banModal');
+    }
+
+    document.querySelectorAll('#banColorOptions .color-option').forEach(function(opt) {
+        opt.addEventListener('click', function() {
+            document.querySelectorAll('#banColorOptions .color-option').forEach(function(o) { o.classList.remove('selected'); });
+            this.classList.add('selected');
+            selectedBanColor = this.dataset.color;
+        });
+    });
+
+    document.getElementById('confirmBanBtn').addEventListener('click', async function() {
+        const btn = this;
+        const reason = document.getElementById('banReason').value.trim();
+        const message = document.getElementById('banMessage').value.trim();
+        const duration = parseFloat(document.getElementById('banDuration').value);
+
+        if (!reason) return toast('السبب مطلوب', 'error');
+
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> جاري...';
+        refreshIcons();
+
+        const res = await apiFetch('admin/ban', {
+            method: 'POST',
+            body: {
+                action: 'ban',
+                user_id: banTargetId,
+                reason: reason,
+                message: message,
+                popup_color: selectedBanColor,
+                duration_hours: duration,
+                allow_logout: document.getElementById('banPermLogout').checked,
+                allow_delete_account: document.getElementById('banPermDelete').checked,
+                allow_export: document.getElementById('banPermExport').checked,
+                allow_contact: document.getElementById('banPermContact').checked
+            }
+        });
+
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="ban"></i> تأكيد الحظر';
+        refreshIcons();
+
+        if (res.ok && res.data && res.data.success) {
+            toast(res.data.message || 'تم الحظر', 'success');
+            closeModal('banModal');
+            if (currentPage === 'users') loadUsers();
+            else if (currentPage === 'security') loadSecurity();
+        } else {
+            toast((res.data && res.data.message) || 'فشل', 'error');
+        }
+    });
+
+    async function unbanUser(userId, fromDetails) {
+        confirmAction('رفع الحظر', 'سيتمكن المستخدم من استخدام المنصة مجدداً.', async function() {
+            const res = await apiFetch('admin/ban', {
+                method: 'POST',
+                body: { action: 'unban', user_id: userId }
+            });
+            if (res.ok && res.data && res.data.success) {
+                toast(res.data.message || 'تم رفع الحظر', 'success');
+                if (fromDetails) closeModal('userDetailsModal');
+                if (currentPage === 'users') loadUsers();
+                else if (currentPage === 'security') loadSecurity();
+            } else toast((res.data && res.data.message) || 'فشل', 'error');
+        }, false);
+    }
+
+    /* ============================================================
+       PROJECTS
+       ============================================================ */
+    async function loadProjects() {
+        const c = document.getElementById('projectsContainer');
+        c.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+        const p = new URLSearchParams();
+        if (projectsSearch) p.set('search', projectsSearch);
+        p.set('limit', '200');
+
+        const res = await apiFetch('admin/projects?' + p.toString());
+        if (!res.ok || !res.data || !res.data.success) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        document.getElementById('projectsCountText').textContent = formatNumber(res.data.total) + ' مشروع';
+        if (!res.data.projects || res.data.projects.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="folder-open"></i></div><h3>لا توجد مشاريع</h3></div>';
+            refreshIcons();
+            return;
+        }
+
+        projectsCache = {};
+        let body = '';
+        res.data.projects.forEach(function(p) {
+            projectsCache[p.id] = p;
+            body +=
+                '<div class="data-table-row projects-grid-template">' +
+                    '<div class="user-cell cell-name">' +
+                        '<div class="user-avatar" style="background:linear-gradient(135deg,var(--primary),var(--secondary))"><i data-lucide="folder" style="width:18px;height:18px"></i></div>' +
+                        '<div class="user-cell-info">' +
+                            '<div class="user-cell-name">' + escapeHtml(p.project_name) + '</div>' +
+                            '<div class="user-cell-email" style="font-family:monospace;font-size:0.7rem">' + escapeHtml(p.project_identifier) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="user-cell"><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(p.owner) + '</div></div></div>' +
+                    '<div class="cell-center">' + formatNumber(p.files_count) + '</div>' +
+                    '<div class="cell-center" style="font-size:0.75rem">' + formatBytes(p.total_size) + '</div>' +
+                    '<div class="cell-center muted">' + timeAgoFromDate(p.created_at) + '</div>' +
+                    '<div class="actions-cell">' +
+                        '<button class="btn-act danger" data-action="delete" data-id="' + p.id + '" data-name="' + escapeHtml(p.project_name) + '"><i data-lucide="trash-2"></i> حذف</button>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        c.innerHTML =
+            '<div class="data-table">' +
+                '<div class="data-table-head projects-grid-template"><div><i data-lucide="folder"></i> المشروع</div><div><i data-lucide="user"></i> المالك</div><div><i data-lucide="files"></i> ملفات</div><div><i data-lucide="hard-drive"></i> الحجم</div><div><i data-lucide="calendar"></i> أُنشئ</div><div style="text-align:left"><i data-lucide="settings"></i></div></div>' +
+                '<div class="data-table-body">' + body + '</div>' +
+            '</div>';
+        refreshIcons();
+
+        c.querySelectorAll('[data-action="delete"]').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = parseInt(this.dataset.id, 10);
+                const name = this.dataset.name || 'المشروع';
+                confirmAction('حذف المشروع', 'سيتم حذف "' + name + '" وكل ملفاته.', async function() {
+                    const res = await apiFetch('admin/project-action', {
+                        method: 'POST',
+                        body: { id: id, act: 'delete' }
+                    });
+                    if (res.ok && res.data && res.data.success) {
+                        toast(res.data.message || 'تم الحذف', 'success');
+                        loadProjects();
+                    } else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, true);
+            });
+        });
+    }
+    document.getElementById('projectsSearch').addEventListener('input', function() {
+        clearTimeout(projectsSearchTimer);
+        const v = this.value.trim();
+        projectsSearchTimer = setTimeout(function() { projectsSearch = v; loadProjects(); }, 350);
+    });
+
+    /* ============================================================
+       MESSAGES TAB
+       ============================================================ */
+    document.querySelectorAll('.security-tab[data-mtab]').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.security-tab[data-mtab]').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            const mt = this.dataset.mtab;
+            document.querySelectorAll('#mcontent-messages, #mcontent-reports').forEach(function(c) { c.classList.remove('active'); });
+            document.getElementById('mcontent-' + mt).classList.add('active');
+            if (mt === 'reports') loadReports();
+        });
+    });
+
+    async function loadMessages() {
+        const c = document.getElementById('messagesContainer');
+        c.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+        const p = new URLSearchParams();
+        if (messagesSearch) p.set('search', messagesSearch);
+        p.set('limit', '100');
+
+        const res = await apiFetch('admin/notifications?' + p.toString());
+        if (!res.ok || !res.data || !res.data.success) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        if (!res.data.notifications || res.data.notifications.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="mail-off"></i></div><h3>لا توجد إشعارات مرسلة</h3></div>';
+            refreshIcons();
+            return;
+        }
+
+        messagesCache = {};
+        let html = '';
+        res.data.notifications.forEach(function(m) {
+            messagesCache[m.message_group_id] = m;
+            const iconMap = { bell: 'bell', info: 'info', 'alert-triangle': 'alert-triangle', gift: 'gift', megaphone: 'megaphone', 'shield-check': 'shield-check', heart: 'heart' };
+            const iconName = iconMap[m.icon] || 'bell';
+            const sentAgo = m.sent_at ? timeAgoFromDate(m.sent_at) : '—';
+
+            html +=
+                '<div class="message-card">' +
+                    '<div class="msg-head">' +
+                        '<div class="msg-icon"><i data-lucide="' + iconName + '"></i></div>' +
+                        '<div class="msg-content">' +
+                            '<div class="msg-title">' + escapeHtml(m.title) + ' <span class="msg-type-tag">إشعار</span></div>' +
+                            '<div class="msg-body">' + escapeHtml(m.body) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="msg-meta">' +
+                        '<span><i data-lucide="users"></i> ' + formatNumber(m.recipient_count) + '</span>' +
+                        '<span><i data-lucide="check-circle"></i> ' + formatNumber(m.read_count) + '</span>' +
+                        '<span><i data-lucide="clock"></i> ' + sentAgo + '</span>' +
+                    '</div>' +
+                    '<div class="msg-actions">' +
+                        '<button class="btn-act danger" data-action="delete-msg" data-group-id="' + escapeHtml(m.message_group_id) + '"><i data-lucide="trash-2"></i> حذف</button>' +
+                    '</div>' +
+                '</div>';
+        });
+        c.innerHTML = html;
+        refreshIcons();
+
+        c.querySelectorAll('[data-action="delete-msg"]').forEach(function(b) {
+            b.addEventListener('click', function() {
+                const gid = this.dataset.groupId;
+                const m = messagesCache[gid];
+                const count = m ? m.recipient_count : 0;
+                confirmAction('حذف الإشعار', 'سيتم حذف ' + formatNumber(count) + ' نسخة نهائياً.', async function() {
+                    const res = await apiFetch('admin/notification-delete', {
+                        method: 'POST',
+                        body: { message_group_id: gid }
+                    });
+                    if (res.ok && res.data && res.data.success) {
+                        toast(res.data.message || 'تم الحذف', 'success');
+                        loadMessages();
+                    } else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, true);
+            });
+        });
+    }
+    document.getElementById('messagesSearch').addEventListener('input', function() {
+        clearTimeout(messagesSearchTimer);
+        const v = this.value.trim();
+        messagesSearchTimer = setTimeout(function() { messagesSearch = v; loadMessages(); }, 350);
+    });
+
+    /* ============================================================
+       REPORTS (contact_messages)
+       ============================================================ */
+    async function loadReports() {
+        const c = document.getElementById('reportsContainer');
+        c.innerHTML = '<div class="loading-state"><div class="spinner"></div><span>جاري التحميل...</span></div>';
+        const p = new URLSearchParams();
+        if (reportsSearch) p.set('search', reportsSearch);
+        p.set('limit', '100');
+
+        const res = await apiFetch('admin/reports?' + p.toString());
+        if (!res.ok || !res.data || !res.data.success) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="alert-triangle"></i></div><h3>تعذر التحميل</h3><p>' + escapeHtml((res.data && res.data.message) || 'خطأ') + '</p></div>';
+            refreshIcons();
+            return;
+        }
+        if (!res.data.reports || res.data.reports.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="inbox"></i></div><h3>لا توجد رسائل واردة</h3><p>ستظهر هنا الرسائل القادمة من صفحة التواصل</p></div>';
+            refreshIcons();
+            return;
+        }
+
+        reportsCache = {};
+        let html = '';
+        res.data.reports.forEach(function(r) {
+            reportsCache[r.id] = r;
+            const statusClass = r.status === 'read' ? 'active' : 'inactive';
+            const statusLabel = r.status === 'read' ? 'مقروء' : 'جديد';
+
+            html +=
+                '<div class="message-card">' +
+                    '<div class="msg-head">' +
+                        '<div class="msg-icon" style="background:linear-gradient(135deg,var(--warning),var(--warning-dark))"><i data-lucide="inbox"></i></div>' +
+                        '<div class="msg-content">' +
+                            '<div class="msg-title">' + escapeHtml(r.subject) + ' <span class="status-tag ' + statusClass + '">' + statusLabel + '</span></div>' +
+                            '<div class="msg-body">' + escapeHtml(r.message) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="msg-meta">' +
+                        '<span><i data-lucide="user"></i> ' + escapeHtml(r.full_name) + '</span>' +
+                        '<span><i data-lucide="mail"></i> ' + escapeHtml(r.email) + '</span>' +
+                        '<span><i data-lucide="clock"></i> ' + timeAgoFromDate(r.created_at) + '</span>' +
+                    '</div>' +
+                    '<div class="msg-actions">' +
+                        '<button class="btn-act" data-action="view" data-id="' + r.id + '"><i data-lucide="eye"></i> تفاصيل</button>' +
+                        (r.status !== 'read' ? '<button class="btn-act success" data-action="read" data-id="' + r.id + '"><i data-lucide="check-circle-2"></i> مقروء</button>' : '') +
+                        '<button class="btn-act danger" data-action="delete" data-id="' + r.id + '"><i data-lucide="trash-2"></i> حذف</button>' +
+                    '</div>' +
+                '</div>';
+        });
+        c.innerHTML = html;
+        refreshIcons();
+
+        c.querySelectorAll('[data-action="view"]').forEach(function(b) {
+            b.addEventListener('click', function() { openReportDetails(parseInt(this.dataset.id, 10)); });
+        });
+        c.querySelectorAll('[data-action="read"]').forEach(function(b) {
+            b.addEventListener('click', async function() {
+                const id = parseInt(this.dataset.id, 10);
+                const res = await apiFetch('admin/report-action', { method: 'POST', body: { id: id, act: 'mark_read' } });
+                if (res.ok && res.data && res.data.success) { toast('تم التعيين كمقروء', 'success'); loadReports(); }
+                else toast((res.data && res.data.message) || 'فشل', 'error');
+            });
+        });
+        c.querySelectorAll('[data-action="delete"]').forEach(function(b) {
+            b.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id, 10);
+                confirmAction('حذف التقرير', 'سيتم حذف هذا التقرير نهائياً.', async function() {
+                    const res = await apiFetch('admin/report-action', { method: 'POST', body: { id: id, act: 'delete' } });
+                    if (res.ok && res.data && res.data.success) { toast(res.data.message || 'تم الحذف', 'success'); loadReports(); }
+                    else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, true);
+            });
+        });
+    }
+    document.getElementById('reportsSearch').addEventListener('input', function() {
+        clearTimeout(reportsSearchTimer);
+        const v = this.value.trim();
+        reportsSearchTimer = setTimeout(function() { reportsSearch = v; loadReports(); }, 350);
+    });
+
+    function openReportDetails(id) {
+        const r = reportsCache[id];
+        if (!r) return;
+        document.getElementById('reportDetailsBody').innerHTML =
+            '<div class="detail-section">' +
+                '<div class="detail-section-title"><i data-lucide="user"></i> بيانات المرسل</div>' +
+                '<div class="detail-row"><span class="detail-label">الاسم</span><span class="detail-value" style="direction:rtl;text-align:right">' + escapeHtml(r.full_name) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label">البريد</span><span class="detail-value">' + escapeHtml(r.email) + '</span></div>' +
+                (r.phone ? '<div class="detail-row"><span class="detail-label">الهاتف</span><span class="detail-value">' + escapeHtml(r.phone) + '</span></div>' : '') +
+                '<div class="detail-row"><span class="detail-label">IP</span><span class="detail-value">' + escapeHtml(r.ip_address || '—') + '</span></div>' +
+            '</div>' +
+            '<div class="detail-section">' +
+                '<div class="detail-section-title"><i data-lucide="mail"></i> الرسالة</div>' +
+                '<div class="detail-row"><span class="detail-label">الموضوع</span><span class="detail-value" style="direction:rtl;text-align:right">' + escapeHtml(r.subject) + '</span></div>' +
+                '<div class="detail-row"><span class="detail-label">التاريخ</span><span class="detail-value">' + formatDate(r.created_at) + '</span></div>' +
+                '<div style="background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:10px;padding:14px;margin-top:10px;line-height:1.8;white-space:pre-wrap;word-break:break-word">' + escapeHtml(r.message) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;margin-top:14px">' +
+                '<a href="mailto:' + escapeHtml(r.email) + '?subject=RE: ' + encodeURIComponent(r.subject) + '" class="btn btn-primary" style="flex:1"><i data-lucide="reply"></i> رد بالبريد</a>' +
+            '</div>';
+        refreshIcons();
+        openModal('reportDetailsModal');
+    }
+
+    /* ============================================================
+       SECURITY PAGE
+       ============================================================ */
+    document.querySelectorAll('.security-tab[data-stab]').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.security-tab[data-stab]').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            const st = this.dataset.stab;
+            document.querySelectorAll('#page-security .security-content').forEach(function(c) { c.classList.remove('active'); });
+            document.getElementById('scontent-' + st).classList.add('active');
+        });
+    });
+
+    async function loadSecurity() {
+        const res = await apiFetch('admin/security');
+        if (!res.ok || !res.data || !res.data.success) {
+            toast((res.data && res.data.message) || 'تعذر تحميل بيانات الأمان', 'error');
+            return;
+        }
+        securityData = res.data;
+
+        setCountBadge('tabBlocksCount', securityData.blocks ? securityData.blocks.length : 0);
+        setCountBadge('tabBlacklistCount', securityData.blacklist ? securityData.blacklist.length : 0);
+        setCountBadge('tabFailuresCount', securityData.failures ? securityData.failures.length : 0);
+        setCountBadge('tabAdminBansCount', securityData.admin_bans ? securityData.admin_bans.length : 0);
+
+        renderBlocks();
+        renderBlacklist();
+        renderFailures();
+        renderAdminBans();
+    }
+    function setCountBadge(id, count) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = count;
+        el.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+    document.getElementById('refreshSecurityBtn').addEventListener('click', loadSecurity);
+
+    function renderBlocks() {
+        const c = document.getElementById('blocksContainer');
+        const list = securityData.blocks || [];
+        if (list.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="check-circle"></i></div><h3>لا يوجد حظر تصاعدي نشط</h3><p>جميع المستخدمين بحالة جيدة</p></div>';
+            refreshIcons();
+            return;
+        }
+        let html = '<div class="data-table"><div class="data-table-head" style="grid-template-columns:60px 1fr 1.5fr 80px 130px 120px"><div>ID</div><div>IP</div><div>البريد</div><div>المستوى</div><div>المتبقي</div><div style="text-align:left">إجراء</div></div><div class="data-table-body">';
+        list.forEach(function(b) {
+            html += '<div class="data-table-row" style="grid-template-columns:60px 1fr 1.5fr 80px 130px 120px">' +
+                '<div class="cell-center">#' + b.id + '</div>' +
+                '<div class="cell-center" style="font-family:monospace;direction:ltr">' + escapeHtml(b.ip_address) + '</div>' +
+                '<div class="cell-center muted" style="direction:ltr;text-align:right;font-size:0.78rem">' + escapeHtml(b.email || '—') + '</div>' +
+                '<div class="cell-center"><span class="status-tag banned">L' + b.block_level + '</span></div>' +
+                '<div class="cell-center"><span class="remaining-time">' + formatTimeRemaining(b.remaining) + '</span></div>' +
+                '<div class="actions-cell"><button class="btn-act success" data-action="unblock" data-id="' + b.id + '"><i data-lucide="unlock"></i> رفع</button></div>' +
+            '</div>';
+        });
+        html += '</div></div>';
+        c.innerHTML = html;
+        refreshIcons();
+        c.querySelectorAll('[data-action="unblock"]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id, 10);
+                confirmAction('رفع الحظر', 'سيتم رفع الحظر التصاعدي.', async function() {
+                    const res = await apiFetch('admin/security-action', {
+                        method: 'POST',
+                        body: { type: 'block', act: 'remove', id: id }
+                    });
+                    if (res.ok && res.data && res.data.success) { toast(res.data.message || 'تم', 'success'); loadSecurity(); }
+                    else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, false);
+            });
+        });
+    }
+
+    function renderBlacklist() {
+        const c = document.getElementById('blacklistContainer');
+        const list = securityData.blacklist || [];
+        if (list.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="check-circle"></i></div><h3>القائمة السوداء فارغة</h3></div>';
+            refreshIcons();
+            return;
+        }
+        let html = '<div class="data-table"><div class="data-table-head" style="grid-template-columns:60px 1fr 1.5fr 1.5fr 130px 120px"><div>ID</div><div>IP</div><div>البريد</div><div>السبب</div><div>المتبقي</div><div style="text-align:left">إجراء</div></div><div class="data-table-body">';
+        list.forEach(function(b) {
+            html += '<div class="data-table-row" style="grid-template-columns:60px 1fr 1.5fr 1.5fr 130px 120px">' +
+                '<div class="cell-center">#' + b.id + '</div>' +
+                '<div class="cell-center" style="font-family:monospace;direction:ltr">' + escapeHtml(b.ip_address) + '</div>' +
+                '<div class="cell-center muted" style="direction:ltr;text-align:right;font-size:0.78rem">' + escapeHtml(b.email || '—') + '</div>' +
+                '<div class="cell-center muted" style="font-size:0.78rem">' + escapeHtml(b.reason || '—') + '</div>' +
+                '<div class="cell-center"><span class="remaining-time">' + formatTimeRemaining(b.remaining) + '</span></div>' +
+                '<div class="actions-cell"><button class="btn-act danger" data-action="remove" data-id="' + b.id + '"><i data-lucide="trash-2"></i> إزالة</button></div>' +
+            '</div>';
+        });
+        html += '</div></div>';
+        c.innerHTML = html;
+        refreshIcons();
+        c.querySelectorAll('[data-action="remove"]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id, 10);
+                confirmAction('إزالة من القائمة السوداء', 'سيتمكن هذا IP من الوصول مجدداً.', async function() {
+                    const res = await apiFetch('admin/security-action', {
+                        method: 'POST',
+                        body: { type: 'blacklist', act: 'remove', id: id }
+                    });
+                    if (res.ok && res.data && res.data.success) { toast(res.data.message || 'تم', 'success'); loadSecurity(); }
+                    else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, true);
+            });
+        });
+    }
+
+    function renderFailures() {
+        const c = document.getElementById('failuresContainer');
+        const list = securityData.failures || [];
+        if (list.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="check-circle"></i></div><h3>لا توجد محاولات فاشلة حديثاً</h3></div>';
+            refreshIcons();
+            return;
+        }
+        let html = '<div class="data-table"><div class="data-table-head" style="grid-template-columns:1fr 1.5fr 1fr 120px"><div>IP</div><div>البريد</div><div>التاريخ</div><div style="text-align:left">إجراء</div></div><div class="data-table-body">';
+        list.forEach(function(f) {
+            html += '<div class="data-table-row" style="grid-template-columns:1fr 1.5fr 1fr 120px">' +
+                '<div class="cell-center" style="font-family:monospace;direction:ltr">' + escapeHtml(f.ip_address) + '</div>' +
+                '<div class="cell-center muted" style="direction:ltr;text-align:right;font-size:0.78rem">' + escapeHtml(f.email || '—') + '</div>' +
+                '<div class="cell-center muted" style="font-size:0.75rem">' + formatDate(f.attempted_at) + '</div>' +
+                '<div class="actions-cell"><button class="btn-act warning" data-action="clear" data-ip="' + escapeHtml(f.ip_address) + '"><i data-lucide="eraser"></i> مسح</button></div>' +
+            '</div>';
+        });
+        html += '</div></div>';
+        c.innerHTML = html;
+        refreshIcons();
+        c.querySelectorAll('[data-action="clear"]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const ip = this.dataset.ip;
+                confirmAction('مسح محاولات IP', 'سيتم مسح جميع المحاولات الفاشلة من ' + ip, async function() {
+                    const res = await apiFetch('admin/security-action', {
+                        method: 'POST',
+                        body: { type: 'failure', act: 'remove_ip', ip: ip }
+                    });
+                    if (res.ok && res.data && res.data.success) { toast(res.data.message || 'تم', 'success'); loadSecurity(); }
+                    else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, true);
+            });
+        });
+    }
+
+    function renderAdminBans() {
+        const c = document.getElementById('adminBansContainer');
+        const list = securityData.admin_bans || [];
+        if (list.length === 0) {
+            c.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i data-lucide="check-circle"></i></div><h3>لا يوجد حظر إداري</h3></div>';
+            refreshIcons();
+            return;
+        }
+        let html = '<div class="data-table"><div class="data-table-head" style="grid-template-columns:1.3fr 1fr 1.5fr 130px 120px 120px"><div>المستخدم</div><div>البريد</div><div>السبب</div><div>المتبقي</div><div>الحالة</div><div style="text-align:left">إجراء</div></div><div class="data-table-body">';
+        list.forEach(function(b) {
+            const statusLabel = parseInt(b.is_active) === 1 ? (b.remaining !== null ? 'نشط' : 'دائم') : 'مرفوع';
+            const statusClass = parseInt(b.is_active) === 1 ? 'banned' : 'inactive';
+            html += '<div class="data-table-row" style="grid-template-columns:1.3fr 1fr 1.5fr 130px 120px 120px">' +
+                '<div class="user-cell"><div class="user-avatar">' + (b.username || '?').charAt(0).toUpperCase() + '</div><div class="user-cell-info"><div class="user-cell-name">' + escapeHtml(b.username || '—') + '</div></div></div>' +
+                '<div class="cell-center muted" style="direction:ltr;text-align:right;font-size:0.78rem">' + escapeHtml(b.email || '—') + '</div>' +
+                '<div class="cell-center muted" style="font-size:0.78rem">' + escapeHtml((b.reason || '').substring(0, 50)) + '</div>' +
+                '<div class="cell-center">' + (parseInt(b.is_active) === 1 ? '<span class="remaining-time">' + formatTimeRemaining(b.remaining) + '</span>' : '—') + '</div>' +
+                '<div class="cell-center"><span class="status-tag ' + statusClass + '">' + statusLabel + '</span></div>' +
+                '<div class="actions-cell">' + (parseInt(b.is_active) === 1 ? '<button class="btn-act success" data-action="lift" data-id="' + b.id + '"><i data-lucide="unlock"></i> رفع</button>' : '') + '</div>' +
+            '</div>';
+        });
+        html += '</div></div>';
+        c.innerHTML = html;
+        refreshIcons();
+        c.querySelectorAll('[data-action="lift"]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const id = parseInt(this.dataset.id, 10);
+                const ban = (securityData.admin_bans || []).find(function(x) { return parseInt(x.id) === id; });
+                if (!ban) return;
+                confirmAction('رفع الحظر', 'سيتمكن المستخدم من استخدام المنصة مجدداً.', async function() {
+                    const res = await apiFetch('admin/ban', {
+                        method: 'POST',
+                        body: { action: 'unban', user_id: ban.user_id }
+                    });
+                    if (res.ok && res.data && res.data.success) { toast(res.data.message || 'تم', 'success'); loadSecurity(); }
+                    else toast((res.data && res.data.message) || 'فشل', 'error');
+                }, false);
+            });
+        });
+    }
+
+    /* ============================================================
+       SEND MESSAGE
+       ============================================================ */
+    let allUsersForMsg = [];
+    let msgSelectedIds = new Set();
+    let msgMode = 'all';
+    let msgDelivery = 'notification';
+
+    async function loadMsgRecipients() {
+        const c = document.getElementById('recipientsSelector');
+        c.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:0.86rem"><i data-lucide="loader-2" class="spin" style="width:22px;height:22px;display:block;margin:0 auto 4px"></i>جاري التحميل...</div>';
+        refreshIcons();
+        const res = await apiFetch('admin/users?limit=500');
+        if (res.ok && res.data && res.data.success) {
+            allUsersForMsg = res.data.users || [];
+            renderMsgRecipients('');
+        } else {
+            c.innerHTML = '<div style="text-align:center;padding:16px;color:var(--danger);font-size:0.86rem">تعذر التحميل</div>';
+        }
+    }
+
+    function renderMsgRecipients(filter) {
+        const q = (filter || '').trim().toLowerCase();
+        const filtered = allUsersForMsg.filter(function(u) {
+            if (!q) return true;
+            return (u.username || '').toLowerCase().indexOf(q) !== -1 || (u.email || '').toLowerCase().indexOf(q) !== -1;
+        });
+        const c = document.getElementById('recipientsSelector');
+        if (filtered.length === 0) {
+            c.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:0.86rem">لا نتائج</div>';
+            return;
+        }
+        c.innerHTML = filtered.map(function(u) {
+            const checked = msgSelectedIds.has(u.id) ? 'checked' : '';
+            const initial = (u.username || '?').charAt(0).toUpperCase();
+            return '<label class="recipient-checkbox"><input type="checkbox" data-msg-user="' + u.id + '" ' + checked + ' /><span class="rc-avatar">' + initial + '</span><span class="rc-info"><span class="rc-name">' + escapeHtml(u.username) + '</span><span class="rc-email">' + escapeHtml(u.email) + '</span></span></label>';
+        }).join('');
+        refreshIcons();
+        c.querySelectorAll('[data-msg-user]').forEach(function(cb) {
+            cb.addEventListener('change', function() {
+                const id = parseInt(this.dataset.msgUser, 10);
+                if (this.checked) msgSelectedIds.add(id); else msgSelectedIds.delete(id);
+                updateMsgSelectedHint();
+            });
+        });
+        updateMsgSelectedHint();
+    }
+
+    function updateMsgSelectedHint() {
+        const hint = document.getElementById('recipientsSelectedHint');
+        const count = msgSelectedIds.size;
+        document.getElementById('recipientsSelectedCount').textContent = count;
+        hint.style.display = count > 0 ? 'flex' : 'none';
+    }
+
+    document.getElementById('recipientSearchInput').addEventListener('input', function() {
+        renderMsgRecipients(this.value);
+    });
+
+    document.querySelectorAll('#sendMessageModal .delivery-option').forEach(function(opt) {
+        opt.addEventListener('click', function() {
+            document.querySelectorAll('#sendMessageModal .delivery-option').forEach(function(o) { o.classList.remove('selected'); });
+            this.classList.add('selected');
+            msgDelivery = this.dataset.delivery;
+        });
+    });
+
+    document.querySelectorAll('#sendMessageModal .recipients-mode-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('#sendMessageModal .recipients-mode-btn').forEach(function(b) { b.classList.remove('active'); });
+            this.classList.add('active');
+            msgMode = this.dataset.mode;
+            const spec = document.getElementById('specificRecipientsSection');
+            if (msgMode === 'specific') {
+                spec.style.display = 'block';
+                if (allUsersForMsg.length === 0) loadMsgRecipients();
+            } else {
+                spec.style.display = 'none';
+            }
+        });
+    });
+
+    function openSendMessage(username) {
+        document.getElementById('msgTitle').value = '';
+        document.getElementById('msgBody').value = '';
+        document.getElementById('msgActionLabel').value = '';
+        document.getElementById('msgActionUrl').value = '';
+        document.getElementById('msgActionColor').value = 'primary';
+        document.getElementById('msgIcon').value = 'bell';
+
+        msgDelivery = 'notification';
+        document.querySelectorAll('#sendMessageModal .delivery-option').forEach(function(o) {
+            o.classList.toggle('selected', o.dataset.delivery === 'notification');
+        });
+
+        msgMode = 'all';
+        document.querySelectorAll('#sendMessageModal .recipients-mode-btn').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.mode === 'all');
+        });
+        document.getElementById('specificRecipientsSection').style.display = 'none';
+        msgSelectedIds = new Set();
+
+        if (username && username !== '') {
+            msgMode = 'specific';
+            document.querySelectorAll('#sendMessageModal .recipients-mode-btn').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.mode === 'specific');
+            });
+            document.getElementById('specificRecipientsSection').style.display = 'block';
+            loadMsgRecipients().then(function() {
+                allUsersForMsg.forEach(function(u) { if (u.username === username) msgSelectedIds.add(u.id); });
+                renderMsgRecipients('');
+            });
+        }
+
+        openModal('sendMessageModal');
+    }
+
+    document.getElementById('newMessageBtn').addEventListener('click', function() { openSendMessage(''); });
+
+    document.getElementById('sendMessageBtn').addEventListener('click', async function() {
+        const btn = this;
+        const title = document.getElementById('msgTitle').value.trim();
+        const body = document.getElementById('msgBody').value.trim();
+        if (!title || !body) return toast('العنوان والنص مطلوبان', 'error');
+        if (msgMode === 'specific' && msgSelectedIds.size === 0) return toast('اختر مستخدماً واحداً على الأقل', 'error');
+
+        const payload = {
+            target: msgMode === 'all' ? 'all' : 'specific',
+            title: title,
+            body: body,
+            icon: document.getElementById('msgIcon').value,
+            action_label: document.getElementById('msgActionLabel').value.trim(),
+            action_url: document.getElementById('msgActionUrl').value.trim(),
+            action_color: document.getElementById('msgActionColor').value
+        };
+        if (msgMode === 'specific') payload.user_ids = Array.from(msgSelectedIds);
+
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> إرسال...';
+        refreshIcons();
+
+        const res = await apiFetch('admin/notification-send', { method: 'POST', body: payload });
+
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send"></i> إرسال';
+        refreshIcons();
+
+        if (res.ok && res.data && res.data.success) {
+            toast(res.data.message || 'تم الإرسال', 'success');
+            closeModal('sendMessageModal');
+            if (currentPage === 'messages') loadMessages();
+        } else {
+            toast((res.data && res.data.message) || 'فشل الإرسال', 'error');
+        }
+    });
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    if (window.lucide) window.lucide.createIcons();
+
+})();
+</script>
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

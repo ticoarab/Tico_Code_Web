@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#0b3b5c" />
+<title>لوحة المشرف — تيكو كود</title>
+<link rel="icon" href="/assets/logo.png" />
+<link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body class="adm-booting">
+
+<!-- شاشة التحقق من الصلاحية (لا يظهر أي محتوى قبل التأكد أنك مشرف) -->
+<div class="adm-gate" id="admGate">
+  <div class="adm-gate-box">
+    <div class="spinner"></div>
+    <p>جاري التحقق من صلاحياتك...</p>
+  </div>
+</div>
+
+<div class="adm-app" id="admApp" hidden>
+  <header class="adm-header">
+    <button class="adm-icon-btn adm-menu-btn" id="admMenuBtn" aria-label="القائمة"><i data-lucide="menu"></i></button>
+    <a class="adm-brand" href="/admin" data-link>
+      <span class="adm-brand-logo"><img src="/assets/logo.png" alt="" /></span>
+      <span class="adm-brand-text"><b>لوحة المشرف</b><small>تيكو كود</small></span>
+    </a>
+    <div class="adm-header-end">
+      <span class="adm-online-pill" id="admOnlinePill" title="المتصلون الآن"><i data-lucide="radio"></i><b id="admOnlineCount">0</b></span>
+      <button class="adm-icon-btn" id="admThemeBtn" aria-label="تبديل السمة"><i data-lucide="moon"></i></button>
+      <a class="adm-user-chip" href="/dashboard" title="العودة إلى لوحة التحكم">
+        <span class="adm-avatar sm" id="admMeAvatar">M</span>
+        <span id="admMeName">مشرف</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="adm-shell">
+    <aside class="adm-sidebar" id="admSidebar">
+      <nav class="adm-nav" id="admNav">
+        <a href="/admin" data-link data-page="overview"><i data-lucide="layout-dashboard"></i><span>نظرة عامة</span></a>
+        <a href="/admin/users" data-link data-page="users"><i data-lucide="users"></i><span>المستخدمون</span></a>
+        <a href="/admin/projects" data-link data-page="projects"><i data-lucide="folder-kanban"></i><span>المشاريع</span></a>
+        <a href="/admin/plans" data-link data-page="plans"><i data-lucide="gem"></i><span>الخطط والنقاط</span></a>
+        <div class="adm-nav-sep">أقسام قيد النقل</div>
+        <a href="/admin-legacy#messages" class="legacy" target="_blank" rel="noopener"><i data-lucide="mail"></i><span>الرسائل والتقارير</span><em>قديمة</em></a>
+        <a href="/admin-legacy#security" class="legacy" target="_blank" rel="noopener"><i data-lucide="shield-alert"></i><span>الحظر والأمان</span><em>قديمة</em></a>
+        <a href="/admin-legacy" class="legacy" target="_blank" rel="noopener"><i data-lucide="bell"></i><span>الإشعارات</span><em>قديمة</em></a>
+      </nav>
+      <div class="adm-sidebar-foot">
+        <a href="/dashboard" class="adm-back"><i data-lucide="arrow-right"></i><span>العودة إلى لوحة التحكم</span></a>
+      </div>
+    </aside>
+    <div class="adm-backdrop" id="admBackdrop"></div>
+
+    <main class="adm-main" id="admMain"></main>
+  </div>
+</div>
+
+<div class="adm-toasts" id="admToasts" aria-live="polite"></div>
+<div id="admModalRoot"></div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="/admin/admin-core.js"></script>
+<script src="/admin/admin-overview.js"></script>
+<script src="/admin/admin-users.js"></script>
+<script src="/admin/admin-projects.js"></script>
+<script src="/admin/admin-boot.js"></script>
+</body>
+</html>
