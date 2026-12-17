@@ -1,1 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-plan="unknown">
+<head>
+<meta charset="UTF-8" />
+<script>
+(function(){
+  'use strict';
+  try {
+    var c = localStorage.getItem('tico_cached_plan');
+    if (c === 'guest' || c === 'free' || c === 'pro' || c === 'business') {
+      document.documentElement.setAttribute('data-plan', c);
+    }
+  } catch(e){}
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme',
+      (t === 'dark' || t === 'light') ? t :
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>لوحة التحكم — تيكو كود</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="apple-touch-icon" href="/assets/logo.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
+<link rel="stylesheet" href="/dashboard/css/01-base.css" />
+<link rel="stylesheet" href="/dashboard/css/02-layout.css" />
+<link rel="stylesheet" href="/dashboard/css/03-components.css" />
+<link rel="stylesheet" href="/dashboard/css/04-pages.css" />
+<link rel="stylesheet" href="/dashboard/css/05-responsive.css" />
+</head>
+<body>
+
+<div class="popup-overlay" id="popupOverlay" aria-hidden="true">
+  <div class="popup-card">
+    <button type="button" class="popup-close" id="popupCloseBtn" aria-label="إغلاق">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="popup-icon" id="popupIcon"><i data-lucide="bell"></i></div>
+    <h2 class="popup-title" id="popupTitle"></h2>
+    <div class="popup-body" id="popupBody"></div>
+    <div class="popup-actions">
+      <a href="#" class="btn btn-primary" id="popupActionBtn" style="display:none;" target="_blank" rel="noopener">
+        <i data-lucide="external-link"></i>
+        <span id="popupActionText">فتح</span>
+      </a>
+      <button type="button" class="btn btn-secondary" id="popupConfirmBtn">
+        <i data-lucide="check"></i>
+        <span>حسناً، فهمت</span>
+      </button>
+    </div>
+    <p class="popup-queue-info" id="popupQueueInfo" style="display:none;"></p>
+  </div>
+</div>
+
+<header class="app-header" id="appHeader">
+  <button type="button" class="header-brand" id="headerBrand" aria-label="الرئيسية">
+    <span class="header-icon">
+      <img src="/assets/logo.png" alt="Tico Code" width="40" height="40" />
+    </span>
+    <div class="header-title">
+      <span class="name">تيكو كود</span>
+    </div>
+  </button>
+
+  <div class="header-right">
+    <button type="button" class="icon-btn notif-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">
+      <i data-lucide="bell"></i>
+      <span class="notif-badge" id="notifBadge">0</span>
+    </button>
+    <button type="button" class="user-chip" id="userChip" aria-label="الإعدادات">
+      <span class="user-avatar" id="userAvatar">؟</span>
+      <span class="user-chip-info">
+        <span class="user-chip-name" id="userName">مستخدم</span>
+        <span class="user-chip-plan free" id="userPlanBadge">Free</span>
+      </span>
+    </button>
+  </div>
+</header>
+
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">القائمة الرئيسية</div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="active" data-page="home">
+          <i data-lucide="layout-dashboard"></i>
+          <span>الرئيسية</span>
+        </a>
+        <a href="/dashboard/projects" data-page="projects">
+          <i data-lucide="folder-open"></i>
+          <span>المشاريع</span>
+        </a>
+        <a href="/dashboard/subscription" data-page="subscription">
+          <i data-lucide="crown"></i>
+          <span>الاشتراك</span>
+        </a>
+        <a href="/dashboard/settings" data-page="settings">
+          <i data-lucide="settings"></i>
+          <span>الإعدادات</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" id="adminNavGroup" style="display:none;">
+      <div class="sidebar-label">الإدارة</div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard/admin" data-page="admin">
+          <i data-lucide="shield-check"></i>
+          <span>لوحة المشرف</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <nav class="sidebar-nav">
+        <a href="#" id="sidebarLogoutBtn" class="danger-link">
+          <i data-lucide="log-out"></i>
+          <span>تسجيل الخروج</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <section id="page-home" class="page active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">مرحباً بعودتك، <span id="heroName">مطور</span></h1>
+          <p class="hero-subtitle">نظرة سريعة على حسابك ومشاريعك. ابدأ مشروعاً جديداً أو تابع العمل على مشاريعك السابقة.</p>
+          <div class="hero-stats" id="statsRow"></div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary btn-lg" data-action="new-project">
+              <i data-lucide="plus-circle"></i>
+              <span>مشروع جديد</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" data-action="import-project">
+              <i data-lucide="upload"></i>
+              <span>استيراد HTML</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3><i data-lucide="clock-3"></i> <span>مشاريعك الأخيرة</span></h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="projects">
+          <span>عرض الكل</span>
+          <i data-lucide="arrow-left"></i>
+        </button>
+      </div>
+      <div class="projects-grid" id="recentProjectsGrid"></div>
+    </section>
+
+    <section id="page-projects" class="page">
+      <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="folder-open"></i></div>
+        <div class="page-title-text">
+          <h2>مشاريعي</h2>
+          <p id="projectsCountLabel">إدارة جميع مشاريعك</p>
+        </div>
+      </div>
+
+      <div id="projectLimitContainer"></div>
+
+      <div class="projects-toolbar">
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary" data-action="new-project">
+            <i data-lucide="plus-circle"></i>
+            <span>مشروع جديد</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-action="import-project">
+            <i data-lucide="upload"></i>
+            <span>استيراد</span>
+          </button>
+        </div>
+        <div class="toolbar-row search-sort">
+          <div class="search-group">
+            <i data-lucide="search"></i>
+            <input type="text" id="projectSearch" placeholder="ابحث عن مشروع..." autocomplete="off" />
+          </div>
+          <div class="sort-group sort-menu-wrap">
+            <button type="button" class="sort-btn" id="projectSortBtn" aria-haspopup="menu" aria-expanded="false">
+              <i data-lucide="arrow-down-wide-narrow"></i>
+              <span id="projectSortLabel">أحدث إنشاء</span>
+              <i data-lucide="chevron-down" class="sort-caret"></i>
+            </button>
+            <div class="sort-menu" id="projectSortMenu" role="menu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="page-subscription" class="page">
+      <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="crown"></i></div>
+        <div class="page-title-text">
+          <h2>الاشتراك</h2>
+          <p>خطتك ونقاطك وسجل مدفوعاتك</p>
+        </div>
+      </div>
+      <div id="subscriptionContainer"></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="settings"></i></div>
+        <div class="page-title-text">
+          <h2>الإعدادات</h2>
+          <p>تخصيص كامل لحسابك وتجربتك</p>
+        </div>
+      </div>
+      <div id="settingsContainer" class="settings-container"></div>
+    </section>
+
+    <section id="page-admin" class="page">
+      <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="shield-check"></i></div>
+        <div class="page-title-text">
+          <h2>لوحة المشرف</h2>
+          <p>نظرة سريعة على حالة المنصة</p>
+        </div>
+        <div class="page-title-actions">
+          <a href="/admin" target="_blank" rel="noopener" class="btn btn-primary">
+            <i data-lucide="external-link"></i>
+            <span>اللوحة الكاملة</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="adminRefreshBtn">
+            <i data-lucide="refresh-cw"></i>
+            <span>تحديث</span>
+          </button>
+        </div>
+      </div>
+      <div id="adminContainer"></div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="/dashboard" class="active" data-page="home">
+    <i data-lucide="layout-dashboard"></i>
+    <span>الرئيسية</span>
+  </a>
+  <a href="/dashboard/projects" data-page="projects">
+    <i data-lucide="folder-open"></i>
+    <span>المشاريع</span>
+  </a>
+  <a href="/dashboard/subscription" data-page="subscription">
+    <i data-lucide="crown"></i>
+    <span>الاشتراك</span>
+  </a>
+  <a href="/dashboard/settings" data-page="settings">
+    <i data-lucide="settings"></i>
+    <span>الإعدادات</span>
+  </a>
+</nav>
+
+<div class="modal" id="createProjectModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="plus-circle"></i> <span>مشروع جديد</span></h3>
+      <button type="button" class="modal-close" data-close-modal="createProjectModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="createProjectForm" autocomplete="off">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newProjectName">اسم المشروع <span class="required">*</span></label>
+          <input type="text" id="newProjectName" maxlength="80" placeholder="أدخل اسم المشروع" required />
+          <span class="char-count" id="newProjectNameCount">0 / 80</span>
+          <div class="field-error" id="newProjectNameError"><i data-lucide="alert-circle"></i><span></span></div>
+        </div>
+        <div class="form-group">
+          <label for="newProjectDesc">الوصف <span class="optional">(اختياري)</span></label>
+          <textarea id="newProjectDesc" rows="3" maxlength="400" placeholder="أدخل وصفاً (اختياري)"></textarea>
+          <span class="char-count" id="newProjectDescCount">0 / 400</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary btn-block" id="createProjectSubmitBtn">
+          <i data-lucide="check"></i> <span>إنشاء المشروع</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="editProjectModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="pencil"></i> <span>تعديل المشروع</span></h3>
+      <button type="button" class="modal-close" data-close-modal="editProjectModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="editProjectForm" autocomplete="off">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editProjectName">اسم المشروع <span class="required">*</span></label>
+          <input type="text" id="editProjectName" maxlength="80" placeholder="أدخل اسم المشروع" required />
+          <span class="char-count" id="editProjectNameCount">0 / 80</span>
+        </div>
+        <div class="form-group">
+          <label for="editProjectDesc">الوصف</label>
+          <textarea id="editProjectDesc" rows="3" maxlength="400" placeholder="أدخل وصفاً (اختياري)"></textarea>
+          <span class="char-count" id="editProjectDescCount">0 / 400</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary btn-block" id="editProjectSubmitBtn">
+          <i data-lucide="save"></i> <span>حفظ التغييرات</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="deleteProjectModal" aria-hidden="true">
+  <div class="modal-box modal-sm">
+    <div class="modal-head">
+      <h3><i data-lucide="alert-triangle"></i> <span>تأكيد الحذف</span></h3>
+      <button type="button" class="modal-close" data-close-modal="deleteProjectModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-box">
+        <div class="confirm-icon"><i data-lucide="trash-2"></i></div>
+        <div class="confirm-title">حذف المشروع نهائياً</div>
+        <p class="confirm-desc">سيتم حذف المشروع التالي وجميع ملفاته:</p>
+        <div class="confirm-name" id="deleteProjectNameDisplay">—</div>
+        <p class="confirm-desc">لا يمكن التراجع عن هذا الإجراء.</p>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger btn-block" id="deleteProjectConfirmBtn">
+        <i data-lucide="trash-2"></i> <span>نعم، احذف</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="importProjectModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="upload"></i> <span>استيراد مشروع</span></h3>
+      <button type="button" class="modal-close" data-close-modal="importProjectModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="importProjectForm" autocomplete="off">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>ملف HTML <span class="required">*</span></label>
+          <input type="file" id="importFileInput" accept=".html,.htm" hidden />
+
+          <button type="button" class="file-drop-zone" id="importDropZone">
+            <i data-lucide="file-up"></i>
+            <strong>اختر ملف HTML</strong>
+            <span>أو اسحب وأفلت — حد أقصى 5 ميجابايت</span>
+          </button>
+
+          <div class="file-uploaded-card" id="importFileCard" style="display:none;">
+            <div class="file-card-head">
+              <span class="file-card-icon"><i data-lucide="file-code-2"></i></span>
+              <div class="file-card-info">
+                <div class="file-card-name" id="importFileName">—</div>
+                <div class="file-card-meta" id="importFileMeta">—</div>
+              </div>
+            </div>
+            <div class="file-card-stats" id="importFileStats"></div>
+            <div class="file-card-actions">
+              <button type="button" class="file-card-btn" id="importFileReplaceBtn">
+                <i data-lucide="refresh-cw"></i> استبدال الملف
+              </button>
+              <button type="button" class="file-card-btn danger" id="importFileRemoveBtn">
+                <i data-lucide="trash-2"></i> إزالة
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="importProjectName">اسم المشروع <span class="required">*</span></label>
+          <input type="text" id="importProjectName" maxlength="80" placeholder="أدخل اسم المشروع" required />
+          <span class="char-count" id="importProjectNameCount">0 / 80</span>
+        </div>
+        <div class="form-group">
+          <label for="importProjectDesc">الوصف <span class="optional">(اختياري)</span></label>
+          <textarea id="importProjectDesc" rows="2" maxlength="400" placeholder="أدخل وصفاً (اختياري)"></textarea>
+          <span class="char-count" id="importProjectDescCount">0 / 400</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary btn-block" id="importProjectSubmitBtn">
+          <i data-lucide="download"></i> <span>استيراد وفتح</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="changePasswordModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="key-round"></i> <span>تغيير كلمة المرور</span></h3>
+      <button type="button" class="modal-close" data-close-modal="changePasswordModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="as-steps" aria-hidden="true">
+      <div class="as-step active"><span>1</span><em>التحقق</em></div>
+      <div class="as-step-line"></div>
+      <div class="as-step"><span>2</span><em>كلمة المرور الجديدة</em></div>
+    </div>
+    <div class="modal-body">
+      <div class="as-lock" id="pwLock" hidden>
+        <span class="as-lock-icon"><i data-lucide="timer"></i></span>
+        <div class="as-lock-body">
+          <strong>تم إيقاف المحاولات مؤقتاً</strong>
+          <span>حاول مرة أخرى بعد</span>
+        </div>
+        <span class="as-lock-time" dir="ltr">00:00</span>
+      </div>
+
+      <!-- الخطوة 1: كلمة المرور الحالية -->
+      <div class="as-pane active" id="pwPane1">
+        <form id="pwVerifyForm" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label for="currentPassword">كلمة المرور الحالية <span class="required">*</span></label>
+            <input type="password" id="currentPassword" data-lockable autocomplete="current-password" maxlength="100" placeholder="أدخل كلمة المرور الحالية" />
+            <div class="as-error" id="pwVerifyError" hidden></div>
+          </div>
+          <button type="button" class="as-link" id="pwForgotBtn">هل نسيت كلمة المرور؟</button>
+          <div class="as-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="pwNextBtn" data-lockable>
+              <i data-lucide="arrow-left"></i> <span>التالي</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- نسيت كلمة المرور: تأكيد الإرسال -->
+      <div class="as-pane" id="pwPaneForgot">
+        <div class="as-center">
+          <span class="as-badge"><i data-lucide="mail"></i></span>
+          <h4>سنرسل رمز تحقق إلى بريدك</h4>
+          <p>سيصل الرمز إلى بريدك المسجل في الحساب:</p>
+          <div class="as-email-chip" dir="ltr" id="pwMaskedEmail">***</div>
+          <p class="as-hint">الرمز مكوّن من 6 أرقام، وصالح لمدة 10 دقائق.</p>
+          <div class="as-error" id="pwForgotError" hidden></div>
+        </div>
+        <div class="as-actions as-actions-row">
+          <button type="button" class="btn btn-secondary" id="pwForgotBackBtn"><i data-lucide="arrow-right"></i> <span>رجوع</span></button>
+          <button type="button" class="btn btn-primary" id="pwSendOtpBtn"><i data-lucide="send"></i> <span>إرسال الرمز</span></button>
+        </div>
+      </div>
+
+      <!-- إدخال الرمز -->
+      <div class="as-pane" id="pwPaneOtp">
+        <div class="as-otp-card" id="pwOtpCard">
+          <div class="as-otp-icon">
+            <i data-lucide="shield-question"></i>
+            <svg class="as-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg>
+          </div>
+          <h4>أدخل رمز التحقق</h4>
+          <p>أرسلنا رمزاً إلى <b dir="ltr" id="pwMaskedEmail2">***</b></p>
+          <div class="as-otp" id="pwOtpBoxes" dir="ltr"></div>
+          <div class="as-error" id="pwOtpError" hidden></div>
+          <button type="button" class="as-link as-center-link" id="pwResendBtn" disabled>إعادة إرسال الرمز</button>
+        </div>
+        <div class="as-actions as-actions-row">
+          <button type="button" class="btn btn-secondary" id="pwOtpBackBtn"><i data-lucide="arrow-right"></i> <span>رجوع</span></button>
+          <button type="button" class="btn btn-primary" id="pwVerifyOtpBtn"><i data-lucide="check"></i> <span>تحقق</span></button>
+        </div>
+      </div>
+
+      <!-- الخطوة 2: كلمة المرور الجديدة -->
+      <div class="as-pane" id="pwPane2">
+        <form id="pwSetForm" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label for="newPassword">كلمة المرور الجديدة <span class="required">*</span></label>
+            <input type="password" id="newPassword" autocomplete="new-password" maxlength="100" placeholder="8 أحرف على الأقل، أحرف وأرقام" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">تأكيد كلمة المرور الجديدة <span class="required">*</span></label>
+            <input type="password" id="confirmPassword" autocomplete="new-password" maxlength="100" placeholder="أعد إدخال كلمة المرور" />
+          </div>
+          <ul class="as-rules" id="pwRules"></ul>
+          <div class="as-error" id="pwSetError" hidden></div>
+          <div class="as-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="pwSaveBtn" disabled>
+              <i data-lucide="save"></i> <span>حفظ</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="changeUsernameModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="user"></i> <span>تغيير اسم المستخدم</span></h3>
+      <button type="button" class="modal-close" data-close-modal="changeUsernameModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="changeUsernameForm" autocomplete="off">
+      <div class="modal-body">
+        <div class="as-lock" id="unLock" hidden>
+        <span class="as-lock-icon"><i data-lucide="timer"></i></span>
+        <div class="as-lock-body">
+          <strong>تم إيقاف المحاولات مؤقتاً</strong>
+          <span>حاول مرة أخرى بعد</span>
+        </div>
+        <span class="as-lock-time" dir="ltr">00:00</span>
+      </div>
+        <div class="form-group">
+          <label for="currentUsernameDisplay">اسم المستخدم الحالي</label>
+          <input type="text" id="currentUsernameDisplay" readonly disabled style="opacity:0.7;cursor:not-allowed;background:var(--panel-bg-soft);" />
+        </div>
+        <div class="form-group">
+          <label for="newUsername">اسم المستخدم الجديد <span class="required">*</span></label>
+          <input type="text" id="newUsername" maxlength="30" required placeholder="3-30 حرفاً، بدون رموز أو مسافات" data-lockable />
+          <div class="field-checklist" id="usernameChecklist"></div>
+          <div class="field-suggestion" id="usernameSuggestion" style="display:none;"></div>
+        </div>
+        <div class="form-group">
+          <label for="usernameCurrentPassword">كلمة المرور الحالية <span class="required">*</span></label>
+          <input type="password" id="usernameCurrentPassword" required autocomplete="current-password" maxlength="100" placeholder="أدخل كلمة المرور الحالية" data-lockable />
+          <div class="as-error" id="unError" hidden></div>
+        </div>
+        <button type="button" class="as-link" id="unForgotBtn">هل نسيت كلمة المرور؟</button>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary btn-block" id="changeUsernameSubmitBtn" data-lockable>
+          <i data-lucide="save"></i> <span>تحديث</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="changeEmailModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i data-lucide="mail"></i> <span>تغيير البريد الإلكتروني</span></h3>
+      <button type="button" class="modal-close" data-close-modal="changeEmailModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="as-current-email">
+      <label for="currentEmailDisplay">البريد الحالي</label>
+      <input type="text" id="currentEmailDisplay" readonly disabled dir="ltr" />
+    </div>
+    <div class="as-steps" aria-hidden="true">
+      <div class="as-step active"><span>1</span><em>كلمة المرور</em></div>
+      <div class="as-step-line"></div>
+      <div class="as-step"><span>2</span><em>البريد الجديد</em></div>
+      <div class="as-step-line"></div>
+      <div class="as-step"><span>3</span><em>التأكيد</em></div>
+    </div>
+    <div class="modal-body">
+      <div class="as-lock" id="emLock" hidden>
+        <span class="as-lock-icon"><i data-lucide="timer"></i></span>
+        <div class="as-lock-body">
+          <strong>تم إيقاف المحاولات مؤقتاً</strong>
+          <span>حاول مرة أخرى بعد</span>
+        </div>
+        <span class="as-lock-time" dir="ltr">00:00</span>
+      </div>
+
+      <div class="as-pane active" id="emPane1">
+        <form id="emVerifyForm" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label for="emailCurrentPassword">كلمة المرور الحالية <span class="required">*</span></label>
+            <input type="password" id="emailCurrentPassword" data-lockable autocomplete="current-password" maxlength="100" placeholder="أدخل كلمة المرور الحالية" />
+            <div class="as-error" id="emVerifyError" hidden></div>
+          </div>
+          <button type="button" class="as-link" id="emForgotBtn">هل نسيت كلمة المرور؟</button>
+          <div class="as-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="emNextBtn1" data-lockable>
+              <i data-lucide="arrow-left"></i> <span>التالي</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="as-pane" id="emPane2">
+        <form id="emNewForm" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label for="newEmail">البريد الإلكتروني الجديد <span class="required">*</span></label>
+            <input type="email" id="newEmail" maxlength="190" class="ltr" placeholder="example@mail.com" />
+            <div class="field-checklist" id="emailChecklist"></div>
+            <div class="as-error" id="emNewError" hidden></div>
+          </div>
+          <div class="as-actions as-actions-row">
+            <button type="button" class="btn btn-secondary" id="emBack2"><i data-lucide="arrow-right"></i> <span>رجوع</span></button>
+            <button type="submit" class="btn btn-primary" id="emNextBtn2"><i data-lucide="arrow-left"></i> <span>التالي</span></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="as-pane" id="emPane3">
+        <div class="as-otp-card" id="emOtpCard">
+          <div class="as-otp-icon">
+            <i data-lucide="mail-check"></i>
+            <svg class="as-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg>
+          </div>
+          <h4>أكّد أن البريد الجديد بريدك</h4>
+          <p>أرسلنا رمزاً إلى <b dir="ltr" id="emMaskedNew">***</b></p>
+          <div class="as-otp" id="emOtpBoxes" dir="ltr"></div>
+          <div class="as-error" id="emOtpError" hidden></div>
+          <button type="button" class="as-link as-center-link" id="emResendBtn" disabled>إعادة إرسال الرمز</button>
+          <p class="as-verified-note">تم التأكد من أن البريد صحيح وهو بريدك.</p>
+        </div>
+        <div class="as-actions">
+          <button type="button" class="btn btn-secondary btn-block" id="emVerifyOtpBtn"><i data-lucide="check"></i> <span>تحقق من الرمز</span></button>
+          <button type="button" class="btn btn-primary btn-block" id="emCommitBtn" disabled><i data-lucide="save"></i> <span>تحديث البريد الإلكتروني</span></button>
+          <button type="button" class="btn btn-ghost btn-block" id="emBack3"><i data-lucide="arrow-right"></i> <span>تغيير البريد المُدخَل</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="deleteAccountModal" aria-hidden="true">
+  <div class="modal-box modal-sm">
+    <div class="modal-head">
+      <h3><i data-lucide="user-x"></i> <span>حذف الحساب</span></h3>
+      <button type="button" class="modal-close" data-close-modal="deleteAccountModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="deleteAccountForm" autocomplete="off">
+      <div class="modal-body">
+        <div class="confirm-box" style="margin-bottom:14px;">
+          <div class="confirm-icon"><i data-lucide="user-x"></i></div>
+          <div class="confirm-title">هل أنت متأكد تماماً؟</div>
+          <p class="confirm-desc">سيتم حذف حسابك و<strong>جميع مشاريعك</strong> نهائياً. لا يمكن التراجع.</p>
+        </div>
+        <div class="form-group">
+          <label for="deleteAccountPassword">كلمة المرور <span class="required">*</span></label>
+          <input type="password" id="deleteAccountPassword" required autocomplete="current-password" maxlength="100" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label for="deleteAccountConfirm">اكتب <strong style="color:var(--danger)">DELETE</strong> للتأكيد <span class="required">*</span></label>
+          <input type="text" id="deleteAccountConfirm" required autocomplete="off" class="ltr" style="font-family:var(--mono);" placeholder="DELETE" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-danger btn-block" id="deleteAccountSubmitBtn">
+          <i data-lucide="trash-2"></i> <span>حذف نهائي</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="notificationsModal" aria-hidden="true">
+  <div class="modal-box modal-lg">
+    <div class="modal-head">
+      <h3><i data-lucide="bell"></i> <span>الإشعارات</span></h3>
+      <button type="button" class="modal-close" data-close-modal="notificationsModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="notificationsBody">
+      <div class="loading-block"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="logoutModal" aria-hidden="true">
+  <div class="modal-box modal-sm">
+    <div class="modal-head">
+      <h3><i data-lucide="log-out"></i> <span>تسجيل الخروج</span></h3>
+      <button type="button" class="modal-close" data-close-modal="logoutModal" aria-label="إغلاق">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-box">
+        <div class="confirm-icon info"><i data-lucide="log-out"></i></div>
+        <div class="confirm-title">هل تريد تسجيل الخروج؟</div>
+        <p class="confirm-desc">سنُخرجك من حسابك على هذا الجهاز. يمكنك الدخول مرة أخرى في أي وقت.</p>
+      </div>
+    </div>
+    <div class="modal-actions logout-actions">
+      <button type="button" class="btn btn-secondary" data-close-modal="logoutModal">
+        <i data-lucide="arrow-right"></i> <span>إلغاء</span>
+      </button>
+      <button type="button" class="btn btn-danger" id="logoutConfirmBtn">
+        <i data-lucide="log-out"></i> <span>تسجيل الخروج</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/dashboard/js/01-core.js" defer></script>
+<script src="/dashboard/js/02-api.js" defer></script>
+<script src="/dashboard/js/03-theme.js" defer></script>
+<script src="/dashboard/js/04-modal.js" defer></script>
+<script src="/dashboard/js/05-session.js" defer></script>
+<script src="/dashboard/js/06-projects.js" defer></script>
+<script src="/dashboard/js/08-subscription.js" defer></script>
+<script src="/dashboard/js/09-settings.js" defer></script>
+<script src="/dashboard/js/10-admin-mini.js" defer></script>
+<script src="/dashboard/js/11-notifications.js" defer></script>
+<script src="/dashboard/js/13-delete-account.js" defer></script>
+<script src="/dashboard/js/14-account-security.js" defer></script>
+<script src="/dashboard/js/15-ui.js" defer></script>
+<script src="/dashboard/js/12-boot.js" defer></script>
+
+<script src="/assets/js/pwa.js" defer></script>
+
+<script>
+/* روابط لوحة المشرف الكاملة تفتح دائماً في علامة تبويب مستقلة */
+window.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href="/admin"], a[href^="/admin/"]');
+  if (!a) return;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  e.stopPropagation();
+}, true);
+</script>
+</body>
+</html>
