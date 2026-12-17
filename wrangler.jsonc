@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tico-code-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-11-06",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ✅ إضافة Cron Trigger — يعمل كل يوم الساعة 2:00 صباحاً UTC
+  "triggers": {
+    "crons": ["0 2 * * *"]
+  },
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+
+  "observability": {
+    "enabled": true
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "a0a466b51e3e41a19896ca7ffdc3b52c"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tico-db",
+      "database_id": "bf114df1-0f9f-4c01-ba25-ee1c6e5f7daa"
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "RATE_LIMITER", "class_name": "RateLimiter" },
+      { "name": "LOGIN_TRACKER", "class_name": "LoginTracker" }
+    ]
+  },
+
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RateLimiter", "LoginTracker"] }
+  ],
+
+  "vars": {
+  "RESEND_FROM_EMAIL": "noreply@ticoarab.com",
+  "RESEND_FROM_NAME": "Tico Code"
+}
+}
