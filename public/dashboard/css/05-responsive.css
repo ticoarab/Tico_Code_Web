@@ -1,0 +1,783 @@
+/* ============================================================
+   05-responsive.css — Tablet + Mobile
+   ============================================================ */
+
+/* ============================================================
+   TABLET (≤ 1024px)
+   ============================================================ */
+@media (max-width:1024px){
+  :root{--sidebar-width:230px}
+
+  .sidebar{padding:14px 10px}
+  .sidebar-nav a{padding:9px 12px;font-size:0.86rem}
+  .sidebar-nav a [data-lucide]{width:16px;height:16px}
+
+  .main{margin-right:var(--sidebar-width);padding:20px 22px 50px}
+
+  .hero-section{
+    grid-template-columns:1fr;
+    padding:24px 22px;gap:18px;
+  }
+  .hero-title{font-size:1.5rem}
+
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+
+  .page-title-text h2{font-size:1.28rem}
+}
+
+/* ============================================================
+   MOBILE (≤ 900px)
+   ============================================================ */
+@media (max-width:900px){
+  :root{
+    --header-height:58px;
+    --bottom-nav-height:62px;
+  }
+
+  .sidebar{display:none}
+  .bottom-nav{display:flex}
+  .main{margin-right:0;padding:18px 16px 90px}
+
+  /* Header */
+  .app-header{
+    padding-left:calc(12px + var(--safe-left));
+    padding-right:calc(12px + var(--safe-right));
+  }
+  .header-icon{width:36px;height:36px;border-radius:11px}
+  .header-title .name{font-size:0.96rem}
+  .header-title .sub{font-size:0.58rem}
+  .icon-btn{width:38px;height:38px;border-radius:11px}
+  .icon-btn [data-lucide]{width:17px;height:17px}
+
+  /* ⚠️ FIX: كان .user-name (لا وجود له) — الصحيح .user-chip-info */
+  .user-chip{
+    padding:3px;
+    gap:0;
+    border-radius:50%;
+    max-width:none;
+    padding-left:3px;
+    padding-right:3px;
+  }
+  .user-chip-info{display:none}
+  .user-avatar{width:34px;height:34px;font-size:0.85rem}
+
+  /* Hero */
+  .hero-section{padding:22px 18px;margin-bottom:16px}
+  .hero-title{font-size:1.3rem;letter-spacing:-0.5px}
+  .hero-sub{font-size:0.86rem;margin-bottom:14px}
+  .hero-badge{font-size:0.72rem;padding:5px 12px}
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn{width:100%}
+
+  .points-row{grid-template-columns:1fr}
+  .points-card{padding:10px 12px}
+
+  /* Stats */
+  .stats-row{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;margin-bottom:16px;
+  }
+  .stat-card{padding:12px 14px;gap:10px}
+  .stat-icon{width:38px;height:38px;border-radius:10px}
+  .stat-icon [data-lucide]{width:18px;height:18px}
+  .stat-num{font-size:1.15rem}
+  .stat-label{font-size:0.7rem}
+
+  /* Page title */
+  .page-title{gap:10px;margin-bottom:16px}
+  .page-title-icon{width:42px;height:42px;border-radius:12px}
+  .page-title-icon [data-lucide]{width:20px;height:20px}
+  .page-title-text h2{font-size:1.18rem}
+  .page-title-text p{font-size:0.78rem}
+  .page-title-actions{width:100%;flex-direction:row}
+  .page-title-actions .btn{flex:1}
+
+  /* Projects */
+  .projects-grid{grid-template-columns:1fr;gap:10px}
+  .project-card{padding:14px}
+  .project-name{font-size:0.9rem}
+  .project-desc{font-size:0.78rem}
+  .project-meta{font-size:0.68rem}
+
+  .toolbar{padding:10px 12px;flex-direction:column;align-items:stretch}
+  .search-box{min-width:0;width:100%}
+  .select{width:100%}
+
+  /* Account / Subscription */
+  .account-section-head{padding:12px 16px;gap:10px}
+  .account-section-icon{width:34px;height:34px}
+  .account-section-icon [data-lucide]{width:16px;height:16px}
+  .account-section-head h2{font-size:0.9rem}
+  .account-section-head p{font-size:0.72rem}
+
+  .field-row{flex-direction:column;align-items:stretch;padding:12px 16px;gap:10px}
+  .field-row .btn{width:100%}
+
+  .plan-info-card{margin:12px 16px;padding:14px;flex-direction:column}
+  .plan-info-body{min-width:0}
+  .plan-info-actions{width:100%}
+  .plan-info-actions .btn{flex:1;min-width:0}
+
+  .features-list{padding:0 16px 16px;grid-template-columns:1fr}
+
+  .points-detail{grid-template-columns:1fr;padding:0 16px 16px}
+
+  /* Payments / Exports */
+  .payment-item{
+    grid-template-columns:auto 1fr;
+    gap:10px;padding:12px 16px;
+  }
+  .payment-amount,
+  .payment-date{
+    grid-column:2;text-align:right;
+  }
+  .export-item{padding:12px 16px}
+
+  /* Admin */
+  .admin-stats{grid-template-columns:repeat(2,1fr);padding:12px 16px}
+  .admin-stat{padding:12px 14px}
+  .admin-stat-num{font-size:1.2rem}
+  .admin-stat-label{font-size:0.7rem}
+
+  /* Platform links */
+  .platform-links{grid-template-columns:1fr;padding:0 16px 16px}
+
+  /* Modals */
+  .modal{
+    padding:
+      calc(12px + var(--safe-top))
+      calc(12px + var(--safe-right))
+      calc(12px + var(--safe-bottom))
+      calc(12px + var(--safe-left));
+    align-items:flex-start;
+  }
+  .modal-box{
+    margin:auto 0;
+    border-radius:var(--radius);
+    max-height:calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+  }
+  .modal-head{padding:14px 16px}
+  .modal-head h3{font-size:0.94rem}
+  .modal-close{width:32px;height:32px}
+  .modal-body{padding:16px}
+  .modal-actions{padding:12px 16px}
+  .modal-actions .btn{min-width:0;flex:1}
+  .form-group input,
+  .form-group textarea,
+  .form-group select{font-size:16px}
+
+  .confirm-icon{width:64px;height:64px;border-radius:18px}
+  .confirm-icon [data-lucide]{width:30px;height:30px}
+
+  /* Popup */
+  .popup-card{padding:26px 20px 20px}
+  .popup-icon{width:64px;height:64px;border-radius:18px}
+  .popup-icon [data-lucide]{width:30px;height:30px}
+  .popup-title{font-size:1.1rem}
+  .popup-body{font-size:0.86rem;padding:12px 14px}
+
+  /* Project Limit Card — mobile */
+  .project-limit-card{padding:14px 16px}
+  .pl-icon{width:36px;height:36px}
+  .pl-icon [data-lucide]{width:18px;height:18px}
+  .pl-title{font-size:0.88rem}
+  .pl-count{font-size:0.74rem}
+  .pl-message{font-size:0.8rem}
+}
+
+/* ============================================================
+   SMALL MOBILE (≤ 520px)
+   ============================================================ */
+@media (max-width:520px){
+  .main{padding:14px 12px 86px}
+
+  .hero-section{padding:18px 14px;margin-bottom:14px}
+  .hero-title{font-size:1.14rem}
+  .hero-sub{font-size:0.82rem}
+  .hero-badge{font-size:0.7rem;padding:5px 10px}
+  .hero-badge [data-lucide]{width:12px;height:12px}
+
+  .stats-row{grid-template-columns:1fr}
+  .stat-card{padding:10px 12px}
+  .stat-num{font-size:1.06rem}
+
+  .page-title-text h2{font-size:1.1rem}
+  .page-title-text p{font-size:0.74rem}
+  .page-title-icon{width:38px;height:38px;border-radius:11px}
+  .page-title-icon [data-lucide]{width:18px;height:18px}
+
+  .panel-head{padding:12px 14px}
+  .panel-head h2{font-size:0.88rem}
+  .panel-body{padding:14px 14px}
+
+  .mini-project{padding:10px 14px}
+  .mini-project-name{font-size:0.82rem}
+
+  .bottom-nav a{
+    min-width:48px;padding:6px 6px;
+    font-size:0.58rem;
+  }
+  .bottom-nav a [data-lucide]{width:18px;height:18px}
+
+  .modal-overlay .modal-box{border-radius:12px}
+  .modal-head h3{font-size:0.88rem}
+  .modal-head h3 [data-lucide]{width:16px;height:16px}
+
+  .popup-card{padding:22px 16px 18px}
+  .popup-icon{width:56px;height:56px;border-radius:16px}
+  .popup-icon [data-lucide]{width:26px;height:26px}
+  .popup-title{font-size:1rem}
+
+  .notif-item{padding:12px 14px}
+  .notif-item-icon{width:36px;height:36px}
+  .notif-item-icon [data-lucide]{width:16px;height:16px}
+  .notif-item-title{font-size:0.86rem}
+  .notif-item-body{font-size:0.78rem}
+
+  .admin-stats{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   TOUCH OPTIMIZATIONS
+   ============================================================ */
+@media (hover:none) and (pointer:coarse){
+  .project-card:hover{
+    transform:none;
+    box-shadow:0 4px 14px rgba(11,59,92,0.08);
+  }
+  html[data-theme="dark"] .project-card:hover{
+    box-shadow:0 4px 14px rgba(0,0,0,0.35);
+  }
+  .stat-card:hover{transform:none}
+  .btn:active:not(:disabled){opacity:0.85}
+  .project-card:active{border-color:var(--secondary);background:var(--panel-bg-soft)}
+}
+
+/* ============================================================
+   Subscription Page — Responsive (Stage 3)
+   ============================================================ */
+@media (max-width: 768px) {
+  .s-plan-hero {
+    padding: 20px 18px;
+  }
+  .s-plan-hero-head {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .s-plan-hero-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+  }
+  .s-plan-hero-icon [data-lucide] {
+    width: 26px;
+    height: 26px;
+  }
+  .s-plan-hero-title {
+    font-size: 1.2rem;
+  }
+  .s-plan-hero-meta {
+    font-size: 0.8rem;
+  }
+
+  .s-plan-features {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .s-plan-feature {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+  .s-plan-feature-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .s-plan-feature-icon [data-lucide] {
+    width: 14px;
+    height: 14px;
+  }
+
+  .s-plan-actions {
+    flex-direction: column;
+    padding-top: 16px;
+  }
+  .s-plan-actions .s-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .s-points-card {
+    padding: 18px 18px;
+  }
+  .s-points-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+  .s-points-icon [data-lucide] {
+    width: 22px;
+    height: 22px;
+  }
+  .s-points-title {
+    font-size: 1rem;
+  }
+  .s-points-value {
+    font-size: 1.8rem;
+  }
+  .s-points-max {
+    font-size: 0.9rem;
+  }
+  .s-points-renewal {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .s-costs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .s-points-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 14px;
+  }
+  .s-points-cta .s-btn {
+    justify-content: center;
+  }
+
+  .s-points-unlimited {
+    padding: 14px 16px;
+  }
+  .s-points-unlimited > [data-lucide] {
+    width: 30px;
+    height: 30px;
+  }
+  .s-points-unlimited strong {
+    font-size: 0.92rem;
+  }
+  .s-points-unlimited span {
+    font-size: 0.78rem;
+  }
+
+  .s-payments-card {
+    padding: 18px 18px;
+  }
+  .s-payment-item {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .s-payment-title {
+    font-size: 0.82rem;
+  }
+  .s-payment-date {
+    font-size: 0.7rem;
+  }
+  .s-payment-amount {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .s-plan-hero {
+    padding: 16px 14px;
+    border-radius: var(--radius);
+  }
+  .s-plan-hero-title {
+    font-size: 1.05rem;
+  }
+  .s-plan-hero-meta {
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+
+  .s-btn {
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+  .s-btn-sm {
+    padding: 7px 14px;
+    font-size: 0.76rem;
+  }
+
+  .s-points-card,
+  .s-payments-card {
+    padding: 16px 14px;
+    border-radius: var(--radius);
+  }
+
+  .s-points-value {
+    font-size: 1.6rem;
+  }
+
+  .s-payment-item {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
+  .s-payment-amount {
+    grid-column: 2;
+    text-align: right;
+    margin-top: 2px;
+  }
+}
+
+/* ============================================================
+   Smart Mobile Buttons — Additions
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Projects toolbar: new + import buttons full width */
+  .projects-toolbar .toolbar-row:not(.search-sort) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .projects-toolbar .toolbar-row:not(.search-sort) .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.92rem;
+    min-height: 46px;
+  }
+
+  /* Search + sort row: already stacked in existing rules, ensure full stretch */
+  .projects-toolbar .toolbar-row.search-sort {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .projects-toolbar .toolbar-row.search-sort .search-group,
+  .projects-toolbar .toolbar-row.search-sort .sort-group {
+    width: 100%;
+    min-width: 100%;
+  }
+  .projects-toolbar .toolbar-row.search-sort .sort-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Empty state CTA: full width but readable */
+  .empty-state .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Platform links in settings/about — ensure full stretch */
+  .settings-container .settings-section .platform-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .settings-container .settings-section .platform-links .link-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+  }
+
+  /* Modal action buttons — stack full width */
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .btn {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  /* Subscription plan actions — full width */
+  .s-plan-actions {
+    flex-direction: column;
+  }
+  .s-plan-actions .s-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Payment card amounts responsive */
+  .s-payment-item {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .s-payment-amount {
+    grid-column: 2;
+    text-align: right;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-toolbar .toolbar-row:not(.search-sort) .btn {
+    font-size: 0.88rem;
+    padding: 11px 16px;
+    min-height: 44px;
+  }
+
+  .settings-container .settings-section .platform-links .link-btn {
+    padding: 13px 16px;
+    font-size: 0.86rem;
+  }
+
+  .s-points-value {
+    font-size: 1.5rem;
+  }
+
+  .s-points-max {
+    font-size: 0.82rem;
+  }
+}
+
+/* ============================================================
+   Extra: ensure modal container has scrollable body even
+   when content grows (dynamic suggestions, etc.)
+   ============================================================ */
+.modal-box {
+  min-height: 0;
+}
+
+.modal-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.modal {
+  overscroll-behavior: contain;
+}
+
+/* File card drag-over visual state */
+.file-uploaded-card {
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.file-uploaded-card.dragover {
+  border-color: var(--secondary) !important;
+  background: var(--secondary-soft) !important;
+  box-shadow: 0 0 0 4px rgba(0, 168, 204, 0.15) !important;
+}
+
+/* ============================================================
+   SMART BUTTONS — Stage 1 Additions
+   - كل الأزرار الرئيسية تصبح كامل العرض على الجوال
+   - تتحول إلى عمودية (flex-direction: column) على الشاشات < 900px
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* ---------- Projects toolbar buttons ---------- */
+  .projects-toolbar .toolbar-row:not(.search-sort) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .projects-toolbar .toolbar-row:not(.search-sort) .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.92rem;
+    min-height: 46px;
+  }
+
+  .projects-toolbar .toolbar-row.search-sort {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .projects-toolbar .toolbar-row.search-sort .search-group,
+  .projects-toolbar .toolbar-row.search-sort .sort-group {
+    width: 100%;
+    min-width: 100%;
+  }
+  .projects-toolbar .toolbar-row.search-sort .sort-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---------- Empty state CTA ---------- */
+  .empty-state .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---------- Platform links (settings/about) ---------- */
+  .settings-container .settings-section .platform-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .settings-container .settings-section .platform-links .link-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Modal action buttons (full stack) ---------- */
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .btn {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  /* ---------- Subscription plan actions ---------- */
+  .s-plan-actions {
+    flex-direction: column;
+  }
+  .s-plan-actions .s-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---------- Payment card responsive ---------- */
+  .s-payment-item {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .s-payment-amount {
+    grid-column: 2;
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  /* ---------- Form buttons (submit full width) ---------- */
+  .form-group + .btn,
+  .btn-block-mobile {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---------- Header actions on mobile ---------- */
+  .header-actions .btn-workspace {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-toolbar .toolbar-row:not(.search-sort) .btn {
+    font-size: 0.88rem;
+    padding: 11px 16px;
+    min-height: 44px;
+  }
+
+  .settings-container .settings-section .platform-links .link-btn {
+    padding: 13px 16px;
+    font-size: 0.86rem;
+  }
+
+  .s-points-value {
+    font-size: 1.5rem;
+  }
+
+  .s-points-max {
+    font-size: 0.82rem;
+  }
+}
+
+/* ============================================================
+   MODAL FIXES — منع تعليق النافذة عند المحتوى الطويل
+   ============================================================ */
+.modal {
+  overscroll-behavior: contain;
+}
+
+.modal-box {
+  min-height: 0;
+}
+
+.modal-body {
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   FILE UPLOADED CARD — Drag-over state (replacement)
+   ============================================================ */
+.file-uploaded-card {
+  transition: border-color 0.15s ease, background 0.15s ease,
+              box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.file-uploaded-card.dragover {
+  border-color: var(--secondary) !important;
+  background: var(--secondary-soft) !important;
+  box-shadow: 0 0 0 4px rgba(0, 168, 204, 0.15) !important;
+}
+
+/* ============================================================
+   DELETE WIZARD — Additional responsive tweaks
+   ============================================================ */
+@media (max-width: 480px) {
+  .dw-projects-list {
+    max-height: 160px;
+  }
+  .dw-reason {
+    font-size: 0.82rem;
+    padding: 9px 12px;
+  }
+}
+
+/* ============================================================
+   الاشتراك + لوحة المشرف على الجوال والأجهزة اللوحية
+   ============================================================ */
+@media (max-width:900px){
+  .sp-grid{grid-template-columns:1fr}
+  .sp-compare{grid-template-columns:1fr}
+  .adm-plans{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:600px){
+  .sp-card,.adm-section{padding:16px 14px;border-radius:16px}
+  .sp-card-head{gap:10px}
+  .sp-card-icon,.adm-section-icon{width:38px;height:38px;border-radius:11px}
+  .sp-balance-value{font-size:2.1rem}
+  .sp-log-row{flex-wrap:wrap;gap:6px 10px}
+  .sp-log-time{order:3;flex-basis:100%;padding-right:19px}
+  .sp-cost-row{font-size:.82rem;padding:10px 12px}
+  .sp-cta{flex-direction:column;align-items:stretch}
+  .sp-cta .s-btn{justify-content:center}
+  .adm-plans{grid-template-columns:1fr}
+  .admin-mini-hero{padding:20px 16px}
+  .admin-mini-stats{grid-template-columns:repeat(2,1fr)}
+  .admin-mini-stat .num{font-size:1.35rem}
+  .adm-row{padding:9px 10px;gap:9px}
+  .adm-row-time{font-size:.68rem}
+  .adm-links{grid-template-columns:1fr 1fr}
+  .s-celebrate{padding:22px 24px}
+  .logout-actions{flex-direction:column-reverse}
+}
+
+/* نوافذ أمان الحساب على الجوال */
+@media (max-width:600px){
+  .as-steps{padding:12px 12px 2px;gap:6px}
+  .as-step em{display:none}
+  .as-step.active em{display:inline}
+  .as-step-line{max-width:28px}
+  .as-otp{gap:6px}
+  .as-otp-box{width:40px;height:50px;font-size:1.35rem;border-radius:12px}
+  .as-lock{padding:10px 12px}
+  .as-lock-time{font-size:1.25rem}
+  .as-actions-row{flex-direction:column-reverse}
+  .as-current-email{padding:12px 14px 0}
+}
+@media (max-width:360px){
+  .as-otp-box{width:36px;height:46px;font-size:1.2rem}
+}
