@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+<title>المحرر | تيكو كود — Tico Code</title>
+<meta name="description" content="محرر أكواد تيكو كود — اكتب HTML و CSS و JavaScript مع معاينة حية وحفظ تلقائي." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="apple-touch-icon" href="/assets/logo.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="تيكو كود" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="dns-prefetch" href="https://unpkg.com" />
+<link rel="dns-prefetch" href="https://esm.sh" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "@codemirror/state": "https://esm.sh/@codemirror/state@6.5.0",
+    "@codemirror/view": "https://esm.sh/@codemirror/view@6.34.1?deps=@codemirror/state@6.5.0",
+    "@codemirror/commands": "https://esm.sh/@codemirror/commands@6.7.0?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1",
+    "@codemirror/search": "https://esm.sh/@codemirror/search@6.5.6?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1",
+    "@codemirror/language": "https://esm.sh/@codemirror/language@6.10.3?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1",
+    "@codemirror/lint": "https://esm.sh/@codemirror/lint@6.8.2?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1",
+    "@codemirror/autocomplete": "https://esm.sh/@codemirror/autocomplete@6.18.2?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1,@codemirror/language@6.10.3",
+    "@codemirror/lang-css": "https://esm.sh/@codemirror/lang-css@6.3.0?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1,@codemirror/autocomplete@6.18.2",
+    "@codemirror/lang-javascript": "https://esm.sh/@codemirror/lang-javascript@6.2.2?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1,@codemirror/autocomplete@6.18.2",
+    "@codemirror/lang-html": "https://esm.sh/@codemirror/lang-html@6.4.9?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1,@codemirror/autocomplete@6.18.2,@codemirror/lang-css@6.3.0,@codemirror/lang-javascript@6.2.2,@codemirror/lint@6.8.2",
+    "@codemirror/theme-one-dark": "https://esm.sh/@codemirror/theme-one-dark@6.1.2?deps=@codemirror/state@6.5.0,@codemirror/view@6.34.1"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="/editor/css/01-base.css" />
+<link rel="stylesheet" href="/editor/css/02-layout.css" />
+<link rel="stylesheet" href="/editor/css/03-components.css" />
+<link rel="stylesheet" href="/editor/css/04-pages.css" />
+<link rel="stylesheet" href="/editor/css/05-responsive.css" />
+</head>
+<body>
+
+<div id="toastContainer" aria-live="polite"></div>
+
+<header class="editor-header" id="editorHeader">
+  <div class="header-left">
+    <button class="back-btn" id="backBtn" title="العودة إلى المشاريع" aria-label="رجوع">
+      <i data-lucide="arrow-right"></i>
+    </button>
+    <div class="header-title-block">
+      <span class="project-name" id="projectNameDisplay">المشروع</span>
+      <span class="last-saved" id="lastSavedTime" aria-live="polite">آخر حفظ للمشروع: لم يتم بعد</span>
+    </div>
+  </div>
+<div class="header-right">
+  <button class="points-badge" id="pointsBadge" type="button" title="نقاط البناء — اضغط للتفاصيل" aria-label="نقاط البناء" aria-haspopup="dialog">
+    <i data-lucide="gem" class="point-icon"></i>
+    <span class="point-value">
+      <span id="goldCount">0</span><span class="point-max" id="goldMax">/15</span>
+    </span>
+  </button>
+  <button class="header-btn primary" id="saveBtn" title="حفظ (Ctrl+S)" disabled>
+    <i data-lucide="save"></i><span>حفظ</span>
+  </button>
+  <button class="header-btn secondary" id="exportBtn" title="تصدير">
+    <i data-lucide="package"></i><span>تصدير</span>
+  </button>
+  <button class="header-btn icon-only" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات">
+    <i data-lucide="settings"></i>
+  </button>
+</div>
+</header>
+
+<div class="editor-toolbar" id="editorToolbar">
+  <button class="toolbar-btn" id="undoBtn" title="تراجع (Ctrl+Z)"><i data-lucide="undo-2"></i><span>تراجع</span></button>
+  <button class="toolbar-btn" id="redoBtn" title="إعادة (Ctrl+Y)"><i data-lucide="redo-2"></i><span>إعادة</span></button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn" id="cutBtn" title="قص (Ctrl+X)"><i data-lucide="scissors"></i><span>قص</span></button>
+  <button class="toolbar-btn" id="copyBtn" title="نسخ (Ctrl+C)"><i data-lucide="copy"></i><span>نسخ</span></button>
+  <button class="toolbar-btn" id="pasteBtn" title="لصق (Ctrl+V)"><i data-lucide="clipboard-paste"></i><span>لصق</span></button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn" id="searchBtn" title="بحث (Ctrl+F)"><i data-lucide="search"></i><span>بحث</span></button>
+  <button class="toolbar-btn" id="replaceBtn" title="استبدال (Ctrl+H)"><i data-lucide="replace"></i><span>استبدال</span></button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn" id="zoomInBtn" title="تكبير (Ctrl++)"><i data-lucide="zoom-in"></i><span>تكبير</span></button>
+  <button class="toolbar-btn" id="zoomOutBtn" title="تصغير (Ctrl+-)"><i data-lucide="zoom-out"></i><span>تصغير</span></button>
+</div>
+
+<div class="editor-wrapper" id="editorWrapper">
+  <aside class="sidebar-files" id="sidebarFiles">
+    <div class="sidebar-header">
+      <span class="label"><i data-lucide="folder-open"></i>الملفات</span>
+    </div>
+    <ul class="file-list" id="fileList"></ul>
+  </aside>
+
+  <main class="editor-main" id="editorMain">
+    <section class="code-editor" id="codeEditorSection">
+      <div class="file-info-bar" id="fileInfoBar">
+        <div class="file-left">
+          <span class="file-icon-badge" id="currentFileIconBadge"><i data-lucide="file-code-2"></i></span>
+          <span class="file-name" id="currentFileName">index.html</span>
+          <span class="file-lang" id="currentFileLang">HTML</span>
+          <span class="save-led" id="currentFileLed" title="لا توجد تعديلات غير محفوظة"></span>
+        </div>
+        <div class="file-actions">
+          <button class="file-action-btn primary" id="fileDownloadBtn" title="تنزيل هذا الملف"><i data-lucide="download"></i><span>تنزيل</span></button>
+          <button class="file-action-btn danger" id="fileClearBtn" title="إفراغ هذا الملف"><i data-lucide="eraser"></i><span>إفراغ</span></button>
+          <button class="file-action-btn" id="fullscreenEditorBtn" title="ملء المحرر"><i data-lucide="maximize-2"></i><span>ملء</span></button>
+        </div>
+      </div>
+
+      <div class="editor-find-bar" id="editorFindBar">
+        <span class="find-label"><i data-lucide="search"></i> البحث</span>
+        <span class="find-count" id="editorFindCount">0 نتيجة</span>
+        <button class="find-btn primary" id="editorFindNext"><i data-lucide="chevron-down"></i><span>التالي</span></button>
+        <button class="find-btn" id="editorFindPrev"><i data-lucide="chevron-up"></i><span>السابق</span></button>
+        <button class="find-btn close-btn" id="editorFindClose"><i data-lucide="x"></i><span>إغلاق</span></button>
+      </div>
+
+      <div class="editor-find-bar" id="editorReplaceBar">
+        <span class="find-label"><i data-lucide="replace"></i> الاستبدال</span>
+        <button class="find-btn accent" id="editorReplaceOne"><i data-lucide="replace"></i><span>استبدال</span></button>
+        <button class="find-btn" id="editorReplaceAll"><i data-lucide="replace-all"></i><span>استبدال الكل</span></button>
+        <span class="find-sep"></span>
+        <button class="find-btn primary" id="editorReplaceNext"><i data-lucide="chevron-down"></i><span>التالي</span></button>
+        <button class="find-btn" id="editorReplacePrev"><i data-lucide="chevron-up"></i><span>السابق</span></button>
+        <button class="find-btn close-btn" id="editorReplaceClose"><i data-lucide="x"></i><span>إغلاق</span></button>
+      </div>
+
+      <div id="codeMirrorContainer"></div>
+    </section>
+
+    <div class="editor-resizer" id="editorResizer" title="اسحب لتغيير الحجم"></div>
+
+    <section class="preview" id="previewSection">
+      <div class="preview-toolbar" id="previewToolbar">
+        <span class="preview-title"><i data-lucide="eye"></i>المعاينة</span>
+        <div class="preview-actions">
+          <button class="preview-action-btn" id="refreshPreviewBtn" title="تحديث"><i data-lucide="refresh-cw"></i><span>تحديث</span></button>
+          <button class="preview-action-btn" id="fullscreenPreviewBtn" title="ملء"><i data-lucide="maximize-2"></i><span>ملء</span></button>
+          <button class="preview-action-btn" id="openInNewTabBtn" title="تبويب جديد"><i data-lucide="external-link"></i><span>تبويب</span></button>
+          <button type="button" class="preview-action-btn" id="toggleConsoleBtn" title="الطرفية" aria-pressed="false"><i data-lucide="terminal"></i><span>الطرفية</span></button>
+        </div>
+      </div>
+
+      <div class="device-toolbar" id="deviceToolbar">
+        <button class="device-btn active" data-device="desktop"><i data-lucide="monitor"></i><span>سطح المكتب</span></button>
+        <button class="device-btn" data-device="mobile"><i data-lucide="smartphone"></i><span>محمول</span></button>
+        <button class="device-btn" data-device="tablet"><i data-lucide="tablet"></i><span>لوحي</span></button>
+        <button class="device-btn" data-device="custom"><i data-lucide="ruler"></i><span>مخصص</span></button>
+      </div>
+
+      <div class="preview-body" id="previewBody">
+        <div class="preview-frame-wrapper desktop-mode" id="previewFrameWrapper">
+          <iframe id="previewFrame" title="معاينة المشروع" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads"></iframe>
+        </div>
+        <div class="console-panel" id="consolePanel">
+          <div class="console-resizer" id="consoleResizer" role="separator" aria-orientation="horizontal" aria-label="اسحب لتغيير ارتفاع الطرفية" tabindex="0" title="اسحب لتغيير الارتفاع"><span></span></div>
+          <div class="console-header">
+            <span class="console-title"><i data-lucide="terminal"></i>الطرفية</span>
+            <span class="console-count" id="consoleCount">0</span>
+            <div class="console-actions">
+              <button type="button" class="console-btn" id="consoleCopyBtn" title="نسخ كل محتوى الطرفية"><i data-lucide="copy"></i><span>نسخ الكل</span></button>
+              <button type="button" class="console-btn" id="consoleClearBtn" title="مسح الطرفية"><i data-lucide="trash-2"></i><span>مسح</span></button>
+              <button type="button" class="console-btn icon" id="consoleExpandBtn" title="توسيع الطرفية" aria-pressed="false"><i data-lucide="maximize-2"></i></button>
+              <button type="button" class="console-btn icon" id="consoleCloseBtn" title="إغلاق الطرفية"><i data-lucide="x"></i></button>
+            </div>
+          </div>
+          <div class="console-output" id="consoleOutput"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav-editor" id="bottomNavEditor">
+  <button class="nav-item active" data-tab="html"><span class="nav-icon"><i data-lucide="code-2"></i></span><span class="nav-label">HTML</span></button>
+  <button class="nav-item" data-tab="css"><span class="nav-icon"><i data-lucide="palette"></i></span><span class="nav-label">CSS</span></button>
+  <button class="nav-item" data-tab="js"><span class="nav-icon"><i data-lucide="braces"></i></span><span class="nav-label">JS</span></button>
+  <button class="nav-item" data-tab="preview"><span class="nav-icon"><i data-lucide="eye"></i></span><span class="nav-label">معاينة</span></button>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="settingsModal" data-modal-static="true">
+  <div class="modal-container" style="max-width: 600px;">
+    <div class="modal-header"><h3><i data-lucide="settings"></i> الإعدادات</h3><button class="modal-close" id="settingsModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="settings-section">
+        <h4><i data-lucide="type"></i> حجم الخط</h4>
+        <div class="settings-item">
+          <label for="fontSizeSlider"><i data-lucide="case-sensitive"></i> حجم الخط في المحرر</label>
+          <div class="control">
+            <div class="font-size-control">
+              <span class="fs-edge-label min">A</span>
+              <input type="range" id="fontSizeSlider" min="12" max="28" value="14" step="1" />
+              <span class="fs-edge-label max">A</span>
+              <span class="font-size-value-badge"><span class="value" id="fontSizeDisplay">14</span><span class="unit">px</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4><i data-lucide="save"></i> الحفظ التلقائي</h4>
+        <div class="settings-item">
+          <label for="autoSaveToggle"><i data-lucide="zap"></i> تفعيل الحفظ التلقائي</label>
+          <div class="control">
+            <label class="toggle-switch"><input type="checkbox" id="autoSaveToggle" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+        <div class="settings-item" id="autoSaveIntervalGroup">
+          <label for="saveIntervalSelect"><i data-lucide="timer"></i> مؤقت الحفظ</label>
+          <div class="control">
+            <select id="saveIntervalSelect">
+              <option value="60">60 ثانية</option>
+              <option value="180">3 دقائق</option>
+              <option value="300">5 دقائق</option>
+              <option value="600">10 دقائق</option>
+              <option value="1800">30 دقيقة</option>
+              <option value="3600">ساعة</option>
+              <option value="7200">ساعتان</option>
+              <option value="custom">وقت مخصص</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-item" id="customTimeContainer" style="display:none;">
+          <label for="customSaveInterval"><i data-lucide="clock"></i> قيمة مخصصة (بالثواني)</label>
+          <div class="control"><input type="number" id="customSaveInterval" min="5" step="5" placeholder="120" /></div>
+        </div>
+        <div class="settings-item" id="autoSaveNotifyGroup">
+          <label for="autoSaveNotifyToggle"><i data-lucide="bell"></i> إظهار إشعار بعد الحفظ التلقائي</label>
+          <div class="control">
+            <label class="toggle-switch"><input type="checkbox" id="autoSaveNotifyToggle" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4><i data-lucide="folder-cog"></i> نظام الحفظ</h4>
+        <div class="settings-item">
+          <label for="saveModeSelect"><i data-lucide="layers"></i> نمط الحفظ</label>
+          <div class="control">
+            <select id="saveModeSelect">
+              <option value="unspecified">سؤال في كل مرة</option>
+              <option value="current">حفظ الملف المفتوح فقط</option>
+              <option value="all">حفظ الكل (جميع الملفات المعدلة)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4><i data-lucide="keyboard"></i> اختصارات لوحة المفاتيح</h4>
+        <div class="shortcuts-list" id="shortcutsList">
+          <div class="shortcut-row"><span class="shortcut-desc">حفظ الملف</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">S</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">بحث في الكود</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">F</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">استبدال في الكود</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">H</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">تراجع</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">Z</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">إعادة</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">Y</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">الإكمال التلقائي</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">Space</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">تكبير الخط</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">+</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">تصغير الخط</span><span class="shortcut-keys"><span class="shortcut-key">Ctrl</span><span class="shortcut-key">-</span></span></div>
+          <div class="shortcut-row"><span class="shortcut-desc">إغلاق النوافذ المنبثقة</span><span class="shortcut-keys"><span class="shortcut-key">Esc</span></span></div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4><i data-lucide="info"></i> حول المنصة</h4>
+        <div class="settings-item"><label><i data-lucide="tag"></i> الإصدار</label><div class="control"><span class="range-value" id="aboutVersionText" style="min-width:auto;padding:4px 12px;background:var(--panel-bg-soft);border:1px solid var(--panel-border);border-radius:20px;direction:rtl;">0.2</span></div></div>
+        <div class="settings-item"><label><i data-lucide="building-2"></i> الشركة المطورة</label><div class="control"><span class="range-value" id="aboutCompanyText" style="min-width:auto;padding:4px 12px;background:var(--panel-bg-soft);border:1px solid var(--panel-border);border-radius:20px;">تيكو عرب</span></div></div>
+        <div class="platform-links-grid">
+          <a href="/privacy" target="_blank" rel="noopener" class="platform-link-btn"><i data-lucide="shield-check"></i><span>سياسة الخصوصية</span></a>
+          <a href="/terms" target="_blank" rel="noopener" class="platform-link-btn"><i data-lucide="file-text"></i><span>شروط الاستخدام</span></a>
+          <a href="/faq" target="_blank" rel="noopener" class="platform-link-btn"><i data-lucide="circle-help"></i><span>الأسئلة الشائعة</span></a>
+          <a href="/contact" target="_blank" rel="noopener" class="platform-link-btn"><i data-lucide="mail"></i><span>تواصل معنا</span></a>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="settingsSaveBtn" style="width:100%;margin-top:6px;"><i data-lucide="save"></i><span>حفظ الإعدادات</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="exportModal" data-modal-static="true">
+  <div class="modal-container">
+    <div class="modal-header export-header"><div class="export-header-text"><h3 id="exportModalTitle"><i data-lucide="package" id="exportModalIcon"></i><span id="exportModalTitleText">تصدير المشروع</span></h3><p class="export-sub" id="exportModalSub">اختر طريقة التصدير</p></div><button class="modal-close" id="exportModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div id="step1">
+        <div class="export-options" id="exportOptions">
+          <div class="export-option selected" data-option="html"><span class="icon"><i data-lucide="file-code-2"></i></span><span class="info"><span class="label">تصدير HTML</span><span class="desc">ملف HTML واحد جاهز للنشر</span></span><span class="cost-badge free" data-cost-for="html">مجاني</span><span class="check"><i data-lucide="check"></i></span></div>
+          <div class="export-option" data-option="folder"><span class="icon"><i data-lucide="folder-archive"></i></span><span class="info"><span class="label">ملفات المشروع</span><span class="desc">تنزيلها منفصلة أو داخل ملف مضغوط (ZIP / TAR.GZ)</span></span><span class="cost-badge free" data-cost-for="folder">مجاني</span><span class="check"><i data-lucide="check"></i></span></div>
+          <div class="export-option" data-option="apk"><span class="icon"><i data-lucide="smartphone"></i></span><span class="info"><span class="label">تصدير APK</span><span class="desc">تطبيق أندرويد جاهز للتثبيت</span></span><span class="cost-badge cost" data-cost-for="apk">1 نقطة</span><span class="check"><i data-lucide="check"></i></span></div>
+          <div class="export-option disabled" data-option="ticocode" aria-disabled="true"><span class="icon"><i data-lucide="archive"></i></span><span class="info"><span class="label">تصدير .ticocode <span class="badge-coming">قريباً</span></span><span class="desc">غير متاح الآن</span></span><span class="check"><i data-lucide="check"></i></span></div>
+          <div class="export-option disabled" data-option="exe" aria-disabled="true"><span class="icon"><i data-lucide="monitor"></i></span><span class="info"><span class="label">تصدير EXE <span class="badge-coming">قريباً</span></span><span class="desc">تطبيق ويندوز، سيُضاف لاحقاً</span></span><span class="cost-badge cost" data-cost-for="exe">2 نقاط</span><span class="check"><i data-lucide="check"></i></span></div>
+        </div>
+        <button class="btn btn-primary" id="exportActionBtn" style="width:100%;"><i data-lucide="download"></i><span>تصدير</span></button>
+      </div>
+      <div class="apk-step" id="apkStep">
+        <div class="exp-steps" id="apkStepper" aria-hidden="true">
+          <div class="exp-step active"><span>1</span><em>الأساسيات</em></div>
+          <div class="exp-step-line"></div>
+          <div class="exp-step"><span>2</span><em>الكماليات</em></div>
+          <div class="exp-step-line"></div>
+          <div class="exp-step"><span>3</span><em>الموافقة</em></div>
+        </div>
+
+        <!-- القسم 1: الأساسيات -->
+        <div class="apk-pane active" id="apkPane1">
+          <div class="form-group"><label for="appName"><i data-lucide="tag"></i> اسم التطبيق</label><input type="text" id="appName" maxlength="60" placeholder="مثال: تطبيقي" autocomplete="off" /><span class="hint">يظهر تحت أيقونة التطبيق على الجهاز.</span></div>
+          <div class="form-group"><label for="packageName"><i data-lucide="hash"></i> اسم الحزمة</label>
+            <input type="text" id="packageName" placeholder="com.example.app" value="com.ticocode.app" style="direction:ltr;text-align:left;" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <ul class="exp-rules" id="pkgRules"></ul>
+            <div class="exp-suggest" id="pkgSuggest" hidden><span>اقتراحات صحيحة:</span><div class="exp-chips" id="pkgChips"></div></div>
+          </div>
+          <div class="form-group"><label for="appVersion"><i data-lucide="git-branch"></i> إصدار التطبيق</label>
+            <input type="text" id="appVersion" placeholder="1.0.0" value="1.0.0" style="direction:ltr;text-align:left;" autocomplete="off" inputmode="decimal" />
+            <ul class="exp-rules" id="verRules"></ul>
+            <div class="exp-suggest" id="verSuggest" hidden><span>اقتراح:</span><div class="exp-chips" id="verChips"></div></div>
+            <span class="hint" id="verCodeHint"></span>
+          </div>
+          <div class="form-group"><label><i data-lucide="image"></i> أيقونة التطبيق (اختياري)</label><input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp" hidden /><div class="icon-picker" id="iconPicker" role="button" tabindex="0"><div class="icon-preview-box" id="iconPreviewBox"><img id="iconPreview" src="" alt="معاينة" /><div class="placeholder-icon" id="iconPlaceholder"><i data-lucide="image-plus"></i></div></div><div class="icon-picker-info"><span class="icon-picker-title" id="iconPickerTitle">اختر أيقونة للتطبيق</span><span class="icon-picker-hint" id="iconPickerHint">يُفضل 512×512 PNG.</span><div class="icon-picker-actions" id="iconPickerActions" style="display:none;"><button type="button" class="icon-mini-btn" id="iconChangeBtn"><i data-lucide="refresh-cw"></i>تغيير</button><button type="button" class="icon-mini-btn danger" id="iconRemoveBtn"><i data-lucide="trash-2"></i>إزالة</button></div></div></div></div>
+        <div class="info-note" id="iconDefaultNote"><i data-lucide="info"></i><span>إذا لم تختر أيقونة، سنستخدم <b>الأيقونة الافتراضية</b> لمحرك البناء.</span></div>
+      </div>
+
+        <!-- القسم 2: الكماليات -->
+        <div class="apk-pane" id="apkPane2">
+          <div class="feature-card" id="featOfflineCard">
+            <div class="feature-head">
+              <span class="feature-icon"><i data-lucide="wifi-off"></i></span>
+              <div class="feature-text"><strong>تشغيل بدون إنترنت <span class="premium-tag"><i data-lucide="crown"></i> Pro / Business</span></strong>
+                <small>يعمل التطبيق على كل الأجهزة بدون اتصال. إذا تركته معطلاً فسيحتاج التطبيق إلى الإنترنت لفتحه، وإذا فتحه المستخدم بدون إنترنت تظهر له نافذة تخبره أن الإنترنت غير متوفر.</small></div>
+              <label class="toggle-switch"><input type="checkbox" id="featOffline" /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-lock" id="featOfflineLock"><i data-lucide="lock"></i><span>هذه الميزة للخطط المدفوعة فقط.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
+          </div>
+          <div class="feature-card" id="featWatermarkCard">
+            <div class="feature-head">
+              <span class="feature-icon"><i data-lucide="droplets"></i></span>
+              <div class="feature-text"><strong>علامة Tico Code المائية <span class="premium-tag"><i data-lucide="crown"></i> إزالتها لـ Pro / Business</span></strong>
+                <small>التطبيقات المبنية بالخطة المجانية تحمل علامة صغيرة في زاوية الشاشة. لا تُزال إلا في الخطط المدفوعة.</small></div>
+              <label class="toggle-switch"><input type="checkbox" id="featWatermark" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="feature-lock" id="featWatermarkLock"><i data-lucide="lock"></i><span>العلامة المائية إجبارية في الخطة المجانية.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
+          </div>
+        </div>
+
+        <!-- القسم 3: الموافقة -->
+        <div class="apk-pane" id="apkPane3">
+          <div class="exp-summary" id="apkSummary"></div>
+          <label class="agree-box" id="agreeBox">
+            <input type="checkbox" id="agreeTerms" />
+            <span class="agree-check"><i data-lucide="check"></i></span>
+            <span class="agree-text">أوافق على <a href="/terms" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a> الخاصة بالتطبيق، وأتحمل مسؤولية محتواه.</span>
+          </label>
+          <div class="as-error-inline" id="agreeError" hidden>يجب الموافقة على الشروط لمتابعة البناء.</div>
+        </div>
+
+        <div class="button-row apk-nav">
+          <button class="btn btn-secondary" id="backToStep1"><i data-lucide="arrow-right"></i><span id="apkBackLabel">رجوع</span></button>
+          <button class="btn btn-primary" id="apkNextBtn"><i data-lucide="arrow-left"></i><span>التالي</span></button>
+          <button class="btn btn-accent" id="buildApkBtn" style="display:none;"><i data-lucide="rocket"></i><span>بدء البناء</span></button>
+        </div>
+      </div>
+      <div class="apk-step folder-step" id="folderStep">
+        <div class="form-group"><label for="folderName"><i data-lucide="folder"></i> الاسم</label><input type="text" id="folderName" maxlength="40" placeholder="مثال: مشروعي" autocomplete="off" /><span class="hint">يُستخدم اسماً للمجلد أو الملف المضغوط.</span></div>
+        <div class="form-group"><label><i data-lucide="layers"></i> طريقة التنزيل</label>
+          <div class="folder-formats" id="folderFormats">
+            <label class="folder-format-option"><input type="radio" name="folderFormat" value="files" /><span class="ff-icon"><i data-lucide="files"></i></span><span class="ff-text"><strong>ملفات منفصلة</strong><small>ينزّل كل ملف على حدة دفعة واحدة</small></span></label>
+            <label class="folder-format-option selected"><input type="radio" name="folderFormat" value="zip" checked /><span class="ff-icon"><i data-lucide="file-archive"></i></span><span class="ff-text"><strong>ZIP</strong><small>ملف مضغوط واحد، يعمل على كل الأجهزة</small></span></label>
+            <label class="folder-format-option"><input type="radio" name="folderFormat" value="targz" /><span class="ff-icon"><i data-lucide="package"></i></span><span class="ff-text"><strong>TAR.GZ</strong><small>أرشيف مضغوط لأنظمة Linux و macOS</small></span></label>
+          </div>
+          <div class="info-note show" id="folderFormatNoteBox"><i data-lucide="info"></i><span id="folderFormatNote"></span></div>
+        </div>
+        <div class="button-row"><button class="btn btn-secondary" id="backFromFolder"><i data-lucide="arrow-right"></i>رجوع</button><button class="btn btn-primary" id="buildFolderBtn"><i data-lucide="download"></i>تصدير</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="buildOverlay" data-modal-static="true">
+  <div class="build-panel">
+    <div class="build-panel-header"><h3><i data-lucide="package"></i> <span id="buildPanelTitleText">بناء ملف HTML</span></h3><button class="modal-close" id="buildCloseBtn" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="build-body">
+      <div class="build-status-icon loading" id="buildStatusIcon"><span class="status-circle"><i data-lucide="loader-2"></i></span></div>
+      <div class="build-progress-wrapper"><div class="build-progress-bg"><div class="build-progress-fill" id="buildProgressFill"></div></div><div class="build-progress-text"><span id="buildProgressPercent">0%</span><span id="buildStatusText">في انتظار البدء...</span></div></div>
+      <div class="build-messages" id="buildMessages"><div class="msg info"><span class="time">[00:00]</span> جاهز لبدء البناء.</div></div>
+      <div class="build-result" id="buildResult"><h3 id="resultTitle"></h3><p id="resultDesc"></p></div>
+      <div class="build-actions" id="buildActions">
+        <button class="btn btn-primary" id="buildDownloadBtn" style="display:none;"><i data-lucide="download"></i><span>تحميل الملف</span></button>
+        <button class="btn btn-secondary" id="buildShareBtn" style="display:none;" disabled><i data-lucide="share-2"></i><span>مشاركة (قريباً)</span></button>
+        <button class="btn btn-danger" id="buildCancelBtn" style="display:none;"><i data-lucide="x-circle"></i><span>إلغاء البناء</span></button>
+        <button class="btn btn-accent" id="buildRetryBtn" style="display:none;"><i data-lucide="refresh-cw"></i><span>إعادة المحاولة</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="buildConfirmOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:480px;" role="dialog" aria-modal="true" aria-labelledby="buildConfirmTitle">
+    <div class="modal-header"><h3 id="buildConfirmTitle"><i data-lucide="rocket"></i> تأكيد بدء البناء</h3><button class="modal-close" id="buildConfirmClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="bc-details" id="bcDetails"></div>
+      <div class="confirm-actions stack">
+        <button class="btn btn-accent" id="buildConfirmOk"><i data-lucide="rocket"></i><span>موافق، ابدأ البناء</span></button>
+        <button class="btn btn-secondary" id="buildConfirmCancel"><i data-lucide="x"></i><span>إلغاء</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="noPointsOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:470px;" role="dialog" aria-modal="true" aria-labelledby="noPointsTitle">
+    <div class="modal-header"><h3 id="noPointsTitle"><i data-lucide="coins"></i> نفاد النقاط</h3><button class="modal-close" id="noPointsClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="noPointsBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pointsModal" data-modal-static="true">
+  <div class="modal-container points-modal" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="pointsModalTitle">
+    <div class="modal-header"><h3 id="pointsModalTitle"><i data-lucide="gem"></i> نقاط البناء</h3><button class="modal-close" id="pointsModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="pointsModalBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingsLeaveOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:480px;" role="dialog" aria-modal="true" aria-labelledby="settingsLeaveTitle">
+    <div class="modal-header"><h3 id="settingsLeaveTitle"><i data-lucide="alert-triangle"></i> إعدادات لم تُحفظ</h3><button class="modal-close" id="settingsLeaveClose" aria-label="متابعة التعديل"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="confirm-box">
+        <span class="big-icon"><i data-lucide="settings"></i></span>
+        <h3>لديك تعديلات لم تُحفظ</h3>
+        <p>غيّرت بعض الإعدادات ولم تحفظها. ماذا تريد أن تفعل؟</p>
+        <div class="confirm-actions stack">
+          <button class="btn btn-accent" id="settingsLeaveSave"><i data-lucide="save"></i> حفظ الخيارات والخروج</button>
+          <button class="btn btn-danger" id="settingsLeaveDiscard"><i data-lucide="door-open"></i> الخروج دون حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmClearOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:460px;">
+    <div class="modal-header"><h3><i data-lucide="alert-triangle"></i> تأكيد الإفراغ</h3><button class="modal-close" id="confirmClearClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="confirm-box">
+        <span class="big-icon"><i data-lucide="eraser"></i></span>
+        <h3>هل أنت متأكد؟</h3>
+        <p>أنت على وشك إفراغ محتوى الملف:</p>
+        <span class="file-name-display" id="confirmClearFileName">index.html</span>
+        <p class="warning-text">لا يمكن التراجع عن هذا الإجراء!</p>
+        <div class="confirm-actions"><button class="btn btn-danger" id="confirmClearConfirm"><i data-lucide="trash-2"></i> نعم، إفراغ</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="unsavedWarningOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:480px;">
+    <div class="modal-header"><h3><i data-lucide="alert-triangle"></i> تعديلات غير محفوظة</h3><button class="modal-close" id="unsavedClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="confirm-box">
+        <span class="big-icon"><i data-lucide="save"></i></span>
+        <h3>تعديلات غير محفوظة</h3>
+        <p>هناك تعديلات غير محفوظة في الملفات التالية:</p>
+        <div class="unsaved-files-list" id="unsavedFilesList"></div>
+        <p class="warning-text">إذا أغلقت النافذة، ستفقد كل التعديلات.</p>
+        <div class="confirm-actions stack">
+          <button class="btn btn-accent" id="saveAndCloseBtn"><i data-lucide="save"></i> حفظ وإغلاق</button>
+          <button class="btn btn-danger" id="closeAnywayBtn"><i data-lucide="door-open"></i> إغلاق على أي حال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="saveModeOverlay" data-modal-static="true">
+  <div class="modal-container" style="max-width:500px;">
+    <div class="modal-header"><h3><i data-lucide="save"></i> ماذا تريد أن تحفظ؟</h3><button class="modal-close" id="saveModeClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:6px;font-weight:600;">حدد نمط الحفظ المفضل لديك:</p>
+      <div class="save-mode-options">
+        <label class="save-mode-option" id="saveModeOptionAll"><input type="radio" name="saveModeChoice" value="all" /><span class="option-icon"><i data-lucide="layers"></i></span><div><strong>حفظ الكل</strong><p>حفظ جميع الملفات التي بها تعديلات غير محفوظة</p></div></label>
+        <label class="save-mode-option selected" id="saveModeOptionCurrent"><input type="radio" name="saveModeChoice" value="current" checked /><span class="option-icon"><i data-lucide="file-code-2"></i></span><div><strong>حفظ الملف المفتوح فقط</strong><p>حفظ الملف الحالي فقط دون باقي الملفات</p></div></label>
+      </div>
+      <label class="remember-choice"><input type="checkbox" id="rememberSaveChoice" checked /><span>تذكر اختياري</span></label>
+      <div class="confirm-actions stack"><button class="btn btn-accent" id="saveModeConfirmBtn"><i data-lucide="check"></i> تأكيد الحفظ</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="searchModal" data-modal-static="true">
+  <div class="modal-container" style="max-width:500px;">
+    <div class="modal-header"><h3><i data-lucide="search"></i> بحث في الكود</h3><button class="modal-close" id="searchModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label for="searchModalInput"><i data-lucide="text-cursor-input"></i> كلمة البحث</label><input type="text" id="searchModalInput" placeholder="اكتب الكلمة أو الجملة..." autocomplete="off" /></div>
+      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 6px;"><input type="checkbox" id="searchCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
+      <div class="search-status-box" id="searchStatusBox"><span class="search-status-icon spinner" id="searchStatusIcon"><i data-lucide="loader-2"></i></span><div class="search-status-text"><span class="search-status-title" id="searchStatusTitle">جاري البحث...</span><span class="search-status-sub" id="searchStatusSub">يرجى الانتظار قليلاً</span></div><span class="search-count-badge" id="searchCountBadge" style="display:none;">0</span></div>
+      <div class="confirm-actions"><button class="btn btn-accent" id="searchModalDoBtn"><i data-lucide="search"></i> بحث</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="replaceModal" data-modal-static="true">
+  <div class="modal-container" style="max-width:520px;">
+    <div class="modal-header"><h3><i data-lucide="replace"></i> استبدال في الكود</h3><button class="modal-close" id="replaceModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label for="replaceModalFind"><i data-lucide="search"></i> الكلمة المطلوب استبدالها</label><input type="text" id="replaceModalFind" placeholder="ابحث عن..." autocomplete="off" /></div>
+      <div class="form-group"><label for="replaceModalWith"><i data-lucide="replace-all"></i> استبدل بـ</label><input type="text" id="replaceModalWith" placeholder="النص البديل..." autocomplete="off" /></div>
+      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 6px;"><input type="checkbox" id="replaceCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
+      <div class="search-status-box" id="replaceStatusBox"><span class="search-status-icon spinner" id="replaceStatusIcon"><i data-lucide="loader-2"></i></span><div class="search-status-text"><span class="search-status-title" id="replaceStatusTitle">جاري التحقق...</span><span class="search-status-sub" id="replaceStatusSub">يرجى الانتظار قليلاً</span></div><span class="search-count-badge" id="replaceCountBadge" style="display:none;">0</span></div>
+      <div class="confirm-actions"><button class="btn btn-primary" id="replaceModalAllBtn"><i data-lucide="replace-all"></i> استبدال الكل</button><button class="btn btn-accent" id="replaceModalOneBtn"><i data-lucide="replace"></i> استبدال</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="deviceCustomModal" data-modal-static="true">
+  <div class="modal-container" style="max-width:520px;">
+    <div class="modal-header"><h3><i data-lucide="ruler"></i> حجم مخصص للمعاينة</h3><button class="modal-close" id="deviceCustomClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label for="deviceCustomWidthInput"><i data-lucide="move-horizontal"></i> العرض (بكسل)</label><input type="number" id="deviceCustomWidthInput" min="100" max="3000" step="1" placeholder="مثال: 800" /></div>
+      <div class="form-group"><label for="deviceCustomHeightInput"><i data-lucide="move-vertical"></i> الطول (بكسل)</label><input type="number" id="deviceCustomHeightInput" min="100" max="3000" step="1" placeholder="مثال: 600" /></div>
+      <div class="form-group"><label><i data-lucide="sparkles"></i> أحجام سريعة</label><div class="device-presets" id="devicePresets"><button type="button" class="device-preset-btn" data-w="320" data-h="568">320×568</button><button type="button" class="device-preset-btn" data-w="375" data-h="667">375×667</button><button type="button" class="device-preset-btn" data-w="414" data-h="896">414×896</button><button type="button" class="device-preset-btn" data-w="768" data-h="1024">768×1024</button><button type="button" class="device-preset-btn" data-w="1024" data-h="768">1024×768</button><button type="button" class="device-preset-btn" data-w="1366" data-h="768">1366×768</button><button type="button" class="device-preset-btn" data-w="1920" data-h="1080">1920×1080</button></div></div>
+      <p class="hint" style="font-size:0.78rem;color:var(--text-muted);margin:0;">القيم المسموحة بين 100 و 3000 بكسل.</p>
+      <div class="confirm-actions"><button class="btn btn-accent" id="deviceCustomApplyBtn"><i data-lucide="check"></i> تطبيق</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="/editor/js/01-core.js" defer></script>
+<script src="/editor/js/02-api.js" defer></script>
+<script src="/editor/js/03-theme.js" defer></script>
+<script src="/editor/js/04-modal.js" defer></script>
+<script src="/editor/js/06-files-ui.js" defer></script>
+<script src="/editor/js/07-preview.js" defer></script>
+<script src="/editor/js/08-export.js" defer></script>
+<script src="/editor/js/09-search.js" defer></script>
+<script src="/editor/js/10-settings.js" defer></script>
+<script src="/editor/js/11-points.js" defer></script>
+<script src="/editor/js/12-presence.js" defer></script>
+<script src="/editor/js/05-editor-core.js" type="module"></script>
+
+<script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>
