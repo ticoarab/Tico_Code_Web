@@ -19,6 +19,8 @@ import accountRoutes from './routes/account';
 import presenceRoutes from './routes/presence';
 import admin2Routes from './routes/admin2';
 
+export { RateLimiter } from './durable-objects/RateLimiter';
+export { LoginTracker } from './durable-objects/LoginTracker';
 
 const app = new Hono<{ Bindings: Env; Variables: { user: AuthUser | null } }>();
 
