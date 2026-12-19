@@ -25,11 +25,14 @@
     if (typeof Tico.notificationsInit === 'function') Tico.notificationsInit();
 
     // 5. Load session
+    // الطلبان يعملان بالتوازي بدل الانتظار واحداً بعد الآخر
+    var adminCheck = Tico.checkAdmin();
+    adminCheck.catch(function() {});
     var ok = await Tico.loadSession();
     if (!ok) return;
 
     // 6. Check admin
-    await Tico.checkAdmin();
+    await adminCheck;
 
     // 7. Init router — this applies the page from the URL
     if (Tico.router && typeof Tico.router.init === 'function') {

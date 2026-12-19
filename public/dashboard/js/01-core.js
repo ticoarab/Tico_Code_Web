@@ -186,10 +186,16 @@
   /* ============================================================
      Icons
      ============================================================ */
+  // دمج استدعاءات تحديث الأيقونات في مسح واحد لكل إطار لتسريع فتح النوافذ والصفحات
+  var iconFrame = 0;
   Tico.refreshIcons = function() {
-    if (window.lucide && window.lucide.createIcons) {
-      try { window.lucide.createIcons(); } catch(e) {}
-    }
+    if (iconFrame) return;
+    iconFrame = requestAnimationFrame(function() {
+      iconFrame = 0;
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons(); } catch(e) {}
+      }
+    });
   };
 
   Tico.iconEl = function(name, cls) {
