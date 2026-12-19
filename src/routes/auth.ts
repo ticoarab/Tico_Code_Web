@@ -221,6 +221,11 @@ auth.post('/signup', async (c) => {
     return fail(c, 'يجب الموافقة على سياسة الخصوصية', 400, { code: 'privacy_required' });
   }
 
+  // التحقق من ملكية البريد برمز أُرسل إليه قبل إنشاء الحساب
+  if (!(await c.env.KV.get(`signup_verified:${email.toLowerCase()}`))) {
+    return fail(c, 'يجب التحقق من البريد الإلكتروني أولاً', 403, { code: 'email_not_verified' });
+  }
+
   const ip = getClientIP(c);
   const ua = getUserAgent(c);
 
@@ -318,6 +323,7 @@ auth.post('/signup', async (c) => {
 
   await recordSignupAttempt(c.env, ip, email);
 
+  await c.env.KV.delete(`signup_verified:${email.toLowerCase()}`);
   const sessionId = await createSession(c, userId, username, email);
 
   const token = await signJWT(
