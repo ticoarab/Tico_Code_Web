@@ -1,3 +1,4 @@
+import signupVerifyRoutes from './routes/signup-verify';
 import passwordResetRoutes from './routes/password-reset';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
@@ -156,6 +157,7 @@ app.use('/api/*', async (c, next) => {
 app.route('/api', publicRoutes);
 app.route('/api', authRoutes);
 app.route('/api', passwordResetRoutes);
+app.route('/api', signupVerifyRoutes);
 app.route('/api', projectRoutes);
 app.route('/api', userRoutes);
 app.route('/api', contactRoutes);
