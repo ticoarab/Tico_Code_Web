@@ -368,3 +368,13 @@ html[data-theme="dark"] .adm-seg-btn.active{background:var(--secondary);color:#0
   .adm-toasts{top:66px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+/* أقسام الرسائل والأمان والإشعارات */
+.sx-item{padding:14px;margin-bottom:10px}
+.sx-unread{border-inline-start:4px solid var(--adm-primary,#1b9ad6)}
+.sx-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sx-meta{opacity:.75;font-size:.9em;margin-top:4px}
+.sx-text{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.sx-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sx-h{font-size:1.05em;margin:18px 0 10px}
+.sx-form{display:grid;gap:10px}
+.sx-form input,.sx-form select,.sx-form textarea{padding:10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;width:100%;box-sizing:border-box}

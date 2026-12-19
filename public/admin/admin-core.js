@@ -250,7 +250,7 @@
   /* ============================================================
      الراوتر
      ============================================================ */
-  var PAGES = ['overview', 'users', 'projects', 'plans'];
+  var PAGES = ['overview', 'users', 'projects', 'plans', 'messages', 'security', 'notifications'];
 
   A.parsePath = function() {
     var p = window.location.pathname.replace(/\/+$/, '');
