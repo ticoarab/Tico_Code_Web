@@ -47,7 +47,12 @@
   ],
 
   "vars": {
-  "RESEND_FROM_EMAIL": "noreply@ticoarab.com",
-  "RESEND_FROM_NAME": "Tico Code"
+    "APP_BASE_URL": "https://code.ticoarab.com",
+    "GOOGLE_CLIENT_ID": "570826665378-pim09c6p7h8h04slqa3sal2pmcr50bqa.apps.googleusercontent.com",
+    "GOOGLE_CLIENT_SECRET": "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",
+    "JWT_SECRET": "0e907769367eb3a26d195674d327d1f22beba12d1c04183afac7b9a33f9e7f3ae80adce489d2ef2a0380ed2ea4212a4d",
+    "PASSWORD_PEPPER": "6ada1f75ea512412bdb4339bedf4fc364839031da0902d1f106ea8a875a81ca565c0e1bf45814c13347a7616b8509317",
+    "RESEND_FROM_EMAIL": "noreply@ticoarab.com",
+    "RESEND_FROM_NAME": "Tico Code"
 }
 }
