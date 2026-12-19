@@ -2,7 +2,7 @@
 // استراتيجيات: Cache-First للأصول، Network-First للـ HTML، Skip للـ API
 'use strict';
 
-const CACHE_VERSION = 'v1.4.2';
+const CACHE_VERSION = 'v1.4.3';
 const CACHE_NAME = 'tico-code-' + CACHE_VERSION;
 
 const PRECACHE_ASSETS = [
