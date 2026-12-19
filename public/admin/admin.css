@@ -378,3 +378,8 @@ html[data-theme="dark"] .adm-seg-btn.active{background:var(--secondary);color:#0
 .sx-h{font-size:1.05em;margin:18px 0 10px}
 .sx-form{display:grid;gap:10px}
 .sx-form input,.sx-form select,.sx-form textarea{padding:10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;width:100%;box-sizing:border-box}
+
+/* مشروع جماعي: حقل البحث كان يأخذ حشوة الحقول العامة فيتداخل النص مع أيقونة البحث */
+.adm-form .adm-search input:not([type=checkbox]):not([type=file]){padding:11px 42px 11px 14px}
+.adm-form .adm-search{min-width:0;width:100%}
+.adm-form input[type=file]{width:100%;max-width:100%;padding:10px;border:1.5px dashed var(--border);border-radius:12px;background:var(--panel-soft)}
