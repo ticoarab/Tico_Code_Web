@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
 <style>
 * {
@@ -1677,8 +1677,34 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
     }
 }
 </style>
+<style>
+#sk{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:16px;padding:80px 24px;overflow:hidden}
+#sk i{display:block;width:min(100%,420px);height:50px;flex:none;border-radius:14px;background:linear-gradient(100deg,rgba(128,148,170,.16) 30%,rgba(128,148,170,.34) 50%,rgba(128,148,170,.16) 70%) 0/300% 100%;animation:sk 1.3s linear infinite}
+#sk i.c{width:88px;height:88px;border-radius:50%}#sk i.t{width:200px;height:22px}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#sk i{animation:none}}
+</style>
 </head>
 <body>
+<div id="sk" aria-hidden="true"><i class="c"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>(function(){function h(){var e=document.getElementById("sk");if(e)e.remove()}addEventListener("load",h);setTimeout(h,5000)})();</script>
+<script>
+window.guard=function(k){
+ var key='guard_'+k,d={n:0,until:0};
+ try{d=JSON.parse(localStorage.getItem(key))||d}catch(e){}
+ function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}}
+ return{locked:function(){return Date.now()<d.until},
+  fail:function(){d.n++;if(d.n>=5){d.n=0;d.until=Date.now()+9e5}save();return this.locked()?0:5-d.n},
+  lock:function(){d.until=Date.now()+9e5;save()},
+  ok:function(){d={n:0,until:0};save()}}
+};
+window.LOCKED='تم إيقاف المحاولات مؤقتاً لحماية حسابك. حاول لاحقاً.';
+window.api=async function(path,body){
+ try{var r=await fetch('/api/'+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ var d=await r.json().catch(function(){return{}});return{ok:r.ok&&d.success!==false,status:r.status,data:d}}
+ catch(e){return{ok:false,status:0,data:{}}}
+};
+</script>
 
 <div class="liquid-bg" aria-hidden="true">
     <div class="blob"></div>
@@ -1705,7 +1731,7 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         <div class="logo-sub">Tico Code</div>
     </div>
 
-    <div class="steps-indicator" id="stepsIndicator" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="تقدم إنشاء الحساب">
+    <div class="steps-indicator" id="stepsIndicator" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="تقدم إنشاء الحساب">
         <div class="step-item active" data-step-indicator="1">
             <div class="step-num">
                 <span>1</span>
@@ -1725,6 +1751,14 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         <div class="step-item" data-step-indicator="3">
             <div class="step-num">
                 <span>3</span>
+                <i data-lucide="check" class="step-check"></i>
+            </div>
+            <div class="step-label">تأكيد البريد</div>
+        </div>
+        <div class="step-line" data-step-line="3"></div>
+        <div class="step-item" data-step-indicator="4">
+            <div class="step-num">
+                <span>4</span>
                 <i data-lucide="check" class="step-check"></i>
             </div>
             <div class="step-label">الموافقة</div>
@@ -1853,6 +1887,21 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         </div>
 
         <div class="form-step" data-step="3">
+            <div class="vbox">
+                <i data-lucide="mail-check"></i>
+                <h3>تأكيد بريدك الإلكتروني</h3>
+                <p id="verifyInfo"></p>
+                <input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" aria-label="رمز التحقق">
+                <p id="verifyMsg" role="status"></p>
+                <button type="button" id="verifyResend">إعادة إرسال الرمز</button>
+            </div>
+            <div class="step-actions">
+                <button type="button" class="btn-step-back" data-back><span>رجوع</span></button>
+                <button type="button" class="btn-step-next" id="verifyGo"><span>تأكيد ومتابعة</span></button>
+            </div>
+        </div>
+
+        <div class="form-step" data-step="4">
             <div class="terms-intro">
                 <i data-lucide="shield-check"></i>
                 <div>
@@ -1999,7 +2048,8 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
     const formSteps = document.querySelectorAll('.form-step');
 
     let currentStep = 1;
-    const totalSteps = 3;
+    const totalSteps = 4;
+    window.__goStep = function (n) { goToStep(n); };
 
     let usernameValid = false;
     let emailValid = false;
@@ -2586,6 +2636,7 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         stepsIndicator.setAttribute('aria-valuenow', String(stepNum));
 
         if (window.lucide) window.lucide.createIcons();
+        if (stepNum === 3) window.__enterVerify(emailInput.value.trim().toLowerCase(), usernameInput.value.trim());
 
         const container = document.querySelector('.auth-container');
         if (container) {
@@ -2635,7 +2686,9 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
             return true;
         }
 
-        if (stepNum === 3) {
+        if (stepNum === 3) return window.__isVerified(emailInput.value.trim().toLowerCase());
+
+        if (stepNum === 4) {
             if (!acceptTerms.checked) {
                 termsRow.classList.add('invalid');
                 showTemporaryNotification('يجب الموافقة على شروط الاستخدام', 'error');
@@ -2653,7 +2706,7 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
     }
 
     function updateNavButtons() {
-        document.querySelectorAll('[data-next], [data-back], .btn-submit').forEach(function(btn) {
+        document.querySelectorAll('[data-next], [data-back], .btn-submit, #verifyGo').forEach(function(btn) {
             if (isFormDisabled()) {
                 btn.disabled = true;
             } else {
@@ -3156,12 +3209,14 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
             return;
         }
         if (!validateStep(3)) {
+            goToStep(3);
+            return;
+        }
+        if (!validateStep(4)) {
             return;
         }
 
         hideNotification();
-
-        if (!(await window.__ensureEmailVerified(emailInput.value.trim().toLowerCase(), usernameInput.value.trim()))) return;
 
         isSubmitting = true;
         submitBtn.disabled = true;
@@ -3296,6 +3351,7 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         if (target.type === 'checkbox') return;
 
         e.preventDefault();
+        if (currentStep === 3) { document.getElementById('verifyGo').click(); return; }
 
         if (currentStep < totalSteps) {
             if (!validateStep(currentStep)) return;
@@ -3315,6 +3371,8 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
         if (!e.persisted) return;
 
         isOAuthRedirecting = false;
+        hideNotification();
+        if (!isBlocked && !isBlacklisted) { isSubmitting = false; disableForm(false); }
 
         document.querySelectorAll('.social-btn').forEach(function(b) {
             b.classList.remove('loading');
@@ -3411,96 +3469,88 @@ html[data-theme="dark"] .checkbox-row .check-label a:hover {
 })();
 </script>
 <style>
-#verifyDialog{width:min(92vw,380px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:22px;background:var(--bg);color:var(--text-dark);font-family:inherit}
-#verifyDialog::backdrop{background:rgba(0,0,0,.55)}
-#verifyDialog p{margin:6px 0;color:var(--text-muted)}
-#verifyDialog input,#verifyDialog button{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:var(--radius-sm);font:inherit}
-#verifyDialog input{border:1px solid var(--text-muted);background:transparent;color:inherit;text-align:center;letter-spacing:6px;font-size:1.3em}
-#verifyDialog button{border:0;cursor:pointer;background:var(--gradient-main);color:#fff}
-#verifyDialog button.ghost{background:transparent;color:var(--text-muted)}
-#verifyDialog button:disabled{opacity:.6;cursor:not-allowed}
+.vbox{text-align:center}.vbox>svg{width:54px;height:54px;color:var(--primary)}
+.vbox p,#setup p{color:var(--text-muted);line-height:1.8;margin:8px 0}
+#verifyCode,#setup input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:14px;margin-top:10px;border:1.5px solid var(--glass-border);border-radius:var(--radius-sm);background:transparent;color:inherit;font:inherit;text-align:center}
+#verifyCode{font-size:1.7rem;letter-spacing:.6em;direction:ltr}
+#verifyResend{background:none;border:0;color:var(--primary);font:inherit;cursor:pointer}
+#setup{width:min(94vw,520px);max-height:92dvh;padding:28px;border:1px solid var(--glass-border);border-radius:var(--radius-lg);background:var(--bg);color:var(--text-dark);font-family:inherit;text-align:center}
+#setup::backdrop{background:rgba(0,0,0,.65)}
+#setup label{display:block;margin:14px 0}
+#setupGo{width:100%;padding:15px;border:0;border-radius:var(--radius-sm);background:var(--gradient-main);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 </style>
-<dialog id="verifyDialog">
-  <h3>تأكيد البريد الإلكتروني</h3>
-  <p id="verifyInfo"></p>
-  <input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
-  <p id="verifyMsg" role="status"></p>
-  <button type="button" id="verifyGo">تأكيد</button>
-  <button type="button" id="verifyResend" class="ghost">إعادة إرسال الرمز</button>
-  <button type="button" id="verifyCancel" class="ghost">إلغاء</button>
+<dialog id="setup" aria-labelledby="setupTitle">
+<h2 id="setupTitle">إعداد الحساب واجب</h2>
+<p>أكمل بياناتك لإنشاء حسابك.</p>
+<input id="suName" placeholder="اسم المستخدم" autocomplete="username" maxlength="30">
+<p id="suHint" role="status"></p>
+<input id="suPass" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" autocomplete="new-password">
+<input id="suPass2" type="password" placeholder="تأكيد كلمة المرور" autocomplete="new-password">
+<label><input type="checkbox" id="suTerms"> أوافق على <a href="/terms" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a></label>
+<p id="suMsg" role="alert"></p>
+<button type="button" id="setupGo">إنهاء الإعداد والدخول</button>
 </dialog>
 <script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var verifiedEmail = '';
-  var pending = null;
-  var timer = null;
+(function(){
+var $=function(i){return document.getElementById(i)},g=guard('verify'),verified='',email='',user='',sentTo='',sent=0;
+function msg(t){$('verifyMsg').textContent=t}
+async function send(){
+ if(g.locked())return msg(LOCKED);
+ if(email===sentTo&&Date.now()-sent<60000)return msg('أُرسل الرمز. انتظر قليلاً قبل طلب رمز جديد.');
+ msg('جاري الإرسال...');
+ var r=await api('signup/send-code',{email:email,username:user});
+ if(r.status===429){g.lock();return msg(LOCKED)}
+ if(r.ok){sentTo=email;sent=Date.now()}
+ msg(r.ok?'تم إرسال الرمز.':'تعذر إرسال الرمز. حاول مجدداً.');
+}
+window.__isVerified=function(e){return verified===e};
+window.__enterVerify=function(e,u){
+ email=e;user=u;$('verifyCode').value='';
+ if(verified===e){$('verifyInfo').textContent='تم تأكيد '+e;return msg('')}
+ $('verifyInfo').textContent='أدخل الرمز المكوّن من 6 أرقام المرسل إلى '+e;send();
+};
+$('verifyResend').onclick=function(){if(verified!==email)send()};
+$('verifyGo').onclick=async function(){
+ if(verified===email)return __goStep(4);
+ if(g.locked())return msg(LOCKED);
+ if(!/^\d{6}$/.test($('verifyCode').value))return msg('أدخل 6 أرقام.');
+ this.disabled=true;
+ var r=await api('signup/verify-code',{email:email,code:$('verifyCode').value});
+ this.disabled=false;
+ if(r.ok){g.ok();verified=email;msg('');return __goStep(4)}
+ if(r.status===429){g.lock();return msg(LOCKED)}
+ if(r.status===0||r.status>=500)return msg('تعذر الاتصال بالخادم.');
+ var left=g.fail();msg(left?'الرمز غير صحيح. المحاولات المتبقية: '+left:LOCKED);
+};
 
-  async function post(path, body) {
-    var res = await fetch('/api/' + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    var data = await res.json().catch(function () { return {}; });
-    return { ok: res.ok, message: data.message || data.error || 'حدث خطأ' };
-  }
-
-  function cooldown() {
-    var left = 60;
-    var button = $('verifyResend');
-    button.disabled = true;
-    clearInterval(timer);
-    timer = setInterval(function () {
-      left -= 1;
-      button.textContent = left > 0 ? 'إعادة الإرسال بعد ' + left + ' ثانية' : 'إعادة إرسال الرمز';
-      if (left <= 0) { clearInterval(timer); button.disabled = false; }
-    }, 1000);
-  }
-
-  async function sendCode() {
-    var r = await post('signup/send-code', { email: pending.email, username: pending.username });
-    $('verifyMsg').textContent = r.message;
-    if (r.ok) cooldown();
-    return r.ok;
-  }
-
-  function finish(result) {
-    if (!pending) return;
-    var resolve = pending.resolve;
-    pending = null;
-    clearInterval(timer);
-    if ($('verifyDialog').open) $('verifyDialog').close();
-    resolve(result);
-  }
-
-  window.__ensureEmailVerified = function (email, username) {
-    if (verifiedEmail === email) return Promise.resolve(true);
-    return new Promise(async function (resolve) {
-      pending = { email: email, username: username, resolve: resolve };
-      $('verifyInfo').textContent = 'أرسلنا رمزاً من 6 أرقام إلى ' + email;
-      $('verifyCode').value = '';
-      $('verifyMsg').textContent = '';
-      $('verifyDialog').showModal();
-      await sendCode();
-    });
-  };
-
-  $('verifyGo').onclick = async function () {
-    if (!pending) return;
-    var button = this;
-    button.disabled = true;
-    var r = await post('signup/verify-code', { email: pending.email, code: $('verifyCode').value });
-    button.disabled = false;
-    $('verifyMsg').textContent = r.message;
-    if (r.ok) {
-      verifiedEmail = pending.email;
-      finish(true);
-    }
-  };
-  $('verifyResend').onclick = function () { if (pending) sendCode(); };
-  $('verifyCancel').onclick = function () { finish(false); };
-  $('verifyDialog').addEventListener('cancel', function () { finish(false); });
+var q=new URLSearchParams(location.search),free=false,t,seq=0;
+if(q.get('oauth_setup')!=='1')return;
+function check(){
+ var v=$('suName').value.trim(),n=++seq;free=false;clearTimeout(t);
+ if(!/^[a-zA-Z0-9_\u0600-\u06FF]{3,30}$/.test(v)||/^\d+$/.test(v)){$('suHint').textContent='من 3 إلى 30 حرفاً، دون رموز أو مسافات.';return}
+ $('suHint').textContent='جاري التحقق...';
+ t=setTimeout(async function(){
+  try{var d=await(await fetch('/api/check-availability?type=username&value='+encodeURIComponent(v))).json();
+  if(n!==seq)return;free=!!d.available&&d.valid!==false;$('suHint').textContent=free?'اسم المستخدم متاح':'اسم المستخدم مستعمل، اختر غيره.'}
+  catch(e){if(n===seq)$('suHint').textContent='تعذر التحقق من الاسم.'}
+ },400);
+}
+$('suName').value=(q.get('oauth_username')||'').replace(/[^a-zA-Z0-9_\u0600-\u06FF]/g,'').slice(0,30);
+$('suName').oninput=check;check();
+history.replaceState(null,'',location.pathname);
+$('setup').addEventListener('cancel',function(e){e.preventDefault()});
+$('setup').showModal();
+$('setupGo').onclick=async function(){
+ var p=$('suPass').value,m=$('suMsg');
+ if(!free)return m.textContent='اختر اسم مستخدم متاحاً.';
+ if(p.length<8)return m.textContent='كلمة المرور قصيرة.';
+ if(p!==$('suPass2').value)return m.textContent='كلمتا المرور غير متطابقتين.';
+ if(!$('suTerms').checked)return m.textContent='يجب الموافقة على الشروط.';
+ this.disabled=true;
+ var r=await api('oauth/complete',{username:$('suName').value.trim(),password:p,confirm_password:$('suPass2').value,accept_terms:true,accept_privacy:true});
+ if(r.ok){try{localStorage.setItem('loggedIn','true')}catch(e){}return location.replace('/dashboard')}
+ this.disabled=false;m.textContent=r.data.message||'تعذر إنشاء الحساب.';
+};
 })();
 </script>
 </body>

@@ -10,12 +10,12 @@
 <meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
 <meta name="color-scheme" content="light dark" />
 
-<link rel="icon" type="image/png" href="../Assets/logo.png" />
-<link rel="apple-touch-icon" href="../Assets/logo.png" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="apple-touch-icon" href="/assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
 <style>
 * {
@@ -1164,8 +1164,34 @@ html[data-theme="dark"] .toggle-password:hover {
     }
 }
 </style>
+<style>
+#sk{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:16px;padding:80px 24px;overflow:hidden}
+#sk i{display:block;width:min(100%,420px);height:50px;flex:none;border-radius:14px;background:linear-gradient(100deg,rgba(128,148,170,.16) 30%,rgba(128,148,170,.34) 50%,rgba(128,148,170,.16) 70%) 0/300% 100%;animation:sk 1.3s linear infinite}
+#sk i.c{width:88px;height:88px;border-radius:50%}#sk i.t{width:200px;height:22px}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#sk i{animation:none}}
+</style>
 </head>
 <body>
+<div id="sk" aria-hidden="true"><i class="c"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>(function(){function h(){var e=document.getElementById("sk");if(e)e.remove()}addEventListener("load",h);setTimeout(h,5000)})();</script>
+<script>
+window.guard=function(k){
+ var key='guard_'+k,d={n:0,until:0};
+ try{d=JSON.parse(localStorage.getItem(key))||d}catch(e){}
+ function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}}
+ return{locked:function(){return Date.now()<d.until},
+  fail:function(){d.n++;if(d.n>=5){d.n=0;d.until=Date.now()+9e5}save();return this.locked()?0:5-d.n},
+  lock:function(){d.until=Date.now()+9e5;save()},
+  ok:function(){d={n:0,until:0};save()}}
+};
+window.LOCKED='تم إيقاف المحاولات مؤقتاً لحماية حسابك. حاول لاحقاً.';
+window.api=async function(path,body){
+ try{var r=await fetch('/api/'+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ var d=await r.json().catch(function(){return{}});return{ok:r.ok&&d.success!==false,status:r.status,data:d}}
+ catch(e){return{ok:false,status:0,data:{}}}
+};
+</script>
 
 <div class="liquid-bg" aria-hidden="true">
     <div class="blob"></div>
@@ -1186,7 +1212,7 @@ html[data-theme="dark"] .toggle-password:hover {
 <div class="auth-container">
     <div class="logo">
         <div class="logo-img-wrap">
-            <img src="../Assets/logo.png" alt="Tico Code" />
+            <img src="/assets/logo.png" alt="Tico Code" />
         </div>
         <div class="logo-text">مرحباً بعودتك</div>
         <div class="logo-sub">Tico Code</div>
@@ -2149,6 +2175,8 @@ html[data-theme="dark"] .toggle-password:hover {
         if (!e.persisted) return;
 
         isOAuthRedirecting = false;
+        hideNotification();
+        if (!isBlocked && !isBlacklisted) { isSubmitting = false; disableForm(false); }
 
         document.querySelectorAll('.social-btn').forEach(function(b) {
             b.classList.remove('loading');
@@ -2242,61 +2270,64 @@ html[data-theme="dark"] .toggle-password:hover {
 </script>
 <style>
 .forgot-link{background:none;border:0;color:var(--primary);font:inherit;cursor:pointer;margin-inline-start:auto}
-#resetDialog{width:min(92vw,380px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:22px;background:var(--bg);color:var(--text-dark);font-family:inherit}
-#resetDialog::backdrop{background:rgba(0,0,0,.55)}
-#resetDialog input,#resetDialog button{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:var(--radius-sm);font:inherit}
-#resetDialog input{border:1px solid var(--text-muted);background:transparent;color:inherit}
-#resetDialog button{border:0;cursor:pointer;background:var(--gradient-main);color:#fff}
-#resetDialog #resetClose{background:transparent;color:var(--text-muted)}
-#resetStep2[hidden]{display:none}
+#resetDialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:20px;background:var(--bg);color:var(--text-dark);font-family:inherit;overflow:auto}
+.r-bar{display:flex;justify-content:space-between}
+.r-bar button{background:transparent;border:1px solid var(--glass-border);border-radius:999px;padding:10px 16px;color:inherit;font:inherit;cursor:pointer}
+.r-box{max-width:420px;margin:7vh auto 0;text-align:center}
+.r-box img{width:84px;height:84px;object-fit:contain}
+.r-box h2{margin:14px 0 6px}.r-box p{color:var(--text-muted);line-height:1.8}
+.r-box input,#resetGo,#resetAgain{width:100%;box-sizing:border-box;margin-top:12px;padding:15px;border-radius:var(--radius-sm);font:inherit}
+.r-box input{border:1.5px solid var(--glass-border);background:transparent;color:inherit;text-align:center}
+.r-box input:focus{border-color:var(--primary);outline:2px solid var(--primary)}
+#resetGo{border:0;background:var(--gradient-main);color:#fff;font-weight:800;cursor:pointer}
+#resetAgain{border:0;background:none;color:var(--primary);cursor:pointer}
+#resetStep2[hidden],#resetAgain[hidden]{display:none}
 </style>
-<dialog id="resetDialog">
-  <h3>استعادة كلمة المرور</h3>
-  <input id="resetEmail" type="email" placeholder="بريدك الإلكتروني" autocomplete="email">
-  <div id="resetStep2" hidden>
-    <input id="resetCode" inputmode="numeric" maxlength="6" placeholder="رمز التحقق (6 أرقام)" autocomplete="one-time-code">
-    <input id="resetPass" type="password" placeholder="كلمة المرور الجديدة" autocomplete="new-password">
-  </div>
-  <p id="resetMsg" role="status"></p>
-  <button type="button" id="resetGo">إرسال الرمز</button>
-  <button type="button" id="resetClose">إغلاق</button>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+<div class="r-bar"><button type="button" id="resetClose">→ العودة لتسجيل الدخول</button><button type="button" id="resetTheme">تبديل المظهر</button></div>
+<div class="r-box">
+<img src="/assets/logo.png" alt="Tico Code">
+<h2 id="resetTitle">استعادة كلمة المرور</h2>
+<p>أدخل بريدك الإلكتروني وسنرسل إليك رمز تحقق من 6 أرقام.</p>
+<input id="resetEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<div id="resetStep2" hidden>
+<input id="resetCode" inputmode="numeric" maxlength="6" placeholder="رمز التحقق" autocomplete="one-time-code">
+<input id="resetPass" type="password" minlength="8" placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)" autocomplete="new-password">
+</div>
+<p id="resetMsg" role="status"></p>
+<button type="button" id="resetGo">إرسال الرمز</button>
+<button type="button" id="resetAgain" hidden>إعادة إرسال الرمز</button>
+</div>
 </dialog>
 <script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var step = 1;
-  $('forgotBtn').onclick = function () {
-    step = 1;
-    $('resetStep2').hidden = true;
-    $('resetGo').textContent = 'إرسال الرمز';
-    $('resetMsg').textContent = '';
-    $('resetEmail').value = $('login-email').value;
-    $('resetDialog').showModal();
-  };
-  $('resetClose').onclick = function () { $('resetDialog').close(); };
-  $('resetGo').onclick = async function () {
-    var button = this;
-    button.disabled = true;
-    try {
-      var res = await fetch('/api/password/' + (step === 1 ? 'forgot' : 'reset'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: $('resetEmail').value, code: $('resetCode').value, password: $('resetPass').value })
-      });
-      var data = await res.json();
-      $('resetMsg').textContent = data.message || data.error || 'حدث خطأ';
-      if (res.ok && step === 1) {
-        step = 2;
-        $('resetStep2').hidden = false;
-        button.textContent = 'تغيير كلمة المرور';
-      } else if (res.ok) {
-        setTimeout(function () { $('resetDialog').close(); }, 1500);
-      }
-    } catch (e) {
-      $('resetMsg').textContent = 'تعذر الاتصال بالخادم';
-    }
-    button.disabled = false;
-  };
+(function(){
+var $=function(i){return document.getElementById(i)},step=1,g=guard('reset'),sent=0;
+function msg(t){$('resetMsg').textContent=t}
+function setStep(n){step=n;$('resetStep2').hidden=$('resetAgain').hidden=n===1;$('resetEmail').readOnly=n===2;$('resetGo').textContent=n===1?'إرسال الرمز':'تغيير كلمة المرور'}
+$('forgotBtn').onclick=function(){setStep(1);msg('');$('resetCode').value=$('resetPass').value='';$('resetEmail').value=$('login-email').value;$('resetDialog').showModal()};
+$('resetClose').onclick=function(){$('resetDialog').close()};
+$('resetTheme').onclick=function(){$('themeToggle').click()};
+async function send(){
+ if(g.locked())return msg(LOCKED);
+ if(!$('resetEmail').checkValidity()||!$('resetEmail').value)return msg('أدخل بريداً إلكترونياً صحيحاً.');
+ if(Date.now()-sent<60000)return msg('انتظر قليلاً قبل طلب رمز جديد.');
+ var r=await api('password/forgot',{email:$('resetEmail').value.trim()});
+ if(r.status===429){g.lock();return msg(LOCKED)}
+ if(!r.ok)return msg('تعذر إرسال الرمز. حاول مجدداً.');
+ sent=Date.now();setStep(2);msg('إذا كان البريد مسجلاً فستصلك رسالة بالرمز.');
+}
+async function change(){
+ if(g.locked())return msg(LOCKED);
+ if(!/^\d{6}$/.test($('resetCode').value)||$('resetPass').value.length<8)return msg('أدخل الرمز وكلمة مرور من 8 أحرف على الأقل.');
+ var r=await api('password/reset',{email:$('resetEmail').value.trim(),code:$('resetCode').value,password:$('resetPass').value});
+ if(r.ok){g.ok();msg('تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.');return setTimeout(function(){$('resetDialog').close()},1800)}
+ if(r.status===429){g.lock();return msg(LOCKED)}
+ if(r.status===0||r.status>=500)return msg('تعذر الاتصال بالخادم.');
+ var left=g.fail();msg(left?'الرمز غير صحيح. المحاولات المتبقية: '+left:LOCKED);
+}
+async function run(f){$('resetGo').disabled=$('resetAgain').disabled=true;await f();$('resetGo').disabled=$('resetAgain').disabled=false}
+$('resetGo').onclick=function(){run(step===1?send:change)};
+$('resetAgain').onclick=function(){run(send)};
 })();
 </script>
 </body>
