@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
 <meta charset="UTF-8" />
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-<title>المحرر | تيكو كود</title>
+<title>المحرر | تيكو كود | Tico Code</title>
 <meta name="description" content="محرر أكواد تيكو كود، اكتب HTML و CSS و JavaScript مع معاينة حية وحفظ تلقائي." />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)" />
@@ -283,7 +283,7 @@
           <a href="/contact" target="_blank" rel="noopener" class="platform-link-btn"><i data-lucide="mail"></i><span>تواصل معنا</span></a>
         </div>
       </div>
-      <button class="btn btn-primary" id="settingsSaveBtn" style="width:100%;margin-top:6px;"><i data-lucide="save"></i><span>حفظ الإعدادات</span></button>
+      <button class="btn btn-primary" id="settingsSaveBtn" style="width:100%;margin-top:4px;"><i data-lucide="save"></i><span>حفظ الإعدادات</span></button>
     </div>
   </div>
 </div>
@@ -335,7 +335,7 @@
             <div class="feature-head">
               <span class="feature-icon"><i data-lucide="wifi-off"></i></span>
               <div class="feature-text"><strong>تشغيل بدون إنترنت <span class="premium-tag"><i data-lucide="crown"></i> Pro / Business</span></strong>
-                <small>عند تفعيله: تُحفظ ملفات مشروعك داخل التطبيق فيفتح ويعمل بدون إنترنت. إذا تركته معطلاً: يحتاج التطبيق إلى الإنترنت ليفتح، ومن يفتحه دون اتصال تظهر له نافذة تخبره أن الإنترنت غير متوفر.</small></div>
+                <small>يعمل التطبيق على كل الأجهزة بدون اتصال. إذا تركته معطلاً فسيحتاج التطبيق إلى الإنترنت لفتحه، وإذا فتحه المستخدم بدون إنترنت تظهر له نافذة تخبره أن الإنترنت غير متوفر.</small></div>
               <label class="toggle-switch"><input type="checkbox" id="featOffline" /><span class="toggle-slider"></span></label>
             </div>
             <div class="feature-lock" id="featOfflineLock"><i data-lucide="lock"></i><span>هذه الميزة للخطط المدفوعة فقط.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
@@ -344,7 +344,7 @@
             <div class="feature-head">
               <span class="feature-icon"><i data-lucide="droplets"></i></span>
               <div class="feature-text"><strong>علامة Tico Code المائية <span class="premium-tag"><i data-lucide="crown"></i> إزالتها لـ Pro / Business</span></strong>
-                <small>عند تفعيله: تظهر علامة Tico Code صغيرة في زاوية تطبيقك. إذا عطلته (Pro أو Business): يظهر تطبيقك بدون أي علامة.</small></div>
+                <small>التطبيقات المبنية بالخطة المجانية تحمل علامة صغيرة في زاوية الشاشة. لا تُزال إلا في الخطط المدفوعة.</small></div>
               <label class="toggle-switch"><input type="checkbox" id="featWatermark" checked /><span class="toggle-slider"></span></label>
             </div>
             <div class="feature-lock" id="featWatermarkLock"><i data-lucide="lock"></i><span>العلامة المائية إجبارية في الخطة المجانية.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
@@ -485,7 +485,7 @@
   <div class="modal-container" style="max-width:500px;">
     <div class="modal-header"><h3><i data-lucide="save"></i> ماذا تريد أن تحفظ؟</h3><button class="modal-close" id="saveModeClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
     <div class="modal-body">
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:6px;font-weight:600;">حدد نمط الحفظ المفضل لديك:</p>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:4px;font-weight:600;">حدد نمط الحفظ المفضل لديك:</p>
       <div class="save-mode-options">
         <label class="save-mode-option" id="saveModeOptionAll"><input type="radio" name="saveModeChoice" value="all" /><span class="option-icon"><i data-lucide="layers"></i></span><div><strong>حفظ الكل</strong><p>حفظ جميع الملفات التي بها تعديلات غير محفوظة</p></div></label>
         <label class="save-mode-option selected" id="saveModeOptionCurrent"><input type="radio" name="saveModeChoice" value="current" checked /><span class="option-icon"><i data-lucide="file-code-2"></i></span><div><strong>حفظ الملف المفتوح فقط</strong><p>حفظ الملف الحالي فقط دون باقي الملفات</p></div></label>
@@ -501,7 +501,7 @@
     <div class="modal-header"><h3><i data-lucide="search"></i> بحث في الكود</h3><button class="modal-close" id="searchModalClose" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
     <div class="modal-body">
       <div class="form-group"><label for="searchModalInput"><i data-lucide="text-cursor-input"></i> كلمة البحث</label><input type="text" id="searchModalInput" placeholder="اكتب الكلمة أو الجملة..." autocomplete="off" /></div>
-      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 6px;"><input type="checkbox" id="searchCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
+      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 4px;"><input type="checkbox" id="searchCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
       <div class="search-status-box" id="searchStatusBox"><span class="search-status-icon spinner" id="searchStatusIcon"><i data-lucide="loader-2"></i></span><div class="search-status-text"><span class="search-status-title" id="searchStatusTitle">جاري البحث...</span><span class="search-status-sub" id="searchStatusSub">يرجى الانتظار قليلاً</span></div><span class="search-count-badge" id="searchCountBadge" style="display:none;">0</span></div>
       <div class="confirm-actions"><button class="btn btn-accent" id="searchModalDoBtn"><i data-lucide="search"></i> بحث</button></div>
     </div>
@@ -514,7 +514,7 @@
     <div class="modal-body">
       <div class="form-group"><label for="replaceModalFind"><i data-lucide="search"></i> الكلمة المطلوب استبدالها</label><input type="text" id="replaceModalFind" placeholder="ابحث عن..." autocomplete="off" /></div>
       <div class="form-group"><label for="replaceModalWith"><i data-lucide="replace-all"></i> استبدل بـ</label><input type="text" id="replaceModalWith" placeholder="النص البديل..." autocomplete="off" /></div>
-      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 6px;"><input type="checkbox" id="replaceCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
+      <label class="remember-choice" style="justify-content:flex-start;margin:4px 0 4px;"><input type="checkbox" id="replaceCaseSensitive" /><span>حساس لحالة الأحرف</span></label>
       <div class="search-status-box" id="replaceStatusBox"><span class="search-status-icon spinner" id="replaceStatusIcon"><i data-lucide="loader-2"></i></span><div class="search-status-text"><span class="search-status-title" id="replaceStatusTitle">جاري التحقق...</span><span class="search-status-sub" id="replaceStatusSub">يرجى الانتظار قليلاً</span></div><span class="search-count-badge" id="replaceCountBadge" style="display:none;">0</span></div>
       <div class="confirm-actions"><button class="btn btn-primary" id="replaceModalAllBtn"><i data-lucide="replace-all"></i> استبدال الكل</button><button class="btn btn-accent" id="replaceModalOneBtn"><i data-lucide="replace"></i> استبدال</button></div>
     </div>
