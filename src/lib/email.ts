@@ -138,24 +138,25 @@ function warnBox(text: string): string {
   return `<p style="margin:18px 0 0;padding:12px 14px;background:#fff6e0;border:1px solid #f3d27a;border-radius:10px;color:#6b4e00;font-size:13.5px;">${text}</p>`;
 }
 
-export type OtpPurpose = 'password_reset' | 'email_new';
+export type OtpPurpose = 'password_reset' | 'email_new' | 'signup';
 
 export function buildOtpEmail(purpose: OtpPurpose, code: string, username: string): { subject: string; html: string; text: string } {
-  const what = purpose === 'password_reset' ? 'استعادة كلمة المرور' : 'تأكيد بريدك الإلكتروني الجديد';
+  const what = purpose === 'password_reset' ? 'استعادة كلمة المرور' : purpose === 'signup' ? 'تأكيد بريدك الإلكتروني' : 'تأكيد بريدك الإلكتروني الجديد';
   const subject = `رمز التحقق: ${code}`;
   const intro =
     purpose === 'password_reset'
       ? `مرحباً ${esc(username)}، طلبتَ تغيير كلمة مرور حسابك. استخدم الرمز التالي للمتابعة:`
+      : purpose === 'signup'
+      ? `مرحباً ${esc(username)}، استخدم الرمز التالي لتأكيد بريدك وإكمال إنشاء حسابك:`
       : `مرحباً ${esc(username)}، طلبتَ تغيير البريد الإلكتروني لحسابك إلى هذا العنوان. استخدم الرمز التالي لتأكيد أنه بريدك:`;
   const html = layout(what, `
     <p style="margin:0 0 16px;">${intro}</p>
     <p style="margin:0 0 16px;text-align:center;">
       <span style="display:inline-block;padding:14px 26px;background:#eef4fb;border:2px dashed #00a8cc;border-radius:12px;font-size:32px;letter-spacing:10px;font-weight:bold;color:#0b3b5c;direction:ltr;">${esc(code)}</span>
     </p>
-    <p style="margin:0;">الرمز صالح لمدة <b>10 دقائق</b>، ويمكنك إدخاله 5 مرات كحد أقصى.</p>
     ${warnBox('لا تشارك هذا الرمز مع أي شخص، حتى لو قال إنه من فريق تيكو كود. إذا لم تطلب هذا الرمز فتجاهل الرسالة.')}
   `);
-  const text = `${what}\n\nرمز التحقق: ${code}\nصالح لمدة 10 دقائق، ويمكنك إدخاله 5 مرات كحد أقصى.\nلا تشارك هذا الرمز مع أحد. إذا لم تطلبه فتجاهل الرسالة.\n\nللمساعدة: ${EMAIL_SUPPORT}`;
+  const text = `${what}\n\nرمز التحقق: ${code}\nلا تشارك هذا الرمز مع أحد. إذا لم تطلبه فتجاهل الرسالة.\n\nللمساعدة: ${EMAIL_SUPPORT}`;
   return { subject, html, text };
 }
 
