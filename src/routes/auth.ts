@@ -181,7 +181,7 @@ async function grantStartingGold(env: Env, userId: number): Promise<void> {
   }
 }
 
-export { grantStartingGold, STARTING_GOLD };
+export { grantStartingGold, STARTING_GOLD, checkSignupRateLimit, recordSignupAttempt };
 
 auth.post('/signup', async (c) => {
   let body: any;

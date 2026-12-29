@@ -3,14 +3,16 @@
  * OAuth 2.0 — Google, Facebook, GitHub
  */
 import { Hono } from 'hono';
+import { getCookie } from 'hono/cookie';
 import type { Env } from '../types';
 import { hashPassword } from '../lib/password';
 import { signJWT } from '../lib/jwt';
-import { setCookie } from '../lib/cookies';
+import { setCookie, clearCookie } from '../lib/cookies';
 import { SESSION_COOKIE, type AuthUser } from '../middleware/auth';
 import { getClientIP, getUserAgent, generateSessionId, nowISO } from '../lib/helpers';
-import { isValidEmail, isValidUsername } from '../lib/validators';
-import { grantStartingGold, STARTING_GOLD } from './auth';
+import { isValidEmail, isValidUsername, isValidPassword } from '../lib/validators';
+import { success, fail } from '../lib/errors';
+import { grantStartingGold, checkSignupRateLimit, recordSignupAttempt } from './auth';
 
 type OAuthContext = { Bindings: Env; Variables: { user: AuthUser | null } };
 
@@ -19,6 +21,8 @@ const oauth = new Hono<OAuthContext>();
 const SUPPORTED_PROVIDERS = ['google', 'facebook', 'github'];
 const STATE_TTL_SECONDS = 600;
 const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
+const PENDING_COOKIE = 'oauth_pending';
+const PENDING_TTL_SECONDS = 900;
 
 /* ============================================================
    Helpers
@@ -188,7 +192,8 @@ async function findOrCreateOAuthUser(
   provider: string,
   profile: OAuthProfile
 ): Promise<
-  | { success: true; userId: number; username: string; email: string; isNew: boolean }
+  | { success: true; userId: number; username: string; email: string; isNew: false }
+  | { success: true; isNew: true; suggested: string }
   | { success: false; error: string }
 > {
   const db = env.DB;
@@ -213,6 +218,7 @@ async function findOrCreateOAuthUser(
     }
   } catch (e: any) {
     console.error('oauth find by provider:', e);
+    return { success: false, error: 'provider_error' };
   }
 
   // 2. Check by email
@@ -223,19 +229,16 @@ async function findOrCreateOAuthUser(
       .first<any>();
 
     if (byEmail) {
-      const existingProvider = byEmail.oauth_provider;
-      if (existingProvider && existingProvider !== '' && existingProvider !== provider) {
-        return { success: false, error: 'email_already_exists' };
-      }
-
-      try {
-        await db
-          .prepare('UPDATE users SET oauth_provider = ?, oauth_id = ?, updated_at = ? WHERE id = ?')
-          .bind(provider, profile.oauthId, nowISO(), byEmail.id)
-          .run();
-      } catch (e: any) {
-        console.error('oauth link:', e);
-        return { success: false, error: 'user_creation_failed' };
+      // البريد نفسه (موثّق من المزوّد) يعني أنه نفس الحساب؛ لا نستبدل ربطاً سابقاً بمزوّد آخر
+      if (!byEmail.oauth_provider) {
+        try {
+          await db
+            .prepare('UPDATE users SET oauth_provider = ?, oauth_id = ?, updated_at = ? WHERE id = ?')
+            .bind(provider, profile.oauthId, nowISO(), byEmail.id)
+            .run();
+        } catch (e: any) {
+          console.error('oauth link:', e);
+        }
       }
 
       return {
@@ -248,22 +251,28 @@ async function findOrCreateOAuthUser(
     }
   } catch (e: any) {
     console.error('oauth find by email:', e);
+    return { success: false, error: 'provider_error' };
   }
 
-  // 3. Create new user
-  const suggested = profile.username || profile.name || profile.email;
-  let username: string;
+  // 3. حساب جديد: لا يُنشأ هنا، بل بعد نافذة "إعداد الحساب"
   try {
-    username = await generateUniqueUsername(db, suggested);
+    const suggested = await generateUniqueUsername(db, profile.username || profile.name || profile.email);
+    return { success: true, isNew: true, suggested };
   } catch (e: any) {
     console.error('generate unique username:', e);
     return { success: false, error: 'user_creation_failed' };
   }
+}
 
-  const randomPassword = await hashPassword(
-    crypto.randomUUID() + '-' + crypto.randomUUID(),
-    env.PASSWORD_PEPPER || ''
-  );
+interface PendingOAuth {
+  provider: string;
+  oauthId: string;
+  email: string;
+}
+
+async function createOAuthUser(env: Env, pending: PendingOAuth, username: string, password: string): Promise<number | null> {
+  const db = env.DB;
+  const passwordHash = await hashPassword(password, env.PASSWORD_PEPPER || '');
 
   let userId: number;
   try {
@@ -273,14 +282,14 @@ async function findOrCreateOAuthUser(
          (username, email, password_hash, is_admin, oauth_provider, oauth_id, created_at, updated_at)
          VALUES (?, ?, ?, 0, ?, ?, ?, ?)`
       )
-      .bind(username, profile.email, randomPassword, provider, profile.oauthId, nowISO(), nowISO())
+      .bind(username, pending.email, passwordHash, pending.provider, pending.oauthId, nowISO(), nowISO())
       .run();
 
     userId = result.meta.last_row_id as number;
     if (!userId) throw new Error('No last_row_id');
   } catch (e: any) {
     console.error('oauth create user:', e);
-    return { success: false, error: 'user_creation_failed' };
+    return null;
   }
 
   // ✅ Grant starting gold (15) + log — replaces old "gold=0"
@@ -322,7 +331,7 @@ async function findOrCreateOAuthUser(
     console.error('oauth preferences:', e);
   }
 
-  return { success: true, userId, username, email: profile.email, isNew: true };
+  return userId;
 }
 
 async function finalizeLogin(c: any, userId: number, username: string, email: string): Promise<void> {
@@ -515,9 +524,6 @@ async function fetchGitHubProfile(accessToken: string): Promise<OAuthProfile | n
       }
     } catch {}
 
-    if (!email && user.email) {
-      email = String(user.email);
-    }
     if (!email) return null;
     if (!isValidEmail(email)) return null;
 
@@ -660,6 +666,21 @@ oauth.get('/:provider/callback', async (c) => {
     return redirectWithError(returnPath, result.error, provider);
   }
 
+  if (result.isNew) {
+    const token = generateState();
+    const pending: PendingOAuth = { provider, oauthId: profile.oauthId, email: profile.email };
+    await c.env.KV.put(`oauth:pending:${token}`, JSON.stringify(pending), { expirationTtl: PENDING_TTL_SECONDS });
+    setCookie(c, PENDING_COOKIE, token, {
+      maxAge: PENDING_TTL_SECONDS,
+      path: '/',
+      secure: true,
+      httpOnly: true,
+      sameSite: 'Lax',
+    });
+    const q = new URLSearchParams({ oauth_setup: '1', oauth_username: result.suggested });
+    return c.redirect(`/signup?${q.toString()}`);
+  }
+
   await finalizeLogin(c, result.userId, result.username, result.email);
 
   try {
@@ -669,7 +690,7 @@ oauth.get('/:provider/callback', async (c) => {
       .bind(
         result.userId,
         'oauth_login',
-        JSON.stringify({ provider, is_new: result.isNew }),
+        JSON.stringify({ provider, is_new: false }),
         getClientIP(c),
         getUserAgent(c),
         nowISO()
@@ -678,6 +699,46 @@ oauth.get('/:provider/callback', async (c) => {
   } catch {}
 
   return redirectToSuccess();
+});
+
+/* ============================================================
+   POST /api/oauth/complete — إنهاء إعداد الحساب
+   ============================================================ */
+oauth.post('/complete', async (c) => {
+  const body: any = await c.req.json().catch(() => ({}));
+  const username = String(body.username || '').trim();
+  const password = String(body.password || '');
+
+  const token = getCookie(c, PENDING_COOKIE);
+  const pending = token ? await c.env.KV.get<PendingOAuth>(`oauth:pending:${token}`, 'json') : null;
+  if (!pending) return fail(c, 'انتهت جلسة الإعداد، أعد التسجيل عبر مزوّد الخدمة', 400, { code: 'setup_expired' });
+
+  if (!isValidUsername(username)) return fail(c, 'اسم المستخدم غير صالح', 400, { code: 'invalid_username' });
+  const rule = isValidPassword(password);
+  if (!rule.valid) return fail(c, rule.message || 'كلمة المرور ضعيفة', 400, { code: 'invalid_password' });
+  if (password !== String(body.confirm_password || '')) return fail(c, 'كلمتا المرور غير متطابقتين', 400, { code: 'password_mismatch' });
+  if (!body.accept_terms || !body.accept_privacy) return fail(c, 'يجب الموافقة على الشروط', 400, { code: 'terms_required' });
+
+  const ip = getClientIP(c);
+  if (!(await checkSignupRateLimit(c.env, ip)).allowed) {
+    return fail(c, 'تجاوزت الحد الأقصى لإنشاء الحسابات خلال 24 ساعة', 429, { code: 'signup_rate_limited' });
+  }
+
+  const emailTaken = await c.env.DB.prepare('SELECT id FROM users WHERE email = ? LIMIT 1').bind(pending.email).first();
+  if (emailTaken) return fail(c, 'البريد مسجل بالفعل، سجّل الدخول', 409, { code: 'email_taken' });
+  const nameTaken =
+    (await c.env.DB.prepare('SELECT id FROM users WHERE username = ? LIMIT 1').bind(username).first()) ||
+    (await c.env.DB.prepare('SELECT id FROM projects WHERE owner = ? LIMIT 1').bind(username).first());
+  if (nameTaken) return fail(c, 'اسم المستخدم مستخدم بالفعل', 409, { code: 'username_taken' });
+
+  const userId = await createOAuthUser(c.env, pending, username, password);
+  if (!userId) return fail(c, 'تعذر إنشاء الحساب', 500, { code: 'server_error' });
+
+  await c.env.KV.delete(`oauth:pending:${token}`);
+  clearCookie(c, PENDING_COOKIE, { path: '/' });
+  await recordSignupAttempt(c.env, ip, pending.email);
+  await finalizeLogin(c, userId, username, pending.email);
+  return success(c, { message: 'تم إعداد الحساب' });
 });
 
 /* ============================================================

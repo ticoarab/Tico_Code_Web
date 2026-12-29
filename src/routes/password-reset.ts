@@ -51,9 +51,17 @@ router.post('/password/reset', async (c) => {
   if (!rule.valid) return fail(c, rule.message || 'كلمة المرور ضعيفة', 400);
   if (await limited(c, 'verify', 20)) return fail(c, 'محاولات كثيرة، حاول لاحقاً', 429);
 
+  const failKey = `pwreset:fail:${email}`;
+  const failures = parseInt((await c.env.KV.get(failKey)) || '0', 10);
+  if (failures >= 5) return fail(c, 'تم إيقاف المحاولات مؤقتاً لحماية حسابك، حاول لاحقاً', 429);
+
   const user = await findUser(c.env, email);
   const check = user ? await verifyOtp(c.env, user.id, PURPOSE, String(body.code || ''), null) : null;
-  if (!user || !check || !check.ok) return fail(c, 'الرمز غير صحيح أو منتهي الصلاحية', 400);
+  if (!user || !check || !check.ok) {
+    await c.env.KV.put(failKey, String(failures + 1), { expirationTtl: 900 });
+    return fail(c, 'الرمز غير صحيح أو منتهي الصلاحية', 400);
+  }
+  await c.env.KV.delete(failKey);
 
   const hash = await hashPassword(password, c.env.PASSWORD_PEPPER || '');
   await c.env.DB.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?')
