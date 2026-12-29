@@ -175,19 +175,20 @@
   .save-mode-option:hover,.export-option:hover,.icon-picker:hover,.platform-link-btn:hover{}
 }
 /* هوية تيكو كود */
-:root{--font:'IBM Plex Sans Arabic',sans-serif}
-html[data-theme="dark"]{--bg:#0F172A;--panel-bg:#16213a;--panel-bg-soft:#1c2944;--panel-border:#33415c;--text-dark:#fff;--text-muted:#cbd5e1}
-h1,h2,h3,h4,.project-name,.sidebar-header{font-family:'Alexandria',sans-serif;letter-spacing:0}
-.header-btn.primary,.header-btn.primary:hover:not(:disabled),.btn-primary,.btn-primary:hover:not(:disabled),.btn-accent,.btn-accent:hover:not(:disabled){background:#02325B;color:#fff;box-shadow:none}
-html[data-theme="dark"] .header-btn.primary,html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-primary:hover:not(:disabled),html[data-theme="dark"] .btn-accent{background:#12C3FE;color:#02325B}
-.modal-header h3 [data-lucide]{display:none}
-.premium-tag{background:none;padding:0;color:var(--text-muted)}
-@media(max-width:900px){.button-row,.build-actions{flex-direction:column!important}.button-row .btn,.build-actions .btn{width:100%}}
-.plan-note{padding:8px 12px;margin-bottom:12px;border:1px solid var(--panel-border);border-radius:8px;font-size:.85rem}
-.plan-note table{width:100%;border-collapse:collapse}.plan-note td{padding:4px 0}
-#upgradeDialog{margin:auto;width:min(92vw,420px);padding:24px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel-bg);color:var(--text-dark);font-family:var(--font)}
-#upgradeDialog::backdrop{background:rgba(0,0,0,.6)}#upgradeDialog ul{margin:12px 20px}#upgradeDialog .btn{display:block;width:100%;margin-top:8px;padding:12px;border-radius:8px;text-align:center;text-decoration:none}
+:root{--code-bg:#0f1b2e;--code-bg-2:#16253d;--cm-bg:#0f1b2e;--cm-gutter-bg:#13213a}
+html[data-theme="light"]{--bg:#f7f9fb;--text-dark:#0F172A;--panel-border:#dbe1e8}
+html[data-theme="dark"]{--bg:#0F172A;--panel-bg:#16213a;--panel-bg-soft:#1c2944;--panel-border:#33415c;--text-dark:#fff;--text-muted:#cbd5e1;--primary:#12C3FE}
+html[data-theme="dark"] .header-btn.primary,html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .file-list li.active .file-icon{color:#02325B}
+h1,h2,h3,h4,.project-name{font-family:'Alexandria',sans-serif;letter-spacing:0}
+.file-list li.active{border-right-color:transparent}
+.file-list li.active::after{content:"";width:8px;height:8px;border-radius:50%;background:#27CF6F}
+/* المعاينة: الإطار يملأ الحاوية دائماً */
+@media (max-width:900px){.editor-main.preview-mode .preview-frame-wrapper{position:relative}.editor-main.preview-mode #previewFrame{position:absolute;inset:0}
+.apk-nav,.folder-step .button-row,.build-actions{display:flex;flex-direction:column!important}.apk-nav .btn,.folder-step .button-row .btn,.build-actions .btn{flex:none!important;width:100%}}
+.feature-card.locked{cursor:pointer}.feature-card.locked .toggle-switch input{pointer-events:none}
+.feature-effect{margin-top:8px;font-size:.8rem;line-height:1.8;color:var(--text-muted)}
 /* Skeleton */
-html:not(.ready) body::before{content:"";position:fixed;inset:0;z-index:99999;background:var(--bg);animation:skOut 0s 10s forwards}
-html:not(.ready) body::after{content:"";position:fixed;top:12px;right:3%;width:94%;height:44px;z-index:99999;border-radius:8px;background:var(--panel-border);box-shadow:0 60px 0 var(--panel-border),0 116px 0 var(--panel-border),0 172px 0 var(--panel-border),0 228px 0 var(--panel-border),0 284px 0 var(--panel-border);animation:sk 1s infinite alternate,skOut 0s 10s forwards}
-@keyframes sk{to{opacity:.4}}@keyframes skOut{to{visibility:hidden}}
+html:not(.ready) body::before,html:not(.ready) body::after{content:"";position:fixed;z-index:9999;animation:skOut 0s 8s forwards}
+html:not(.ready) body::after{inset:0;background:var(--bg);z-index:9998}
+html:not(.ready) body::before{top:12px;right:4%;width:92%;height:44px;border-radius:12px;background:var(--panel-border);box-shadow:0 60px 0 var(--panel-border),0 120px 0 var(--panel-border),0 180px 0 var(--panel-border),0 240px 0 var(--panel-border),0 300px 0 var(--panel-border),0 360px 0 var(--panel-border);animation:skPulse 1s ease-in-out infinite alternate,skOut 0s 8s forwards}
+@keyframes skPulse{to{opacity:.45}}@keyframes skOut{to{visibility:hidden}}

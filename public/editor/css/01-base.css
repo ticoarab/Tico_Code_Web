@@ -1,12 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
 /* ============================================================
    01-base.css، Variables, Reset, Typography, Buttons, Utilities
    ============================================================ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --primary:#02325B;--primary-dark:#02325B;--primary-soft:rgba(11,59,92,0.08);
-  --secondary:#12C3FE;--secondary-dark:#0082a0;--secondary-soft:rgba(0,168,204,0.12);
-  --accent:#27CF6F;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.12);
+  --primary:#02325B;--primary-dark:#02325B;--primary-soft:rgba(2,50,91,0.08);
+  --secondary:#12C3FE;--secondary-dark:#0369a1;--secondary-soft:rgba(18,195,254,0.12);
+  --accent:#12C3FE;--accent-dark:#0369a1;--accent-soft:rgba(18,195,254,0.12);
   --warning:#ffb703;--warning-dark:#d69400;--warning-soft:rgba(255,183,3,0.14);
   --danger:#e74c3c;--danger-dark:#c0392b;--danger-soft:rgba(231,76,60,0.10);
 
@@ -17,7 +18,7 @@
   --code-text:#e0e0e0;--code-muted:#9098a8;
 
   --radius:16px;--radius-lg:20px;--radius-sm:10px;--radius-pill:999px;
-  --font:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font:'IBM Plex Sans Arabic',sans-serif;
   --mono:'JetBrains Mono','Fira Code','Courier New',Consolas,monospace;
   --transition:0.22s ease;--transition-fast:0.12s ease;
   --header-height:64px;--toolbar-height:58px;--sidebar-width:230px;--bottom-nav-height:68px;
@@ -26,13 +27,13 @@
   --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
 
   --cm-bg:#1e1e2e;--cm-fg:#e0e0e0;--cm-gutter-bg:#23233a;--cm-gutter-fg:#8a8aa0;
-  --cm-selection:#3a3a5a;--cm-active-line:rgba(255,255,255,0.04);--cm-cursor:#12C3FE;
+  --cm-selection:#3a3a5a;--cm-active-line:rgba(255,255,255,0.04);--cm-cursor:#7cc4f0;
 }
 
 html[data-theme="dark"]{
-  --primary:#12C3FE;--primary-dark:#0a1628;--primary-soft:rgba(124,196,240,0.10);
-  --secondary:#12C3FE;--secondary-dark:#12C3FE;--secondary-soft:rgba(77,212,240,0.14);
-  --accent:#27CF6F;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.14);
+  --primary:#7cc4f0;--primary-dark:#0a1628;--primary-soft:rgba(124,196,240,0.10);
+  --secondary:#4dd4f0;--secondary-dark:#12C3FE;--secondary-soft:rgba(77,212,240,0.14);
+  --accent:#12C3FE;--accent-dark:#0369a1;--accent-soft:rgba(18,195,254,0.14);
   --warning:#ffb703;--danger:#e74c3c;--danger-soft:rgba(231,76,60,0.14);
 
   --bg:#0a1628;--text-dark:#eaf2fb;--text-muted:#9ab0c8;--text-soft:#7a90a8;
@@ -40,7 +41,7 @@ html[data-theme="dark"]{
 
   --code-bg:#14182a;--code-bg-2:#1c2138;--code-border:#2a3148;
   --cm-bg:#14182a;--cm-fg:#e0e0e0;--cm-gutter-bg:#1a1f33;--cm-gutter-fg:#7a90a8;
-  --cm-selection:#2a3a5a;--cm-active-line:rgba(124,196,240,0.05);--cm-cursor:#12C3FE;
+  --cm-selection:#2a3a5a;--cm-active-line:rgba(124,196,240,0.05);--cm-cursor:#4dd4f0;
 }
 
 html{
