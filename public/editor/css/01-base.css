@@ -1,12 +1,12 @@
 /* ============================================================
-   01-base.css — Variables, Reset, Typography, Buttons, Utilities
+   01-base.css، Variables, Reset, Typography, Buttons, Utilities
    ============================================================ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --primary:#0b3b5c;--primary-dark:#082b44;--primary-soft:rgba(11,59,92,0.08);
-  --secondary:#00a8cc;--secondary-dark:#0082a0;--secondary-soft:rgba(0,168,204,0.12);
-  --accent:#1ed760;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.12);
+  --primary:#02325B;--primary-dark:#02325B;--primary-soft:rgba(11,59,92,0.08);
+  --secondary:#12C3FE;--secondary-dark:#0082a0;--secondary-soft:rgba(0,168,204,0.12);
+  --accent:#27CF6F;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.12);
   --warning:#ffb703;--warning-dark:#d69400;--warning-soft:rgba(255,183,3,0.14);
   --danger:#e74c3c;--danger-dark:#c0392b;--danger-soft:rgba(231,76,60,0.10);
 
@@ -26,13 +26,13 @@
   --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
 
   --cm-bg:#1e1e2e;--cm-fg:#e0e0e0;--cm-gutter-bg:#23233a;--cm-gutter-fg:#8a8aa0;
-  --cm-selection:#3a3a5a;--cm-active-line:rgba(255,255,255,0.04);--cm-cursor:#7cc4f0;
+  --cm-selection:#3a3a5a;--cm-active-line:rgba(255,255,255,0.04);--cm-cursor:#12C3FE;
 }
 
 html[data-theme="dark"]{
-  --primary:#7cc4f0;--primary-dark:#0a1628;--primary-soft:rgba(124,196,240,0.10);
-  --secondary:#4dd4f0;--secondary-dark:#00a8cc;--secondary-soft:rgba(77,212,240,0.14);
-  --accent:#1ed760;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.14);
+  --primary:#12C3FE;--primary-dark:#0a1628;--primary-soft:rgba(124,196,240,0.10);
+  --secondary:#12C3FE;--secondary-dark:#12C3FE;--secondary-soft:rgba(77,212,240,0.14);
+  --accent:#27CF6F;--accent-dark:#17b854;--accent-soft:rgba(30,215,96,0.14);
   --warning:#ffb703;--danger:#e74c3c;--danger-soft:rgba(231,76,60,0.14);
 
   --bg:#0a1628;--text-dark:#eaf2fb;--text-muted:#9ab0c8;--text-soft:#7a90a8;
@@ -40,7 +40,7 @@ html[data-theme="dark"]{
 
   --code-bg:#14182a;--code-bg-2:#1c2138;--code-border:#2a3148;
   --cm-bg:#14182a;--cm-fg:#e0e0e0;--cm-gutter-bg:#1a1f33;--cm-gutter-fg:#7a90a8;
-  --cm-selection:#2a3a5a;--cm-active-line:rgba(124,196,240,0.05);--cm-cursor:#4dd4f0;
+  --cm-selection:#2a3a5a;--cm-active-line:rgba(124,196,240,0.05);--cm-cursor:#12C3FE;
 }
 
 html{
@@ -66,7 +66,7 @@ input,textarea,select,[contenteditable="true"],.cm-editor{
 
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,
 textarea:-webkit-autofill,select:-webkit-autofill{
-  -webkit-box-shadow:0 0 0 1000px var(--panel-bg-soft) inset !important;
+  -webkit-
   -webkit-text-fill-color:var(--text-dark) !important;
   transition:background-color 5000s ease-in-out 0s;
   caret-color:var(--text-dark);
