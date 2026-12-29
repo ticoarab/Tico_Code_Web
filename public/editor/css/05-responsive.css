@@ -181,7 +181,6 @@ html[data-theme="dark"]{--bg:#0F172A;--panel-bg:#16213a;--panel-bg-soft:#1c2944;
 html[data-theme="dark"] .header-btn.primary,html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .file-list li.active .file-icon{color:#02325B}
 h1,h2,h3,h4,.project-name{font-family:'Alexandria',sans-serif;letter-spacing:0}
 .file-list li.active{border-right-color:transparent}
-.file-list li.active::after{content:"";width:8px;height:8px;border-radius:50%;background:#27CF6F}
 /* المعاينة: الإطار يملأ الحاوية دائماً */
 @media (max-width:900px){.editor-main.preview-mode .preview-frame-wrapper{position:relative}.editor-main.preview-mode #previewFrame{position:absolute;inset:0}
 .apk-nav,.folder-step .button-row,.build-actions{display:flex;flex-direction:column!important}.apk-nav .btn,.folder-step .button-row .btn,.build-actions .btn{flex:none!important;width:100%}}
