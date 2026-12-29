@@ -1,5 +1,5 @@
 /**
- * 07-preview.js — Preview, Device Sizes, Console, Fullscreen, New Tab
+ * 07-preview.js، Preview, Device Sizes, Console, Fullscreen, New Tab
  */
 (function(){
   'use strict';
@@ -72,7 +72,7 @@
         }
       });
 
-      // Bottom nav (mobile) — tab switching
+      // Bottom nav (mobile)، tab switching
       var bottomNav = document.getElementById('bottomNavEditor');
       if (bottomNav) {
         bottomNav.querySelectorAll('.nav-item').forEach(function(item){
@@ -630,7 +630,7 @@
   };
 
   /* ============================================================
-     Console controller — مصدر واحد للحقيقة (open / expanded / height)
+     Console controller، مصدر واحد للحقيقة (open / expanded / height)
      ============================================================ */
   TicoEditor.preview.console = (function(){
     var st = { open: false, expanded: false, height: 220 };
@@ -715,9 +715,9 @@
         press(expandBtn, function(){ api.setExpanded(!st.expanded); });
         press(copyBtn, async function(){
           var text = TicoEditor.preview.consoleAsText(false);
-          if (!text) { TicoEditor.toast('الطرفية فارغة — لا يوجد ما يُنسخ', 'info'); return; }
+          if (!text) { TicoEditor.toast('الطرفية فارغة، لا يوجد ما يُنسخ', 'info'); return; }
           var ok = await TicoEditor.copyText(text);
-          TicoEditor.toast(ok ? 'تم نسخ محتوى الطرفية' : 'تعذر النسخ — حدد النص يدوياً', ok ? 'success' : 'error');
+          TicoEditor.toast(ok ? 'تم نسخ محتوى الطرفية' : 'تعذر النسخ، حدد النص يدوياً', ok ? 'success' : 'error');
         });
 
         // نسخ رسالة واحدة
@@ -730,7 +730,7 @@
           TicoEditor.toast(ok ? 'تم نسخ الرسالة' : 'تعذر النسخ', ok ? 'success' : 'error', 1600);
         });
 
-        // السحب لتغيير الارتفاع (ماوس + لمس) — Pointer Events
+        // السحب لتغيير الارتفاع (ماوس + لمس)، Pointer Events
         if (handle) {
           var dragging = false, startY = 0, startH = 0, pid = null;
           handle.addEventListener('pointerdown', function(e){

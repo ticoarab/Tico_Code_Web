@@ -1,5 +1,5 @@
 /**
- * 11-points.js — نقاط البناء + نافذة التفاصيل
+ * 11-points.js، نقاط البناء + نافذة التفاصيل
  * - Free: +5 كل أسبوع، سقف 15
  * - Pro: +20 كل أسبوع، سقف 60
  * - Business: بدون نظام نقاط (بناء غير محدود ضمن الاستخدام العادل)
@@ -127,7 +127,7 @@
       if (goldMaxEl) goldMaxEl.textContent = unlimited ? '' : '/' + this.balance.max_gold;
       if (badge) {
         badge.classList.toggle('unlimited', unlimited);
-        badge.setAttribute('title', 'نقاط البناء — اضغط لعرض التفاصيل');
+        badge.setAttribute('title', 'نقاط البناء، اضغط لعرض التفاصيل');
       }
     },
 

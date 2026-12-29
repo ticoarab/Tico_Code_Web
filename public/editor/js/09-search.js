@@ -1,5 +1,5 @@
 /**
- * 09-search.js — Search & Replace (Modal + Find/Replace Bars)
+ * 09-search.js، Search & Replace (Modal + Find/Replace Bars)
  */
 (function(){
   'use strict';

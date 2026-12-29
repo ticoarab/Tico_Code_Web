@@ -1,5 +1,5 @@
 /**
- * 08-export.js — نافذة التصدير: HTML + ملفات المشروع (منفصلة / ZIP / TAR.GZ) + APK
+ * 08-export.js، نافذة التصدير: HTML + ملفات المشروع (منفصلة / ZIP / TAR.GZ) + APK
  *
  * - تظهر تكلفة النقاط بجانب كل خيار
  * - .ticocode و EXE معطّلان حالياً
@@ -126,7 +126,7 @@
   }
 
   /* ============================================================
-     ZIP / TAR / GZIP — بدون مكتبات خارجية
+     ZIP / TAR / GZIP، بدون مكتبات خارجية
      ============================================================ */
   var CRC_TABLE = null;
   function crc32(bytes){
@@ -867,7 +867,7 @@
       });
       var totalBytes = entries.reduce(function(s, e){ return s + e.data.length; }, 0);
       E.setProgress(30, 'جاري تجهيز الملفات...');
-      E.addMsg('عدد الملفات: ' + n(entries.length) + ' — الحجم: ' + n(totalBytes) + ' بايت', 'info');
+      E.addMsg('عدد الملفات: ' + n(entries.length) + '، الحجم: ' + n(totalBytes) + ' بايت', 'info');
       await E.sleep(200);
 
       var format = opts.format;
@@ -1293,7 +1293,7 @@
         return;
       }
 
-      // 🔴 الخطوة 1: الخصم (الخادم يقرر: Free يُخصم، Pro/Business بدون خصم)
+      //  الخطوة 1: الخصم (الخادم يقرر: Free يُخصم، Pro/Business بدون خصم)
       var P = TicoEditor.points;
       var baseCost = P.getBaseCost('apk');
       if (baseCost > 0) {
@@ -1333,7 +1333,7 @@
 
       if (TicoEditor.state.buildAbortRequested) { await E.refundIfNeeded('cancelled'); E.finishBuild(); return; }
 
-      // 🔴 الخطوة 2: الأيقونة
+      //  الخطوة 2: الأيقونة
       var iconBase64 = TicoEditor.state.currentIconDataUrl || null;
       var iconInput = el('iconFile');
       if (iconInput && iconInput.files && iconInput.files[0] && !iconBase64) {
@@ -1487,7 +1487,7 @@
                   E.addMsg('تم البناء بنجاح!', 'success');
                   E.setProgress(100, 'اكتمل البناء!');
                   E.showResult(true, 'تم البناء بنجاح', 'يمكنك تنزيل ملف APK الآن.');
-                  if (currentSpend) currentSpend.refunded = true; // مؤكد — لا استرداد
+                  if (currentSpend) currentSpend.refunded = true; // مؤكد، لا استرداد
                   TicoEditor.points.refresh();
                   E.logExport('apk', 'success', 0, null);
                 } else if (msg.result && msg.result.status === 'error') {
@@ -1529,7 +1529,7 @@
       if (res && res.success) {
         E.addMsg('أعدنا ' + pointsWord(spend.amount) + '. رصيدك الآن ' + n(TicoEditor.points.balance.gold), 'success');
       } else {
-        spend.refunded = false; // فشل الاسترداد — يُسمح بمحاولة أخرى
+        spend.refunded = false; // فشل الاسترداد، يُسمح بمحاولة أخرى
         E.addMsg('لم نستطع إعادة النقاط تلقائياً. إذا لم تعد خلال دقائق، تواصل معنا.', 'error');
       }
     },

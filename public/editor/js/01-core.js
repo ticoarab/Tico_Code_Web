@@ -1,9 +1,9 @@
 /**
- * 01-core.js — State + Constants + Helpers + Toast + Number format
+ * 01-core.js، State + Constants + Helpers + Toast + Number format
  *
  * Stage 2 (final):
  *  - نظام الأرقام الموحد: يُطبَّق تلقائياً على كل أرقام الصفحة (ما عدا المعاينة والكود)
- *    عبر TicoEditor.initNumberLocalizer() — يعتمد على تفضيل numberFormat من قاعدة البيانات
+ *    عبر TicoEditor.initNumberLocalizer()، يعتمد على تفضيل numberFormat من قاعدة البيانات
  *  - lastSavedAt + عرضه في الهيدر ("آخر حفظ للمشروع")
  *  - savedPreferencesSnapshot للتنبيه عند إغلاق الإعدادات
  *  - COMPRESSED_FOLDER_TYPES: plain / zip / targz
@@ -131,7 +131,7 @@
   };
 
   /* ============================================================
-     NUMBER FORMAT — matches Dashboard's behavior
+     NUMBER FORMAT، matches Dashboard's behavior
      ============================================================ */
   var ARABIC_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 
@@ -166,16 +166,16 @@
   };
 
   TicoEditor.formatDate = function(date) {
-    if (!date) return '—';
+    if (!date) return '-';
     try {
       var d = date instanceof Date ? date : new Date(date);
-      if (isNaN(d.getTime())) return '—';
+      if (isNaN(d.getTime())) return '-';
       var day = d.getDate();
       var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
       var month = monthNames[d.getMonth()];
       var year = d.getFullYear();
       return TicoEditor.formatNumber(day).replace(/,/g, '') + ' ' + month + ' ' + TicoEditor.convertDigits(String(year));
-    } catch(e) { return '—'; }
+    } catch(e) { return '-'; }
   };
 
   TicoEditor.formatRelative = function(input) {
@@ -203,7 +203,7 @@
   };
 
   /* ------------------------------------------------------------
-     Number localizer — يطبّق نظام الأرقام على كل نصوص الصفحة
+     Number localizer، يطبّق نظام الأرقام على كل نصوص الصفحة
      (باستثناء: المعاينة، محرر الكود، حقول الإدخال، نصوص الطرفية)
      ------------------------------------------------------------ */
   var SKIP_SELECTOR = '#codeMirrorContainer, #previewFrame, .cm-editor, script, style, textarea, input, .console-text, [data-no-localize]';
@@ -220,7 +220,7 @@
     if (nodeShouldSkip(n.parentElement)) return;
     var cur = n.nodeValue;
     if (n.__ticoSet !== undefined && cur === n.__ticoSet) {
-      // قيمتنا نحن — أعد الاشتقاق من الأصل (يدعم تبديل التنسيق)
+      // قيمتنا نحن، أعد الاشتقاق من الأصل (يدعم تبديل التنسيق)
       var again = TicoEditor.convertDigits(n.__ticoOrig);
       if (again !== cur) { n.__ticoSet = again; n.nodeValue = again; }
       return;
@@ -286,7 +286,7 @@
   };
 
   /* ============================================================
-     PREFERENCES — merge / compare / snapshot
+     PREFERENCES، merge / compare / snapshot
      ============================================================ */
   TicoEditor.mergePreferences = function(remote) {
     var defaults = {
@@ -501,7 +501,7 @@
     var when = TicoEditor.state.lastSavedAt;
     var datePart = TicoEditor.formatDate(when);
     var timePart = TicoEditor.formatTime(when);
-    el.textContent = 'آخر حفظ للمشروع: ' + timePart + ' — ' + datePart;
+    el.textContent = 'آخر حفظ للمشروع: ' + timePart + '، ' + datePart;
     el.title = 'آخر حفظ للمشروع: ' + datePart + ' ' + timePart;
   };
 

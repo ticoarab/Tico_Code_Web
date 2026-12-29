@@ -1,5 +1,5 @@
 /**
- * 02-api.js — API wrapper
+ * 02-api.js، API wrapper
  */
 (function(){
   'use strict';

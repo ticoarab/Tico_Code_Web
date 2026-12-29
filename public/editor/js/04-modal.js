@@ -1,5 +1,5 @@
 /**
- * 04-modal.js — Modal system (X or ESC only, no overlay click close)
+ * 04-modal.js، Modal system (X or ESC only, no overlay click close)
  * - ESC يغلق أعلى نافذة مفتوحة فقط
  * - كل نافذة لها معالج إغلاق خاص (تأكيدات، إعدادات، نقاط...)
  */

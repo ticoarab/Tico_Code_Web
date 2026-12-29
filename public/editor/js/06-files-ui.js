@@ -1,10 +1,10 @@
 /**
- * 06-files-ui.js — File List, Save UI State, Save Mode Dialog,
+ * 06-files-ui.js، File List, Save UI State, Save Mode Dialog,
  *                  Unsaved Warning, Clear Confirm, Toolbar Actions
  *
  * Stage 2:
  *  - اللصق بدون طلب صلاحيات: حافظة داخلية تلتقط كل نسخ/قص داخل المحرر
- *    (ويُستخدم لصق النظام فقط إذا كانت الصلاحية ممنوحة مسبقاً — لا نوافذ إذن أبداً)
+ *    (ويُستخدم لصق النظام فقط إذا كانت الصلاحية ممنوحة مسبقاً، لا نوافذ إذن أبداً)
  *  - منع الحفظ المزدوج عند Ctrl+S
  *  - استرداد النقاط/إلغاء البناء عند إغلاق الصفحة أثناء بناء جارٍ
  */
@@ -54,7 +54,7 @@
         }
       });
 
-      // Save mode radios — visual selection
+      // Save mode radios، visual selection
       TicoEditor.$$('input[name="saveModeChoice"]').forEach(function(radio){
         radio.addEventListener('change', function(){
           var all = document.getElementById('saveModeOptionAll');
@@ -325,7 +325,7 @@
       var ok = await TicoEditor.editor.saveAllUnsaved(false);
       if (btn) btn.disabled = false;
       if (!ok) {
-        // لا نغادر إذا فشل الحفظ — حتى لا يضيع عمل المستخدم
+        // لا نغادر إذا فشل الحفظ، حتى لا يضيع عمل المستخدم
         TicoEditor.toast('تعذر حفظ بعض الملفات. لم تتم المغادرة.', 'error', 4000);
         return;
       }
@@ -399,7 +399,7 @@
      * لصق بدون طلب صلاحيات:
      *  1) إن كانت صلاحية قراءة الحافظة ممنوحة مسبقاً → نستخدم حافظة النظام (بدون أي نافذة)
      *  2) وإلا نلصق آخر نص نُسخ/قُص داخل المحرر (الحافظة الداخلية)
-     *  3) إن لم يوجد: نرشد المستخدم للصق الأصلي (Ctrl+V / ضغطة مطولة) — ولا نطلب إذناً أبداً
+     *  3) إن لم يوجد: نرشد المستخدم للصق الأصلي (Ctrl+V / ضغطة مطولة)، ولا نطلب إذناً أبداً
      */
     handlePaste: async function(){
       var view = TicoEditor.editor.view;

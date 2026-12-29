@@ -1,5 +1,5 @@
 /**
- * 05-editor-core.js — CodeMirror setup + Load Project + Save + Boot
+ * 05-editor-core.js، CodeMirror setup + Load Project + Save + Boot
  * @type module
  */
 import {
@@ -360,7 +360,7 @@ TicoEditor.editor.saveFileByFilename = async function(filename, silent){
       return true;
     }
     if (!silent) console.error('فشل حفظ الملف ' + filename);
-    if (data && data.code === 'account_banned') TicoEditor.toast('حسابك محظور — لا يمكن الحفظ', 'error', 4000);
+    if (data && data.code === 'account_banned') TicoEditor.toast('حسابك محظور، لا يمكن الحفظ', 'error', 4000);
     return false;
   } catch(e){
     console.error('خطأ في حفظ الملف:', e);
@@ -560,7 +560,7 @@ TicoEditor.editor.loadProject = async function(identifier){
     } catch(e){}
 
     // Apply preferences (theme + font)
-    TicoEditor.theme.apply(TicoEditor.state.preferences.theme || 'system');
+    TicoEditor.theme.apply(TicoEditor.theme.getStored() || 'system');
     TicoEditor.editor.setFontSize(TicoEditor.state.preferences.fontSize || 14);
 
     // Load files
