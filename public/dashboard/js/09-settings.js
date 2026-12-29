@@ -1,10 +1,10 @@
 /**
- * 09-settings.js — Settings page
+ * 09-settings.js، Settings page
  *
  * الإضافات:
- *  - ✅ زر "تصدير كل المشاريع" في قسم الحساب
- *  - ✅ زر "إعادة التعيين" لنمط الحفظ
- *  - ✅ الحفاظ على كل الوظائف السابقة
+ *  -  زر "تصدير كل المشاريع" في قسم الحساب
+ *  -  زر "إعادة التعيين" لنمط الحفظ
+ *  -  الحفاظ على كل الوظائف السابقة
  */
 (function(){
   'use strict';
@@ -209,7 +209,7 @@
   function openChangeUsernameModal() {
     var user = Tico.state.user || {};
     var currentInput = document.getElementById('currentUsernameDisplay');
-    if (currentInput) currentInput.value = user.username || '—';
+    if (currentInput) currentInput.value = user.username || '-';
 
     var i = document.getElementById('newUsername');
     if (i) i.value = '';
@@ -406,7 +406,7 @@
     var companyName = 'تيكو عرب';
     var fmt = Tico.formatNumber;
 
-    var joinedDate = '—';
+    var joinedDate = '-';
     if (user.created_at) {
       try {
         var d = new Date(user.created_at);
@@ -452,7 +452,7 @@
     html += '  <div class="settings-item">';
     html += '    <span class="item-label"><i data-lucide="user"></i> اسم المستخدم</span>';
     html += '    <div class="item-value">';
-    html += '      <span class="value-text" id="currentUsername">' + escapeHtml(user.username || '—') + '</span>';
+    html += '      <span class="value-text" id="currentUsername">' + escapeHtml(user.username || '-') + '</span>';
     html += '      <button class="change-btn" id="changeUsernameBtn" type="button"><i data-lucide="pencil"></i> تغيير</button>';
     html += '    </div>';
     html += '  </div>';
@@ -461,7 +461,7 @@
     html += '  <div class="settings-item">';
     html += '    <span class="item-label"><i data-lucide="mail"></i> البريد الإلكتروني</span>';
     html += '    <div class="item-value">';
-    html += '      <span class="value-text" id="currentEmail">' + escapeHtml(user.email || '—') + '</span>';
+    html += '      <span class="value-text" id="currentEmail">' + escapeHtml(user.email || '-') + '</span>';
     html += '      <button class="change-btn" id="changeEmailBtn" type="button"><i data-lucide="pencil"></i> تغيير</button>';
     html += '    </div>';
     html += '  </div>';
@@ -491,11 +491,11 @@
     html += '    </div>';
     html += '  </div>';
 
-    // ✅ جديد: تصدير كل المشاريع
+    //  جديد: تصدير كل المشاريع
     html += '  <div class="settings-item">';
     html += '    <span class="item-label"><i data-lucide="download"></i> تصدير كل المشاريع</span>';
     html += '    <div class="item-value">';
-    html += '      <button class="change-btn" id="exportAllProjectsBtn" type="button" style="background:linear-gradient(135deg,var(--secondary),var(--primary));"><i data-lucide="archive"></i> تصدير ZIP</button>';
+    html += '      <button class="change-btn" id="exportAllProjectsBtn" type="button" style="background:var(--secondary);"><i data-lucide="archive"></i> تصدير ZIP</button>';
     html += '    </div>';
     html += '  </div>';
 
@@ -624,7 +624,7 @@
     html += '            <option value="unspecified"' + (savedSaveMode === 'unspecified' ? ' selected' : '') + '>سؤال في كل مرة</option>';
     html += '          </select>';
     html += '          <i data-lucide="chevron-down" class="timer-arrow-icon"></i>';
-    // ✅ جديد: زر إعادة تعيين نمط الحفظ
+    //  جديد: زر إعادة تعيين نمط الحفظ
     html += '          <button type="button" class="reset-btn" id="resetSaveModeBtn" title="إعادة تعيين إلى الافتراضي"><i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i></button>';
     html += '        </div>';
     html += '      </div>';
@@ -789,7 +789,7 @@
       });
     }
 
-    /* ✅ زر إعادة تعيين نمط الحفظ */
+    /*  زر إعادة تعيين نمط الحفظ */
     var resetSaveModeBtn = document.getElementById('resetSaveModeBtn');
     if (resetSaveModeBtn) {
       resetSaveModeBtn.addEventListener('click', function() {
@@ -823,7 +823,7 @@
       }
     });
 
-    /* ✅ زر تصدير كل المشاريع */
+    /*  زر تصدير كل المشاريع */
     var btnExportAll = document.getElementById('exportAllProjectsBtn');
     if (btnExportAll) {
       btnExportAll.addEventListener('click', function() {
@@ -864,7 +864,7 @@
       if (existing) existing.remove();
 
       var itemsHtml = projects.map(function(p) {
-        return '<label class="export-proj-item" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--text-dark);">' +
+        return '<label class="export-proj-item" style="display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--text-dark);">' +
           '<input type="checkbox" data-proj-id="' + p.id + '" checked style="width:16px;height:16px;accent-color:var(--secondary);" />' +
           '<i data-lucide="folder" style="width:14px;height:14px;color:var(--secondary);"></i>' +
           '<span>' + escapeHtml(p.project_name) + '</span>' +
@@ -882,15 +882,15 @@
             '<button type="button" class="modal-close" data-close-export aria-label="إغلاق"><i data-lucide="x"></i></button>' +
           '</div>' +
           '<div class="modal-body">' +
-            '<div style="background:rgba(0,168,204,0.08);border:1px solid rgba(0,168,204,0.25);border-right:3px solid var(--secondary);border-radius:10px;padding:12px 14px;font-size:0.84rem;margin-bottom:14px;line-height:1.65;">' +
+            '<div style="background:rgba(59,188,247,0.08);border:1px solid rgba(59,188,247,0.25);border-right:1px solid var(--panel-border);border-radius:10px;padding:12px 12px;font-size:0.84rem;margin-bottom:12px;line-height:1.65;">' +
               '<strong>نصيحة:</strong> اختر المشاريع التي تريد تصديرها. سيتم إنشاء ملف <strong>ZIP</strong> يحتوي على مجلد لكل مشروع مع كل ملفاته.' +
             '</div>' +
-            '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-secondary btn-sm" data-sel="all">تحديد الكل</button>' +
               '<button type="button" class="btn btn-secondary btn-sm" data-sel="none">إلغاء التحديد</button>' +
               '<button type="button" class="btn btn-secondary btn-sm" data-sel="invert">عكس التحديد</button>' +
             '</div>' +
-            '<div id="exportAllList" style="max-height:280px;overflow-y:auto;border:1.5px solid var(--panel-border);border-radius:10px;padding:6px;background:var(--panel-bg-soft);">' +
+            '<div id="exportAllList" style="max-height:280px;overflow-y:auto;border:1.5px solid var(--panel-border);border-radius:10px;padding:4px;background:var(--panel-bg-soft);">' +
               itemsHtml +
             '</div>' +
             '<div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-top:8px;" id="exportSelCount">' + Tico.formatNumber(projects.length) + ' من ' + Tico.formatNumber(projects.length) + ' مشروع محدد</div>' +

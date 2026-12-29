@@ -1,5 +1,5 @@
 /**
- * 03-theme.js — Theme management (light/dark/system)
+ * 03-theme.js، Theme management (light/dark/system)
  * - عند تغيير السمة: إشعار + إعادة رسم الصفحة الحالية (بدون إعادة تحميل)
  */
 (function(){

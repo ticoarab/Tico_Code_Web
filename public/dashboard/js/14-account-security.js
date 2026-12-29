@@ -1,5 +1,5 @@
 /**
- * 14-account-security.js — نوافذ أمان الحساب متعددة الخطوات
+ * 14-account-security.js، نوافذ أمان الحساب متعددة الخطوات
  *
  *  - تغيير كلمة المرور:  1) كلمة المرور الحالية (أو "نسيت كلمة المرور" → رمز OTP على البريد)  2) كلمة مرور جديدة
  *  - تغيير البريد:        1) كلمة المرور  2) البريد الجديد  3) رمز OTP على البريد الجديد ثم الحفظ
@@ -108,7 +108,7 @@
   }
 
   /* ============================================================
-     معالجة الأخطاء الأمنية — تعيد true إذا عالجتها
+     معالجة الأخطاء الأمنية، تعيد true إذا عالجتها
      ============================================================ */
   function showInline(id, message) {
     var el = $(id);
@@ -433,7 +433,7 @@
   function openEmail() {
     resetCommon();
     var user = Tico.state.user || {};
-    var cur = $('currentEmailDisplay'); if (cur) cur.value = user.email || '—';
+    var cur = $('currentEmailDisplay'); if (cur) cur.value = user.email || '-';
     ['emailCurrentPassword', 'newEmail'].forEach(function(id) { var e = $(id); if (e) e.value = ''; });
     var chk = $('emailChecklist'); if (chk) chk.innerHTML = '';
     showInline('emVerifyError', ''); showInline('emNewError', ''); showInline('emOtpError', '');

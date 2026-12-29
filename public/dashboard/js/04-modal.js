@@ -1,6 +1,6 @@
 /**
- * 04-modal.js — Modal + Popup + Navigation + Router (SPA URLs)
- * X فقط للإغلاق — النقر على الـ overlay لا يُغلق النافذة
+ * 04-modal.js، Modal + Popup + Navigation + Router (SPA URLs)
+ * X فقط للإغلاق، النقر على الـ overlay لا يُغلق النافذة
  * Autofocus على الكمبيوتر فقط (ليس على الجوال)
  * Router uses history.pushState for clean URLs
  */
@@ -8,7 +8,7 @@
   'use strict';
 
   /* ============================================================
-     Router — SPA with pushState
+     Router، SPA with pushState
      ============================================================ */
   Tico.router = {
     buildURL: function(pageId, tab) {
@@ -76,7 +76,7 @@
           history.pushState(stateObj, '', path);
         }
       } catch (e) {
-        // History API might fail (rare) — continue with state change
+        // History API might fail (rare)، continue with state change
         console.warn('[Router] history push failed:', e);
       }
 
@@ -111,7 +111,7 @@
     init: function() {
       var self = this;
 
-      // Popstate — browser back/forward
+      // Popstate، browser back/forward
       window.addEventListener('popstate', function(e) {
         if (e.state && e.state.ticoPage) {
           self.applyFromState(e.state);
@@ -213,23 +213,23 @@
      Navigation
      ============================================================ */
   var PAGE_TITLES = {
-    home: 'لوحة التحكم — تيكو كود',
-    projects: 'المشاريع — تيكو كود',
-    subscription: 'الاشتراك — تيكو كود',
-    settings: 'الإعدادات — تيكو كود',
-    admin: 'لوحة المشرف — تيكو كود'
+    home: 'لوحة التحكم | تيكو كود',
+    projects: 'المشاريع | تيكو كود',
+    subscription: 'الاشتراك | تيكو كود',
+    settings: 'الإعدادات | تيكو كود',
+    admin: 'لوحة المشرف | تيكو كود'
   };
 
   Tico.nav = {
     /**
-     * Public API — navigates with history + applies state
+     * Public API، navigates with history + applies state
      */
     switch: function(pageId, tab) {
       Tico.router.navigate(pageId, tab);
     },
 
     /**
-     * Internal — applies state WITHOUT touching history
+     * Internal، applies state WITHOUT touching history
      * Called by router on init/popstate
      */
     applyState: function(pageId, tab) {
@@ -331,7 +331,7 @@
   }
 
   function initNavigation() {
-    // Page links (sidebar + bottom nav) — SPA navigate
+    // Page links (sidebar + bottom nav)، SPA navigate
     document.addEventListener('click', function(e) {
       var pageLink = e.target.closest('[data-page]');
       if (pageLink) {

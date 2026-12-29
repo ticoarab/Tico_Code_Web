@@ -1,5 +1,5 @@
 /**
- * 08-subscription.js — صفحة الاشتراك
+ * 08-subscription.js، صفحة الاشتراك
  *
  * نظام الخطط:
  *  - Free: 5 نقاط كل أسبوع، سقف 15
@@ -154,30 +154,30 @@
   function getPlanTheme(plan) {
     if (plan === 'pro') {
       return {
-        main: '#1ed760', dark: '#17b854',
-        gradient: 'linear-gradient(135deg, #1ed760, #17b854)',
-        soft: 'linear-gradient(135deg, rgba(30,215,96,0.10), rgba(30,215,96,0.02))',
+        main: '#3BBCF7', dark: '#0369a1',
+        gradient: '#3BBCF7',
+        soft: 'rgba(59,188,247,0.10)',
         icon: 'crown', title: 'خطة Pro',
         subtitle: 'نقاط أكثر وميزات احترافية',
         greeting: 'شكراً لاشتراكك في Pro. تحصل كل أسبوع على 20 نقطة بناء، وتجمع حتى 60 نقطة.',
-        confetti: ['#1ed760', '#17b854', '#4dd4f0', '#ffb703', '#ffffff']
+        confetti: ['#3BBCF7', '#0369a1', '#4dd4f0', '#ffb703', '#ffffff']
       };
     }
     if (plan === 'business') {
       return {
-        main: '#8b5cf6', dark: '#7c3aed',
-        gradient: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
-        soft: 'linear-gradient(135deg, rgba(139,92,246,0.10), rgba(139,92,246,0.02))',
+        main: '#3BBCF7', dark: '#0369a1',
+        gradient: '#3BBCF7',
+        soft: 'rgba(59,188,247,0.10)',
         icon: 'building-2', title: 'خطة Business',
         subtitle: 'للفرق والاستخدام الكبير',
         greeting: 'مرحباً بك في Business. لا يوجد نظام نقاط في خطتك، وتبني ضمن سياسة الاستخدام العادل.',
-        confetti: ['#8b5cf6', '#7c3aed', '#a78bfa', '#ffb703', '#ffffff']
+        confetti: ['#3BBCF7', '#0369a1', '#3BBCF7', '#ffb703', '#ffffff']
       };
     }
     return {
-      main: '#00a8cc', dark: '#0082a0',
-      gradient: 'linear-gradient(135deg, #00a8cc, #0082a0)',
-      soft: 'linear-gradient(135deg, rgba(0,168,204,0.06), rgba(0,168,204,0.02))',
+      main: '#3BBCF7', dark: '#0369a1',
+      gradient: '#3BBCF7',
+      soft: 'rgba(59,188,247,0.06)',
       icon: 'gift', title: 'الخطة المجانية',
       subtitle: 'ابدأ رحلتك مع تيكو كود',
       greeting: '',
@@ -375,7 +375,7 @@
           var billing = p.billing === 'yearly' ? 'سنوي' : (p.billing === 'monthly' ? 'شهري' : '');
           html += '<div class="s-payment-item">';
           html += '  <span class="s-payment-status ' + cls + '"><i data-lucide="' + icon + '"></i></span>';
-          html += '  <div class="s-payment-info"><div class="s-payment-title">' + esc(planName) + (billing ? ' — ' + billing : '') + '</div><div class="s-payment-date">' + Tico.formatDate(p.paid_at || p.created_at) + '</div></div>';
+          html += '  <div class="s-payment-info"><div class="s-payment-title">' + esc(planName) + (billing ? '، ' + billing : '') + '</div><div class="s-payment-date">' + Tico.formatDate(p.paid_at || p.created_at) + '</div></div>';
           html += '  <div class="s-payment-amount">' + Tico.formatAmount(p.amount_cents, p.currency) + '</div>';
           html += '</div>';
         });
@@ -434,9 +434,9 @@
 
   function compareCard(id, current, fmt) {
     var data = {
-      free: { name: 'Free', price: '$0', icon: 'gift', color: '#00a8cc', items: [fmt(20) + ' مشروع', fmt(5) + ' نقاط كل أسبوع', 'تجمع حتى ' + fmt(15), 'إعلانات وعلامة Tico Code'] },
-      pro: { name: 'Pro', price: '$' + fmt(2) + ' / شهر', icon: 'crown', color: '#1ed760', items: [fmt(100) + ' مشروع', fmt(20) + ' نقطة كل أسبوع', 'تجمع حتى ' + fmt(60), 'بدون إعلانات وبدون علامة'] },
-      business: { name: 'Business', price: 'سعر مخصص', icon: 'building-2', color: '#8b5cf6', items: ['مشاريع غير محدودة', 'بناء بدون نقاط', 'فريق ومستخدمون متعددون', 'سياسة استخدام عادل'] }
+      free: { name: 'Free', price: '$0', icon: 'gift', color: '#3BBCF7', items: [fmt(20) + ' مشروع', fmt(5) + ' نقاط كل أسبوع', 'تجمع حتى ' + fmt(15), 'إعلانات وعلامة Tico Code'] },
+      pro: { name: 'Pro', price: '$' + fmt(2) + ' / شهر', icon: 'crown', color: '#3BBCF7', items: [fmt(100) + ' مشروع', fmt(20) + ' نقطة كل أسبوع', 'تجمع حتى ' + fmt(60), 'بدون إعلانات وبدون علامة'] },
+      business: { name: 'Business', price: 'سعر مخصص', icon: 'building-2', color: '#3BBCF7', items: ['مشاريع غير محدودة', 'بناء بدون نقاط', 'فريق ومستخدمون متعددون', 'سياسة استخدام عادل'] }
     }[id];
     var isCurrent = id === current;
     var h = '<div class="sp-plan ' + id + (isCurrent ? ' current' : '') + '" style="--plan-color:' + data.color + ';">';

@@ -1,5 +1,5 @@
 /**
- * 12-boot.js — Application bootstrap
+ * 12-boot.js، Application bootstrap
  * Router is initialized after session + admin check,
  * so it can decide the correct page from the URL
  */
@@ -34,11 +34,11 @@
     // 6. Check admin
     await adminCheck;
 
-    // 7. Init router — this applies the page from the URL
+    // 7. Init router، this applies the page from the URL
     if (Tico.router && typeof Tico.router.init === 'function') {
       Tico.router.init();
     } else {
-      // Fallback — load home
+      // Fallback، load home
       if (typeof Tico.loadHomePage === 'function') {
         await Tico.loadHomePage();
       }
@@ -66,6 +66,7 @@
       Tico.notificationsStart();
     }
 
+    document.documentElement.classList.add('ready');
     Tico.refreshIcons();
     console.log('[Tico] boot complete');
   }

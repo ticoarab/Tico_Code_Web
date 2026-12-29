@@ -1,5 +1,5 @@
 /**
- * 06-projects.js — Home + Projects
+ * 06-projects.js، Home + Projects
  * - Counter animation (0 → value)
  * - Import description properly saved
  * - Number format applied everywhere
@@ -191,7 +191,7 @@
       level = 'danger';
       icon = 'alert-circle';
       title = 'وصلت للحد الأقصى';
-      message = 'لا يمكنك إنشاء مشاريع جديدة — وصلت لحد ' + Tico.formatNumber(max) + ' مشروع في الخطة الحالية.';
+      message = 'لا يمكنك إنشاء مشاريع جديدة، وصلت لحد ' + Tico.formatNumber(max) + ' مشروع في الخطة الحالية.';
     } else if (percent >= 85) {
       level = 'critical';
       title = 'اقتربت جداً من الحد';
@@ -354,7 +354,7 @@
         '<div class="empty-state-icon"><i data-lucide="folder-x"></i></div>' +
         '<h3>لا توجد مشاريع بعد</h3>' +
         '<p>' + (isHome
-          ? 'ابدأ بإنشاء مشروعك الأول واستكشف إمكانيات المنصة.'
+          ? 'ابدأ بإنشاء مشروعك الأول.'
           : 'أنشئ مشروعك الأول لتبدأ العمل.') + '</p>' +
         '<button type="button" class="btn btn-primary" data-action="new-project">' +
           '<i data-lucide="plus-circle"></i><span>مشروع جديد</span>' +
@@ -692,7 +692,7 @@
   Tico.openDeleteProjectModal = function(project) {
     Tico.state.deletingProjectId = project.id;
     var el = document.getElementById('deleteProjectNameDisplay');
-    if (el) el.textContent = project.project_name || '—';
+    if (el) el.textContent = project.project_name || '-';
     Tico.resetBtn(document.getElementById('deleteProjectConfirmBtn'), 'نعم، احذف', 'trash-2');
     Tico.modal.open('deleteProjectModal');
   };
@@ -792,7 +792,7 @@
     if (dropZone) {
       var spans = dropZone.querySelectorAll('span');
       if (spans.length > 0) {
-        spans[spans.length - 1].textContent = 'أو اسحب وأفلت — حد أقصى ' + Tico.formatNumber(5) + ' ميجابايت';
+        spans[spans.length - 1].textContent = 'أو اسحب وأفلت. الحد أقصى ' + Tico.formatNumber(5) + ' ميجابايت';
       }
     }
 
@@ -802,7 +802,7 @@
     if (descInput) descInput.value = '';
 
     Tico.updateCharCount('#importProjectName', '#importProjectNameCount', Tico.const.MAX_NAME);
-    // ✅ إصلاح: تحديث عداد الوصف
+    //  إصلاح: تحديث عداد الوصف
     Tico.updateCharCount('#importProjectDesc', '#importProjectDescCount', Tico.const.MAX_DESC);
     Tico.resetBtn(document.getElementById('importProjectSubmitBtn'), 'استيراد وفتح', 'download');
     Tico.modal.open('importProjectModal');
@@ -943,7 +943,7 @@
     });
 
     if (descInput) descInput.addEventListener('input', function() {
-      // ✅ إصلاح: تطبيق الحد الأقصى + تحديث العداد
+      //  إصلاح: تطبيق الحد الأقصى + تحديث العداد
       if (this.value.length > Tico.const.MAX_DESC) {
         this.value = this.value.substring(0, Tico.const.MAX_DESC);
       }
@@ -982,8 +982,8 @@
 
       var parts = extractHtmlParts(Tico.state.importContent);
       var fileName = Tico.state.importFile.name;
-      // ✅ استخدام الوصف المُدخل من المستخدم
-      var finalDesc = desc; // الوصف كما كتبه المستخدم (بدون نص تلقائي) — علامة الاستيراد صارت حقلاً مستقلاً
+      //  استخدام الوصف المُدخل من المستخدم
+      var finalDesc = desc; // الوصف كما كتبه المستخدم (بدون نص تلقائي)، علامة الاستيراد صارت حقلاً مستقلاً
       var importExt = (fileName.split('.').pop() || 'html').toLowerCase();
 
       try {
@@ -1031,6 +1031,20 @@
   function initFilters() {
     var search = document.getElementById('projectSearch');
     if (search) {
+      search.maxLength = 80;
+      var clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'search-clear';
+      clearBtn.setAttribute('aria-label', 'مسح البحث');
+      clearBtn.textContent = '×';
+      clearBtn.hidden = !search.value;
+      search.parentNode.appendChild(clearBtn);
+      search.addEventListener('input', function() { clearBtn.hidden = !search.value; });
+      clearBtn.addEventListener('click', function() {
+        search.value = '';
+        search.dispatchEvent(new Event('input'));
+        search.focus();
+      });
       var timer;
       search.addEventListener('input', function() {
         clearTimeout(timer);

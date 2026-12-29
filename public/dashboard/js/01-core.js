@@ -1,9 +1,9 @@
 /**
- * 01-core.js — Namespace + State + Constants + Helpers
+ * 01-core.js، Namespace + State + Constants + Helpers
  * INCLUDES: Number format system (western/arabic) + savePreferences
  *
- * ✅ FIXED: Proper closing of Tico.state and Tico.const objects
- * ✅ FIXED: Removed all syntax errors
+ *  FIXED: Proper closing of Tico.state and Tico.const objects
+ *  FIXED: Removed all syntax errors
  */
 (function(){
   'use strict';
@@ -130,16 +130,16 @@
   };
 
   Tico.formatDate = function(iso) {
-    if (!iso) return '—';
+    if (!iso) return '-';
     try {
       var d = new Date(iso);
-      if (isNaN(d.getTime())) return '—';
+      if (isNaN(d.getTime())) return '-';
       var day = d.getDate();
       var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
       var month = monthNames[d.getMonth()];
       var year = d.getFullYear();
       return Tico.formatNumber(day) + ' ' + month + ' ' + Tico.formatNumber(year);
-    } catch(e) { return '—'; }
+    } catch(e) { return '-'; }
   };
 
   Tico.formatRelative = function(iso) {

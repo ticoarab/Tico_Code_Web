@@ -1,5 +1,5 @@
 /**
- * 05-session.js — Session + Admin + Ban check
+ * 05-session.js، Session + Admin + Ban check
  */
 (function(){
   'use strict';

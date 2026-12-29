@@ -1,5 +1,5 @@
 /**
- * 07-account.js — Account page + Account modals
+ * 07-account.js، Account page + Account modals
  */
 (function(){
   'use strict';
@@ -29,7 +29,7 @@
 
     var plan = Tico.state.plan;
     var planLabel = Tico.const.PLAN_LIMITS[plan].labelAr;
-    var joined = u.created_at ? Tico.formatDate(u.created_at) : '—';
+    var joined = u.created_at ? Tico.formatDate(u.created_at) : '-';
 
     var html = '';
 
@@ -43,7 +43,7 @@
         '<div class="field-row">' +
           '<div class="field-info">' +
             '<div class="field-label">اسم المستخدم</div>' +
-            '<div class="field-value">' + Tico.escapeHtml(u.username || '—') + '</div>' +
+            '<div class="field-value">' + Tico.escapeHtml(u.username || '-') + '</div>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm" id="accEditUsernameBtn">' +
             '<i data-lucide="pencil"></i><span>تعديل</span>' +
@@ -52,7 +52,7 @@
         '<div class="field-row">' +
           '<div class="field-info">' +
             '<div class="field-label">البريد الإلكتروني</div>' +
-            '<div class="field-value ltr">' + Tico.escapeHtml(u.email || '—') + '</div>' +
+            '<div class="field-value ltr">' + Tico.escapeHtml(u.email || '-') + '</div>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm" id="accEditEmailBtn">' +
             '<i data-lucide="pencil"></i><span>تعديل</span>' +
@@ -100,17 +100,17 @@
         '</div>' +
         '<div class="points-detail">' +
           '<div class="points-card gems">' +
-            '<div class="points-icon">💎</div>' +
+            '<div class="points-icon"></div>' +
             '<div class="points-info">' +
               '<div class="points-value"><span>' + Tico.formatNumber(Tico.state.points.gems) + '</span><span class="max"> / 9</span></div>' +
-              '<div class="points-label">جواهر — +3 أسبوعياً</div>' +
+              '<div class="points-label">جواهر، +3 أسبوعياً</div>' +
             '</div>' +
           '</div>' +
           '<div class="points-card gold">' +
-            '<div class="points-icon">🪙</div>' +
+            '<div class="points-icon"></div>' +
             '<div class="points-info">' +
               '<div class="points-value"><span>' + Tico.formatNumber(Tico.state.points.gold) + '</span><span class="max"> / 15</span></div>' +
-              '<div class="points-label">أموال — +5 أسبوعياً</div>' +
+              '<div class="points-label">أموال، +5 أسبوعياً</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -132,7 +132,7 @@
             '<div class="export-info">' +
               '<div class="export-title">' + Tico.escapeHtml(ex.project_name || 'تصدير') + '</div>' +
               '<div class="export-meta">' + Tico.escapeHtml(ex.type || '') + ' · ' +
-                (ex.status === 'success' ? 'نجح' : ex.status === 'failed' ? 'فشل' : '—') +
+                (ex.status === 'success' ? 'نجح' : ex.status === 'failed' ? 'فشل' : '-') +
               '</div>' +
             '</div>' +
             '<span class="export-date">' + Tico.formatRelative(ex.created_at) + '</span>' +

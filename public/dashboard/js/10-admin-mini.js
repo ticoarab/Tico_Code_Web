@@ -1,5 +1,5 @@
 /**
- * 10-admin-mini.js — لوحة المشرف المصغّرة داخل لوحة التحكم
+ * 10-admin-mini.js، لوحة المشرف المصغّرة داخل لوحة التحكم
  * - تنسيق كامل عبر CSS (بدون أنماط مضمنة) ومتجاوب مع الهاتف
  * - endpoint: admin/stats
  */
@@ -16,8 +16,8 @@
   function userRow(u, mode) {
     var initial = esc((u.username || '?').charAt(0).toUpperCase());
     var when = mode === 'recent'
-      ? (u.created_at ? Tico.formatRelative(u.created_at) : '—')
-      : (u.last_activity_at ? 'نشط ' + Tico.formatRelative(u.last_activity_at) : '—');
+      ? (u.created_at ? Tico.formatRelative(u.created_at) : '-')
+      : (u.last_activity_at ? 'نشط ' + Tico.formatRelative(u.last_activity_at) : '-');
     var html = '<div class="adm-row">';
     html += '<span class="adm-avatar ' + (mode === 'active' ? 'green' : '') + '">' + initial + '</span>';
     html += '<div class="adm-row-info"><b>' + esc(u.username) + '</b>';

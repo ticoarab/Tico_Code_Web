@@ -1,11 +1,11 @@
 /**
- * 13-delete-account.js — Delete Account Wizard (3 خطوات)
+ * 13-delete-account.js، Delete Account Wizard (3 خطوات)
  *
  * التغييرات في هذه النسخة:
- *  - ✅ إزالة زر "إلغاء" من الفوتر (X فقط للإغلاق)
- *  - ✅ إزالة "تخطي ومتابعة" من الخطوة 2 (تحميل المشاريع إلزامي)
- *  - ✅ إصلاح "الفريز": لا re-render عند اختيار السبب — تحديث class/visibility فقط
- *  - ✅ زر التالي في الفوتر فقط (بدون footer مزدحم)
+ *  -  إزالة زر "إلغاء" من الفوتر (X فقط للإغلاق)
+ *  -  إزالة "تخطي ومتابعة" من الخطوة 2 (تحميل المشاريع إلزامي)
+ *  -  إصلاح "الفريز": لا re-render عند اختيار السبب، تحديث class/visibility فقط
+ *  -  زر التالي في الفوتر فقط (بدون footer مزدحم)
  */
 (function(){
   'use strict';
@@ -69,71 +69,71 @@
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
     var css = [
-      '#dwOverlay{position:fixed;inset:0;z-index:95000;background:rgba(10,22,40,0.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}',
+      '#dwOverlay{position:fixed;inset:0;z-index:95000;background:rgba(10,22,40,0.7);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}',
       '#dwOverlay.show{display:flex}',
-      '.dw-panel{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;width:100%;max-width:620px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(11,59,92,0.32);animation:dwIn 0.28s cubic-bezier(0.22,1,0.36,1)}',
+      '.dw-panel{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:20px;width:100%;max-width:620px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(15,23,42,0.32);animation:dwIn 0.28s cubic-bezier(0.22,1,0.36,1)}',
       '@keyframes dwIn{from{opacity:0;transform:translateY(16px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}',
-      '.dw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--panel-border);background:var(--panel-bg-soft);flex-shrink:0}',
-      '.dw-head h3{font-size:1.05rem;font-weight:900;color:var(--text-dark);display:flex;align-items:center;gap:10px;margin:0}',
+      '.dw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--panel-border);background:var(--panel-bg-soft);flex-shrink:0}',
+      '.dw-head h3{font-size:1.05rem;font-weight:900;color:var(--text-dark);display:flex;align-items:center;gap:8px;margin:0}',
       '.dw-head h3 [data-lucide]{width:20px;height:20px;color:var(--danger)}',
       '.dw-close{width:36px;height:36px;border-radius:50%;background:var(--panel-bg);border:1.5px solid var(--panel-border);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s}',
       '.dw-close:hover{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}',
       '.dw-close [data-lucide]{width:16px;height:16px}',
-      '.dw-stepper{display:flex;gap:6px;padding:14px 22px;border-bottom:1px solid var(--panel-border);background:var(--panel-bg);flex-shrink:0}',
+      '.dw-stepper{display:flex;gap:4px;padding:12px 24px;border-bottom:1px solid var(--panel-border);background:var(--panel-bg);flex-shrink:0}',
       '.dw-dot{flex:1;height:6px;border-radius:4px;background:var(--panel-border-strong);transition:background .3s ease}',
-      '.dw-dot.active{background:linear-gradient(90deg,var(--secondary),var(--primary))}',
+      '.dw-dot.active{background:var(--secondary)}',
       '.dw-dot.done{background:var(--accent)}',
-      '.dw-body{padding:22px;overflow-y:auto;flex:1 1 auto;min-height:0}',
+      '.dw-body{padding:24px;overflow-y:auto;flex:1 1 auto;min-height:0}',
       '.dw-body::-webkit-scrollbar{width:6px}',
       '.dw-body::-webkit-scrollbar-thumb{background:var(--panel-border-strong);border-radius:10px}',
-      '.dw-body h4{font-size:1.02rem;font-weight:900;color:var(--text-dark);margin:0 0 14px;display:flex;align-items:center;gap:8px}',
+      '.dw-body h4{font-size:1.02rem;font-weight:900;color:var(--text-dark);margin:0 0 12px;display:flex;align-items:center;gap:8px}',
       '.dw-body h4 [data-lucide]{width:18px;height:18px;color:var(--secondary)}',
-      '.dw-warn{background:linear-gradient(135deg,rgba(231,76,60,0.10),rgba(231,76,60,0.04));border:1.5px solid rgba(231,76,60,0.30);border-right:4px solid var(--danger);border-radius:12px;padding:14px 16px;margin-bottom:16px}',
-      '.dw-warn-title{font-weight:900;color:var(--danger);font-size:0.95rem;display:flex;align-items:center;gap:6px;margin-bottom:10px}',
+      '.dw-warn{background:rgba(231,76,60,0.10);border:1.5px solid rgba(231,76,60,0.30);border-right:1px solid var(--panel-border);border-radius:12px;padding:12px 16px;margin-bottom:16px}',
+      '.dw-warn-title{font-weight:900;color:var(--danger);font-size:0.95rem;display:flex;align-items:center;gap:4px;margin-bottom:8px}',
       '.dw-warn-title [data-lucide]{width:16px;height:16px}',
       '.dw-warn ul{list-style:none;padding:0;margin:0}',
-      '.dw-warn li{position:relative;padding-right:22px;margin-bottom:6px;font-size:0.86rem;line-height:1.65;color:var(--text-dark)}',
-      '.dw-warn li::before{content:"✕";position:absolute;right:4px;top:0;color:var(--danger);font-weight:900}',
+      '.dw-warn li{position:relative;padding-right:24px;margin-bottom:4px;font-size:0.86rem;line-height:1.65;color:var(--text-dark)}',
+      '.dw-warn li::before{content:"×";position:absolute;right:4px;top:0;color:var(--danger);font-weight:900}',
       '.dw-warn li:last-child{margin-bottom:0}',
-      '.dw-field{margin-bottom:14px}',
-      '.dw-field label{display:block;font-size:0.86rem;font-weight:800;color:var(--text-dark);margin-bottom:6px}',
+      '.dw-field{margin-bottom:12px}',
+      '.dw-field label{display:block;font-size:0.86rem;font-weight:800;color:var(--text-dark);margin-bottom:4px}',
       '.dw-field label .req{color:var(--danger)}',
-      '.dw-field input[type="text"],.dw-field input[type="password"],.dw-field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--panel-border);border-radius:11px;background:var(--panel-bg-soft);color:var(--text-dark);font-family:var(--font);font-size:16px;outline:none;transition:border-color .15s}',
+      '.dw-field input[type="text"],.dw-field input[type="password"],.dw-field textarea{width:100%;padding:12px 12px;border:1.5px solid var(--panel-border);border-radius:11px;background:var(--panel-bg-soft);color:var(--text-dark);font-family:var(--font);font-size:16px;outline:none;transition:border-color .15s}',
       '.dw-field input:focus,.dw-field textarea:focus{border-color:var(--secondary)}',
       '.dw-reasons{display:flex;flex-direction:column;gap:8px}',
-      '.dw-reason{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--panel-border);background:var(--panel-bg-soft);cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--text-dark);transition:all .15s}',
+      '.dw-reason{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--panel-border);background:var(--panel-bg-soft);cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--text-dark);transition:all .15s}',
       '.dw-reason:hover{border-color:var(--secondary)}',
       '.dw-reason.selected{border-color:var(--danger);background:rgba(231,76,60,0.06)}',
       '.dw-reason input[type="radio"]{width:16px;height:16px;accent-color:var(--danger);flex-shrink:0;cursor:pointer}',
       '.dw-reason span{flex:1}',
-      '.dw-checkbox{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--panel-border);background:var(--panel-bg-soft);cursor:pointer;font-size:0.86rem;font-weight:600;color:var(--text-dark);line-height:1.55;transition:all .15s}',
+      '.dw-checkbox{display:flex;align-items:flex-start;gap:8px;padding:12px 12px;border-radius:10px;border:1.5px solid var(--panel-border);background:var(--panel-bg-soft);cursor:pointer;font-size:0.86rem;font-weight:600;color:var(--text-dark);line-height:1.55;transition:all .15s}',
       '.dw-checkbox.checked{border-color:var(--accent);background:var(--accent-soft)}',
       '.dw-checkbox input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}',
-      '.dw-projects-list{max-height:220px;overflow-y:auto;border:1.5px solid var(--panel-border);border-radius:10px;background:var(--panel-bg-soft);padding:6px}',
-      '.dw-project-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--text-dark)}',
+      '.dw-projects-list{max-height:220px;overflow-y:auto;border:1.5px solid var(--panel-border);border-radius:10px;background:var(--panel-bg-soft);padding:4px}',
+      '.dw-project-item{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--text-dark)}',
       '.dw-project-item:hover{background:var(--panel-bg)}',
       '.dw-project-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--secondary);flex-shrink:0}',
       '.dw-projects-actions{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}',
-      '.dw-mini-btn{padding:5px 12px;border-radius:8px;background:var(--panel-bg);border:1px solid var(--panel-border);color:var(--text-dark);font-family:var(--font);font-size:0.78rem;font-weight:700;cursor:pointer}',
+      '.dw-mini-btn{padding:4px 12px;border-radius:8px;background:var(--panel-bg);border:1px solid var(--panel-border);color:var(--text-dark);font-family:var(--font);font-size:0.78rem;font-weight:700;cursor:pointer}',
       '.dw-mini-btn:hover{border-color:var(--secondary);color:var(--secondary-dark)}',
-      '.dw-footer{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--panel-border);background:var(--panel-bg-soft);flex-shrink:0}',
+      '.dw-footer{display:flex;gap:8px;padding:12px 24px;border-top:1px solid var(--panel-border);background:var(--panel-bg-soft);flex-shrink:0}',
       '.dw-footer .btn{flex:1;justify-content:center}',
-      '.dw-info{background:rgba(0,168,204,0.08);border:1px solid rgba(0,168,204,0.25);border-right:3px solid var(--secondary);border-radius:10px;padding:12px 14px;font-size:0.84rem;line-height:1.65;color:var(--text-dark);margin-bottom:14px}',
+      '.dw-info{background:rgba(59,188,247,0.08);border:1px solid rgba(59,188,247,0.25);border-right:1px solid var(--panel-border);border-radius:10px;padding:12px 12px;font-size:0.84rem;line-height:1.65;color:var(--text-dark);margin-bottom:12px}',
       '.dw-info strong{color:var(--primary)}',
       'html[data-theme="dark"] .dw-info strong{color:var(--secondary)}',
-      '.dw-status{display:flex;align-items:center;gap:8px;padding:10px 14px;margin-top:10px;border-radius:10px;font-size:0.84rem;font-weight:700}',
+      '.dw-status{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-top:8px;border-radius:10px;font-size:0.84rem;font-weight:700}',
       '.dw-status.success{background:var(--accent-soft);color:var(--accent-dark)}',
       '.dw-status.error{background:var(--danger-soft);color:var(--danger)}',
       '.dw-status.loading{background:var(--warning-soft);color:var(--warning-dark)}',
       '.dw-status [data-lucide]{width:15px;height:15px;flex-shrink:0}',
       '.dw-status.loading [data-lucide]{animation:dwSpin 1s linear infinite}',
       '@keyframes dwSpin{to{transform:rotate(360deg)}}',
-      '.dw-final-warn{background:linear-gradient(135deg,rgba(231,76,60,0.14),rgba(231,76,60,0.05));border:2px solid rgba(231,76,60,0.40);border-radius:12px;padding:18px 16px;text-align:center;margin-bottom:16px}',
-      '.dw-final-icon{width:56px;height:56px;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}',
+      '.dw-final-warn{background:rgba(231,76,60,0.14);border:2px solid rgba(231,76,60,0.40);border-radius:12px;padding:16px 16px;text-align:center;margin-bottom:16px}',
+      '.dw-final-icon{width:56px;height:56px;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}',
       '.dw-final-icon [data-lucide]{width:28px;height:28px}',
-      '.dw-final-warn h4{font-size:1rem;font-weight:900;color:var(--danger);margin:0 0 6px}',
+      '.dw-final-warn h4{font-size:1rem;font-weight:900;color:var(--danger);margin:0 0 4px}',
       '.dw-final-warn p{font-size:0.85rem;color:var(--text-dark);margin:0;line-height:1.7}',
-      '@media (max-width:560px){.dw-panel{border-radius:16px}.dw-head{padding:14px 16px}.dw-body{padding:16px}.dw-footer{padding:12px 16px}}'
+      '@media (max-width:560px){.dw-panel{border-radius:16px}.dw-head{padding:12px 16px}.dw-body{padding:16px}.dw-footer{padding:12px 16px}}'
     ].join('\n');
     var s = document.createElement('style');
     s.id = STYLE_ID;
@@ -237,7 +237,7 @@
 
     icon();
 
-    // Reason click — NO re-render (this was causing the freeze)
+    // Reason click، NO re-render (this was causing the freeze)
     overlay.querySelectorAll('.dw-reason').forEach(function(label){
       label.addEventListener('click', function(e){
         e.preventDefault();
@@ -313,8 +313,8 @@
           '<button type="button" class="dw-close" data-dw-close aria-label="إغلاق"><i data-lucide="x"></i></button>' +
         '</div>' +
         stepper(2) +
-        '<div class="dw-body" style="text-align:center;padding:40px 20px;">' +
-          '<div class="spinner" style="width:32px;height:32px;border:3px solid var(--panel-border);border-top-color:var(--secondary);border-radius:50%;animation:dwSpin 0.8s linear infinite;margin:0 auto 14px;"></div>' +
+        '<div class="dw-body" style="text-align:center;padding:32px 16px;">' +
+          '<div class="spinner" style="width:32px;height:32px;border:3px solid var(--panel-border);border-top-color:var(--secondary);border-radius:50%;animation:dwSpin 0.8s linear infinite;margin:0 auto 12px;"></div>' +
           '<p style="color:var(--text-muted);font-size:0.88rem;font-weight:600;">جاري تحميل قائمة مشاريعك...</p>' +
         '</div>' +
       '</div>';
@@ -334,7 +334,7 @@
     var subscriptionWarning = '';
     if (isPaid) {
       subscriptionWarning =
-        '<div class="dw-warn" style="background:linear-gradient(135deg,rgba(255,183,3,0.10),rgba(255,183,3,0.04));border-color:rgba(255,183,3,0.30);border-right-color:var(--warning);">' +
+        '<div class="dw-warn" style="background:rgba(255,183,3,0.10);border-color:rgba(255,183,3,0.30);border-right-color:var(--warning);">' +
           '<div class="dw-warn-title" style="color:var(--warning-dark);">' +
             '<i data-lucide="alert-triangle"></i> اشتراكك النشط سيُلغى' +
           '</div>' +
@@ -366,13 +366,13 @@
             '<button type="button" class="dw-mini-btn" data-dw-select="invert">عكس التحديد</button>' +
           '</div>' +
           '<div class="dw-projects-list">' + items + '</div>' +
-          '<div style="font-size:0.76rem;color:var(--text-muted);font-weight:600;margin-top:6px;" id="dwSelCount">' + fmtNum(Wizard.selectedIds.length) + ' من ' + fmtNum(Wizard.projects.length) + ' مشروع محدد</div>' +
+          '<div style="font-size:0.76rem;color:var(--text-muted);font-weight:600;margin-top:4px;" id="dwSelCount">' + fmtNum(Wizard.selectedIds.length) + ' من ' + fmtNum(Wizard.projects.length) + ' مشروع محدد</div>' +
         '</div>' +
         '<button type="button" class="btn btn-primary" id="dwDownloadBtn" style="width:100%;margin-top:4px;"><i data-lucide="download"></i> تحميل المشاريع المحددة كـ ZIP</button>' +
         '<div id="dwDownloadStatus"></div>';
     } else {
       exportSection =
-        '<div class="dw-info" style="text-align:center;"><strong>لا توجد مشاريع لتصديرها.</strong><br>الحساب فارغ — يمكنك المتابعة مباشرة للحذف.</div>';
+        '<div class="dw-info" style="text-align:center;"><strong>لا توجد مشاريع لتصديرها.</strong><br>الحساب فارغ، يمكنك المتابعة مباشرة للحذف.</div>';
     }
 
     overlay.innerHTML =
@@ -517,7 +517,7 @@
       }
       if (dlBtn) {
         dlBtn.disabled = false;
-        dlBtn.innerHTML = '<i data-lucide="check-circle-2"></i> تم التحميل — يمكنك المتابعة';
+        dlBtn.innerHTML = '<i data-lucide="check-circle-2"></i> تم التحميل، يمكنك المتابعة';
       }
       icon();
       Tico.toast('success', 'تم تصدير مشاريعك بنجاح');

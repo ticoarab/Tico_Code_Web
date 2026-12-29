@@ -1,5 +1,5 @@
 /**
- * 11-notifications.js — Notifications badge + list + popup queue
+ * 11-notifications.js، Notifications badge + list + popup queue
  * Uses /api/user-notifications (not admin-notifications)
  */
 (function(){

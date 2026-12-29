@@ -1,5 +1,5 @@
 /**
- * 02-api.js — API wrapper + Toast + Button helpers + Char counter
+ * 02-api.js، API wrapper + Toast + Button helpers + Char counter
  */
 (function(){
   'use strict';
