@@ -177,7 +177,7 @@
       if (!list) return;
       var keys = Object.keys(TicoEditor.state.files);
       if (keys.length === 0) {
-        list.innerHTML = '<li style="color:var(--text-muted);padding:14px 16px;justify-content:center;font-weight:600;">لا توجد ملفات</li>';
+        list.innerHTML = '<li style="color:var(--text-muted);padding:12px 16px;justify-content:center;font-weight:600;">لا توجد ملفات</li>';
         TicoEditor.refreshIcons();
         return;
       }

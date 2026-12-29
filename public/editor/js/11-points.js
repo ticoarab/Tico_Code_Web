@@ -292,7 +292,7 @@
 
       // ----- التكاليف -----
       html += '<div class="pm-section">';
-      html += '  <h4><i data-lucide="coins"></i> كم تكلف كل عملية؟</h4>';
+      html += '  <h4><i data-lucide="coins"></i> كم تكلف كل عملية في خطة (' + ({free:'المجانية',pro:'Pro',business:'Business'}[this.getUserPlan()] || 'المجانية') + ')؟</h4>';
       html += '  <div class="pm-costs">';
       html += '    <div class="pm-cost-row"><span><i data-lucide="smartphone"></i> بناء APK</span><b>' + (unlimited ? 'بدون نقاط' : pointsLabel(this.costs.apk)) + '</b></div>';
       html += '    <div class="pm-cost-row disabled"><span><i data-lucide="monitor"></i> بناء EXE <em>قريباً</em></span><b>' + (unlimited ? 'بدون نقاط' : pointsLabel(this.costs.exe)) + '</b></div>';

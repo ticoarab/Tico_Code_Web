@@ -559,7 +559,7 @@
         ['الأيقونة', hasIcon ? 'مخصصة' : 'الافتراضية'],
         ['تشغيل بدون إنترنت', el('featOffline').checked ? 'مفعّل' : 'معطّل'],
         ['العلامة المائية', el('featWatermark').checked ? 'تظهر' : 'بدون علامة'],
-        ['التكلفة', unlimited ? 'بدون نقاط' : (cost + (cost === 1 ? ' نقطة' : ' نقاط'))]
+        ['التكلفة في خطة (' + ({free:'المجانية',pro:'Pro',business:'Business'}[P.getUserPlan()] || 'المجانية') + ')', unlimited ? 'بدون نقاط' : (cost + (cost === 1 ? ' نقطة' : ' نقاط'))]
       ];
       el('apkSummary').innerHTML = rows.map(function(r){
         return '<div class="exp-sum-row"><span>' + TicoEditor.escapeHtml(r[0]) + '</span><b' + (r[2] ? ' dir="ltr"' : '') + '>' + TicoEditor.escapeHtml(r[1]) + '</b></div>';
