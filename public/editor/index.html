@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-<title>المحرر | تيكو كود — Tico Code</title>
-<meta name="description" content="محرر أكواد تيكو كود — اكتب HTML و CSS و JavaScript مع معاينة حية وحفظ تلقائي." />
+<title>المحرر | تيكو كود</title>
+<meta name="description" content="محرر أكواد تيكو كود، اكتب HTML و CSS و JavaScript مع معاينة حية وحفظ تلقائي." />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" type="image/png" href="/assets/logo.png" />
 <link rel="apple-touch-icon" href="/assets/logo.png" />
@@ -21,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="dns-prefetch" href="https://unpkg.com" />
 <link rel="dns-prefetch" href="https://esm.sh" />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <script type="importmap">
@@ -63,7 +64,7 @@
     </div>
   </div>
 <div class="header-right">
-  <button class="points-badge" id="pointsBadge" type="button" title="نقاط البناء — اضغط للتفاصيل" aria-label="نقاط البناء" aria-haspopup="dialog">
+  <button class="points-badge" id="pointsBadge" type="button" title="نقاط البناء، اضغط للتفاصيل" aria-label="نقاط البناء" aria-haspopup="dialog">
     <i data-lucide="gem" class="point-icon"></i>
     <span class="point-value">
       <span id="goldCount">0</span><span class="point-max" id="goldMax">/15</span>
@@ -334,7 +335,7 @@
             <div class="feature-head">
               <span class="feature-icon"><i data-lucide="wifi-off"></i></span>
               <div class="feature-text"><strong>تشغيل بدون إنترنت <span class="premium-tag"><i data-lucide="crown"></i> Pro / Business</span></strong>
-                <small>يعمل التطبيق على كل الأجهزة بدون اتصال. إذا تركته معطلاً فسيحتاج التطبيق إلى الإنترنت لفتحه، وإذا فتحه المستخدم بدون إنترنت تظهر له نافذة تخبره أن الإنترنت غير متوفر.</small></div>
+                <small>عند تفعيله: تُحفظ ملفات مشروعك داخل التطبيق فيفتح ويعمل بدون إنترنت. إذا تركته معطلاً: يحتاج التطبيق إلى الإنترنت ليفتح، ومن يفتحه دون اتصال تظهر له نافذة تخبره أن الإنترنت غير متوفر.</small></div>
               <label class="toggle-switch"><input type="checkbox" id="featOffline" /><span class="toggle-slider"></span></label>
             </div>
             <div class="feature-lock" id="featOfflineLock"><i data-lucide="lock"></i><span>هذه الميزة للخطط المدفوعة فقط.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
@@ -343,7 +344,7 @@
             <div class="feature-head">
               <span class="feature-icon"><i data-lucide="droplets"></i></span>
               <div class="feature-text"><strong>علامة Tico Code المائية <span class="premium-tag"><i data-lucide="crown"></i> إزالتها لـ Pro / Business</span></strong>
-                <small>التطبيقات المبنية بالخطة المجانية تحمل علامة صغيرة في زاوية الشاشة. لا تُزال إلا في الخطط المدفوعة.</small></div>
+                <small>عند تفعيله: تظهر علامة Tico Code صغيرة في زاوية تطبيقك. إذا عطلته (Pro أو Business): يظهر تطبيقك بدون أي علامة.</small></div>
               <label class="toggle-switch"><input type="checkbox" id="featWatermark" checked /><span class="toggle-slider"></span></label>
             </div>
             <div class="feature-lock" id="featWatermarkLock"><i data-lucide="lock"></i><span>العلامة المائية إجبارية في الخطة المجانية.</span><a href="/dashboard/subscription" target="_blank" rel="noopener">الترقية</a></div>
@@ -546,6 +547,7 @@
 <script src="/editor/js/11-points.js" defer></script>
 <script src="/editor/js/12-presence.js" defer></script>
 <script src="/editor/js/05-editor-core.js" type="module"></script>
+<script src="/editor/js/13-fixes.js" defer></script>
 
 <script src="/assets/js/pwa.js" defer></script>
 </body>
