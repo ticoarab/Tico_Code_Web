@@ -290,7 +290,7 @@
     html += '<div class="sp-grid">';
 
     html += '<div class="sp-card">';
-    html += '  <div class="sp-card-head"><span class="sp-card-icon"><i data-lucide="coins"></i></span><div class="sp-card-title"><h3>كم تكلف كل عملية؟</h3><p>ما يُخصم عند كل تصدير</p></div></div>';
+    html += '  <div class="sp-card-head"><span class="sp-card-icon"><i data-lucide="coins"></i></span><div class="sp-card-title"><h3>كم تكلف كل عملية في خطتك (' + ((Tico.const.PLAN_LIMITS[Tico.state.plan] || Tico.const.PLAN_LIMITS.free).labelAr) + ')؟</h3><p>ما يُخصم عند كل تصدير</p></div></div>';
     html += '  <div class="sp-costs">';
     html += costRow('smartphone', 'بناء APK', unlimited ? 'بدون نقاط' : pts(costs.apk, fmt), false, false);
     html += costRow('monitor', 'بناء EXE', unlimited ? 'بدون نقاط' : pts(costs.exe, fmt), false, true);

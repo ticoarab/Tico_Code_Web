@@ -797,7 +797,10 @@
     }
 
     var nameInput = document.getElementById('importProjectName');
-    if (nameInput) nameInput.value = '';
+    if (nameInput) {
+      nameInput.value = '';
+      nameInput.dataset.auto = '1'; // حقل آلي حتى يكتب المستخدم فيه
+    }
     var descInput = document.getElementById('importProjectDesc');
     if (descInput) descInput.value = '';
 
@@ -845,7 +848,8 @@
       updateImportFileCard(file);
 
       var nameInput = document.getElementById('importProjectName');
-      if (nameInput && !nameInput.value) {
+      if (nameInput && (nameInput.dataset.auto === '1' || !nameInput.value.trim())) {
+        nameInput.dataset.auto = '1';
         nameInput.value = file.name.replace(/\.[^.]+$/, '').substring(0, Tico.const.MAX_NAME);
         Tico.updateCharCount('#importProjectName', '#importProjectNameCount', Tico.const.MAX_NAME);
       }
@@ -935,10 +939,16 @@
         Tico.state.importContent = null;
         updateImportFileCard(null);
         if (fileInput) fileInput.value = '';
+      if (nameInput && nameInput.dataset.auto === '1') {
+        nameInput.value = '';
+        Tico.updateCharCount('#importProjectName', '#importProjectNameCount', Tico.const.MAX_NAME);
+      }
       });
     }
 
     if (nameInput) nameInput.addEventListener('input', function() {
+      // تعديل بشري يثبّت الاسم، وتفريغ الحقل يعيده آلياً
+      nameInput.dataset.auto = nameInput.value.trim() ? '0' : '1';
       Tico.updateCharCount('#importProjectName', '#importProjectNameCount', Tico.const.MAX_NAME);
     });
 
