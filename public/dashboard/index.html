@@ -154,7 +154,7 @@
       </div>
 
       <div class="section-header">
-        <h3><span>مشاريعك الأخيرة</span></h3>
+        <h3><i data-lucide="clock-3"></i> <span>مشاريعك الأخيرة</span></h3>
         <button type="button" class="btn btn-ghost btn-sm" data-nav="projects">
           <span>عرض الكل</span>
           <i data-lucide="arrow-left"></i>
@@ -165,6 +165,7 @@
 
     <section id="page-projects" class="page">
       <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="folder-open"></i></div>
         <div class="page-title-text">
           <h2>مشاريعي</h2>
           <p id="projectsCountLabel">إدارة جميع مشاريعك</p>
@@ -205,6 +206,7 @@
 
     <section id="page-subscription" class="page">
       <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="crown"></i></div>
         <div class="page-title-text">
           <h2>الاشتراك</h2>
           <p>خطتك ونقاطك وسجل مدفوعاتك</p>
@@ -215,6 +217,7 @@
 
     <section id="page-settings" class="page">
       <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="settings"></i></div>
         <div class="page-title-text">
           <h2>الإعدادات</h2>
           <p>بيانات حسابك وكلمة المرور ومظهر لوحة التحكم</p>
@@ -225,6 +228,7 @@
 
     <section id="page-admin" class="page">
       <div class="page-title">
+        <div class="page-title-icon"><i data-lucide="shield-check"></i></div>
         <div class="page-title-text">
           <h2>لوحة المشرف</h2>
           <p>نظرة سريعة على حالة المنصة</p>
@@ -268,7 +272,7 @@
 <div class="modal" id="createProjectModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>مشروع جديد</span></h3>
+      <h3><i data-lucide="plus-circle"></i> <span>مشروع جديد</span></h3>
       <button type="button" class="modal-close" data-close-modal="createProjectModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -299,7 +303,7 @@
 <div class="modal" id="editProjectModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>تعديل المشروع</span></h3>
+      <h3><i data-lucide="pencil"></i> <span>تعديل المشروع</span></h3>
       <button type="button" class="modal-close" data-close-modal="editProjectModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -329,13 +333,14 @@
 <div class="modal" id="deleteProjectModal" aria-hidden="true">
   <div class="modal-box modal-sm">
     <div class="modal-head">
-      <h3><span>تأكيد الحذف</span></h3>
+      <h3><i data-lucide="alert-triangle"></i> <span>تأكيد الحذف</span></h3>
       <button type="button" class="modal-close" data-close-modal="deleteProjectModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
     </div>
     <div class="modal-body">
       <div class="confirm-box">
+        <div class="confirm-icon"><i data-lucide="trash-2"></i></div>
         <div class="confirm-title">حذف المشروع نهائياً</div>
         <p class="confirm-desc">سيتم حذف المشروع التالي وجميع ملفاته:</p>
         <div class="confirm-name" id="deleteProjectNameDisplay">-</div>
@@ -353,7 +358,7 @@
 <div class="modal" id="importProjectModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>استيراد مشروع</span></h3>
+      <h3><i data-lucide="upload"></i> <span>استيراد مشروع</span></h3>
       <button type="button" class="modal-close" data-close-modal="importProjectModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -412,7 +417,7 @@
 <div class="modal" id="changePasswordModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>تغيير كلمة المرور</span></h3>
+      <h3><i data-lucide="key-round"></i> <span>تغيير كلمة المرور</span></h3>
       <button type="button" class="modal-close" data-close-modal="changePasswordModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -510,7 +515,7 @@
 <div class="modal" id="changeUsernameModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>تغيير اسم المستخدم</span></h3>
+      <h3><i data-lucide="user"></i> <span>تغيير اسم المستخدم</span></h3>
       <button type="button" class="modal-close" data-close-modal="changeUsernameModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -554,7 +559,7 @@
 <div class="modal" id="changeEmailModal" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3><span>تغيير البريد الإلكتروني</span></h3>
+      <h3><i data-lucide="mail"></i> <span>تغيير البريد الإلكتروني</span></h3>
       <button type="button" class="modal-close" data-close-modal="changeEmailModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -637,7 +642,7 @@
 <div class="modal" id="deleteAccountModal" aria-hidden="true">
   <div class="modal-box modal-sm">
     <div class="modal-head">
-      <h3><span>حذف الحساب</span></h3>
+      <h3><i data-lucide="user-x"></i> <span>حذف الحساب</span></h3>
       <button type="button" class="modal-close" data-close-modal="deleteAccountModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -645,6 +650,7 @@
     <form id="deleteAccountForm" autocomplete="off">
       <div class="modal-body">
         <div class="confirm-box" style="margin-bottom:14px;">
+          <div class="confirm-icon"><i data-lucide="user-x"></i></div>
           <div class="confirm-title">هل أنت متأكد تماماً؟</div>
           <p class="confirm-desc">سيتم حذف حسابك و<strong>جميع مشاريعك</strong> نهائياً. لا يمكن التراجع.</p>
         </div>
@@ -669,7 +675,7 @@
 <div class="modal" id="notificationsModal" aria-hidden="true">
   <div class="modal-box modal-lg">
     <div class="modal-head">
-      <h3><span>الإشعارات</span></h3>
+      <h3><i data-lucide="bell"></i> <span>الإشعارات</span></h3>
       <button type="button" class="modal-close" data-close-modal="notificationsModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
@@ -683,13 +689,14 @@
 <div class="modal" id="logoutModal" aria-hidden="true">
   <div class="modal-box modal-sm">
     <div class="modal-head">
-      <h3><span>تسجيل الخروج</span></h3>
+      <h3><i data-lucide="log-out"></i> <span>تسجيل الخروج</span></h3>
       <button type="button" class="modal-close" data-close-modal="logoutModal" aria-label="إغلاق">
         <i data-lucide="x"></i>
       </button>
     </div>
     <div class="modal-body">
       <div class="confirm-box">
+        <div class="confirm-icon info"><i data-lucide="log-out"></i></div>
         <div class="confirm-title">هل تريد تسجيل الخروج؟</div>
         <p class="confirm-desc">سنُخرجك من حسابك على هذا الجهاز. يمكنك الدخول مرة أخرى في أي وقت.</p>
       </div>
