@@ -788,7 +788,6 @@ html[data-theme="dark"]{--bg:#0F172A;--panel-bg:#16213a;--panel-bg-soft:#1c2944;
 h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:0}h1{font-size:1.75rem;font-weight:800}h2{font-weight:700}h3,h4{font-weight:600}body{font-weight:400}
 .hero-title,.hero-title span{color:var(--text-dark);background:none;-webkit-text-fill-color:currentColor}
 .hero-section{background:var(--panel-bg);border:1px solid var(--panel-border);box-shadow:none}.hero-section::before,.hero-section::after{display:none}
-.page-title-icon,.modal-head h3 [data-lucide],.section-header h3 [data-lucide],.confirm-icon,#pwPaneForgot .as-hint{display:none!important}
 [class*="card"],.hero-section,.adm-section{border-color:var(--panel-border)!important}
 .btn,.sort-btn,.icon-btn,.file-card-btn{border-radius:8px}
 .btn-primary,.btn-accent,.sidebar-nav a.active,.sidebar-nav a.active [data-lucide]{color:#fff}
@@ -810,3 +809,16 @@ html:not(.ready) body::before{top:16px;right:5%;width:90%;height:48px;border-rad
 .adm-live,.notif-dot{background:#27CF6F}
 .toast.success [data-lucide]{color:#27CF6F}
 html[data-theme="dark"] .user-avatar{background:#12C3FE;color:#02325B}
+
+/* القائمة الجانبية ثابتة عند فتح النوافذ */
+html{scrollbar-gutter:stable}
+/* تمرير المؤشر: تغيير لون فقط دون حركة */
+.btn,.icon-btn,.user-chip,.sort-btn,.file-card-btn,.project-card,.project-card button,.sidebar-nav a,.bottom-nav a,.modal-close{transition:background-color .15s,border-color .15s,color .15s}
+@media (hover:hover){
+.btn-primary:hover:not(:disabled),.btn-accent:hover:not(:disabled){background:#0a4a7f}
+html[data-theme="dark"] .btn-primary:hover:not(:disabled),html[data-theme="dark"] .btn-accent:hover:not(:disabled){background:#6fdbff}
+.btn-secondary:hover:not(:disabled),.btn-ghost:hover:not(:disabled),.sort-btn:hover,.file-card-btn:hover,.icon-btn:hover,.user-chip:hover,.project-card button:hover:not(:disabled){background-color:rgba(18,195,254,.16);border-color:#12C3FE}
+.btn-danger:hover:not(:disabled){background:#a93226;color:#fff}
+.project-card:hover{background-color:rgba(18,195,254,.07);border-color:#12C3FE!important}
+}
+.btn:hover,.project-card:hover,.project-card button:hover{transform:none!important}
