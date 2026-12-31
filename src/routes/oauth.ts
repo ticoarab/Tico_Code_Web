@@ -681,6 +681,9 @@ oauth.get('/:provider/callback', async (c) => {
     return c.redirect(`/signup?${q.toString()}`);
   }
 
+  // من صفحة إنشاء الحساب: الحساب موجود، فلا ندخله من هنا بل نوجّهه لصفحة الدخول
+  if (returnPath === '/signup') return c.redirect('/signup?oauth_exists=1');
+
   await finalizeLogin(c, result.userId, result.username, result.email);
 
   try {
