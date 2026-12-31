@@ -1,0 +1,37 @@
+/* هوية صفحات الهبوط: نفس ألوان وخطوط الدخول ولوحة التحكم */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
+:root{--tl-bg:#fff;--tl-text:#0F172A;--tl-line:#dbe1e8;--tl-main:#02325B;--tl-on:#fff}
+html[data-theme="dark"]{--tl-bg:#16213a;--tl-text:#fff;--tl-line:#33415c;--tl-main:#12C3FE;--tl-on:#02325B}
+html body{font-family:'IBM Plex Sans Arabic',sans-serif!important;background:#f7f9fb}
+html[data-theme="dark"] body{background:#0F172A}
+body h1,body h2,body h3{font-family:'Alexandria',sans-serif}
+body h1,body h1 *,body h2 *{background:none!important;-webkit-text-fill-color:currentColor!important}
+.tl-header{position:sticky;top:0;z-index:1000;background:var(--tl-bg);border-bottom:1px solid var(--tl-line);color:var(--tl-text)}
+.tl-inner{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tl-brand{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;line-height:1.3}
+.tl-brand img{border-radius:8px}.tl-brand b{display:block;font-family:'Alexandria',sans-serif}.tl-brand small{display:block;font-size:11px;opacity:.7}
+.tl-nav{display:flex;gap:4px}.tl-nav a{display:flex;align-items:center;gap:4px;padding:8px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px}
+.tl-nav a[aria-current]{background:rgba(18,195,254,.16);font-weight:700}
+.tl-header svg{width:16px;height:16px}
+.tl-actions{display:flex;gap:8px}
+.tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:40px;padding:0 12px;border:1px solid var(--tl-line);border-radius:8px;background:none;color:inherit;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tl-btn[hidden]{display:none}.tl-btn.tl-main{background:var(--tl-main);border-color:var(--tl-main);color:var(--tl-on)}
+.tl-nav a:hover,.tl-btn:not(.tl-main):hover{background:rgba(18,195,254,.16)}.tl-btn.tl-main:hover{filter:brightness(1.25)}
+.tl-menu{display:none}
+@media (max-width:1100px){.tl-menu{display:inline-flex}.tl-nav{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;padding:8px 16px;background:var(--tl-bg);border-bottom:1px solid var(--tl-line)}.tl-header.open .tl-nav{display:flex}}
+@media (max-width:560px){.tl-brand small,.tl-btn[data-who] svg{display:none}.tl-btn{padding:0 8px;font-size:13px}.tl-brand b{font-size:13px}}
+/* البنود العشرون: بلا زخارف أو شارات أو ظهور متحرك */
+.sparkles,.sparkle,.blob,.liquid-bg,.bg-blobs,.hero-badge,.section-badge,.section-tag,.eyebrow,.cursor-glow{display:none!important}
+.reveal,.fade-up,.fade-in,.animate-on-scroll,[data-reveal],[data-aos]{opacity:1!important;transform:none!important;animation:none!important}
+/* عزل الرأس عن تنسيقات الصفحات القديمة */
+.tl-header .tl-inner{flex-direction:row;height:auto}
+.tl-header .tl-actions{flex:none;margin:0;min-width:0}
+.tl-header .tl-actions .tl-btn{width:auto;height:40px;margin:0;border-radius:8px;box-shadow:none;transform:none}
+.tl-header .tl-brand{min-width:0;margin:0;white-space:nowrap}
+@media (max-width:420px){.tl-inner{padding:8px}.tl-brand span{display:none}}
+/* لا شارات فوق العناوين ولا توهج */
+.pricing-hero-badge,.section-eyebrow,.level-badge,.floating-chip{display:none!important}
+.floating-cta,.floating-cta *,.btn,.btn:hover{box-shadow:none!important;text-shadow:none!important}
+.btn:hover,[class*="card"]:hover{transform:none!important}
+.faq-chip.active{background:var(--tl-main)!important;color:var(--tl-on)!important}
+.badge:has(+ h1),.badge:has(+ h2){display:none!important}
