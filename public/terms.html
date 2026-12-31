@@ -20,7 +20,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>شروط الاستخدام | تيكو كود</title>
-<meta name="description" content="شروط استخدام منصة تيكو كود — التزاماتك وحقوقك عند استخدام المنصة. للاستفسارات: legal@ticoarab.com" />
+<meta name="description" content="شروط استخدام منصة تيكو كود، التزاماتك وحقوقك عند استخدام المنصة. للاستفسارات: legal@ticoarab.com" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://tico-code-web.ticoarab.workers.dev/terms" />
 <meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
@@ -29,23 +29,23 @@
 <link rel="apple-touch-icon" href="/assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/app.css" />
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 <style>
-body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
+body { padding-top: calc(48px + var(--safe-top)); padding-bottom: 32px; }
 .simple-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: calc(56px + var(--safe-top)); padding-top: var(--safe-top);
-  padding-left: calc(20px + var(--safe-left));
-  padding-right: calc(20px + var(--safe-right));
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  
+  
   border-bottom: 1px solid var(--panel-border);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.simple-header .logo { display: flex; align-items: center; gap: 10px; }
+.simple-header .logo { display: flex; align-items: center; gap: 8px; }
 .simple-header .logo-icon {
   width: 36px; height: 36px; border-radius: 10px;
   background: var(--gradient-main); display: flex; align-items: center;
@@ -57,8 +57,8 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .simple-header .logo-text .en { font-size: 0.55rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1.2px; }
 .simple-header .actions { display: flex; align-items: center; gap: 8px; }
 .simple-header .back-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 14px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 8px 12px; border-radius: var(--radius-pill);
   background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
   color: var(--text-dark); font-weight: 700; font-size: 0.82rem;
   transition: border-color .2s, color .2s;
@@ -71,11 +71,11 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center;
   transition: transform .2s, border-color .2s, color .2s;
 }
-.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary); transform: rotate(15deg); }
+.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary);  }
 .theme-toggle [data-lucide] { width: 18px; height: 18px; }
 
 .page-hero {
-  padding: 50px 0 30px;
+  padding: 48px 0 32px;
   background: var(--gradient-hero);
   border-bottom: 1px solid var(--panel-border);
   position: relative; overflow: hidden;
@@ -84,7 +84,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .page-hero .badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--glass-bg-strong); border: 1px solid var(--panel-border);
-  padding: 7px 16px; border-radius: var(--radius-pill);
+  padding: 8px 16px; border-radius: var(--radius-pill);
   font-size: 0.78rem; font-weight: 700; color: var(--secondary-dark);
   margin-bottom: 16px;
 }
@@ -92,10 +92,10 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .page-hero h1 {
   font-size: clamp(1.7rem, 3.5vw, 2.4rem);
   font-weight: 900; color: var(--text-dark);
-  letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px;
+  letter-spacing: -1px; line-height: 1.2; margin-bottom: 8px;
 }
 .page-hero h1 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: var(--primary);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -104,35 +104,35 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   max-width: 720px;
 }
 
-.legal-wrap { padding: 40px 0 60px; }
+.legal-wrap { padding: 32px 0 64px; }
 .legal-card {
   background: var(--panel-bg); border: 1.5px solid var(--panel-border);
-  border-radius: var(--radius-lg); padding: 40px 44px;
+  border-radius: var(--radius-lg); padding: 32px 48px;
   box-shadow: var(--glass-shadow); max-width: 960px; margin: 0 auto;
 }
 .legal-meta-top {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--secondary-soft); color: var(--secondary-dark);
-  border: 1px solid rgba(0,168,204,0.2);
-  padding: 7px 16px; border-radius: var(--radius-pill);
-  font-size: 0.78rem; font-weight: 700; margin-bottom: 28px;
+  border: 1px solid rgba(18,195,254,0.2);
+  padding: 8px 16px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 24px;
 }
 .legal-meta-top [data-lucide] { width: 14px; height: 14px; }
-.legal-section { margin-bottom: 30px; }
+.legal-section { margin-bottom: 32px; }
 .legal-section:last-of-type { margin-bottom: 0; }
 .legal-section h2 {
   font-size: 1.25rem; font-weight: 800; color: var(--text-dark);
-  margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
-  line-height: 1.35; padding-bottom: 10px;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  line-height: 1.35; padding-bottom: 8px;
   border-bottom: 2px solid var(--panel-border);
 }
 .legal-section h2 [data-lucide] { width: 20px; height: 20px; color: var(--secondary); flex-shrink: 0; }
 .legal-section p {
-  color: var(--text-dark); margin-bottom: 10px;
+  color: var(--text-dark); margin-bottom: 8px;
   font-size: 0.94rem; line-height: 1.85;
 }
 .legal-section p:last-child { margin-bottom: 0; }
-.legal-section ul { list-style: none; margin: 10px 0 12px; padding: 0; }
+.legal-section ul { list-style: none; margin: 8px 0 12px; padding: 0; }
 .legal-section ul li {
   margin-bottom: 8px; position: relative; padding-right: 24px;
   line-height: 1.8; color: var(--text-dark); font-size: 0.92rem;
@@ -153,11 +153,11 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
 .info-box {
   display: flex; gap: 12px;
   background: var(--secondary-soft);
-  border-right: 4px solid var(--secondary);
-  padding: 14px 18px; border-radius: var(--radius-sm);
-  margin: 14px 0;
+  border-right:1px solid var(--panel-border);
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  margin: 12px 0;
 }
-.info-box [data-lucide] { color: var(--secondary); flex-shrink: 0; width: 20px; height: 20px; margin-top: 3px; }
+.info-box [data-lucide] { color: var(--secondary); flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; }
 .info-box.warning { background: rgba(255,183,3,0.10); border-right-color: var(--warning); }
 .info-box.warning [data-lucide] { color: var(--warning); }
 .info-box.danger { background: var(--danger-soft); border-right-color: var(--danger); }
@@ -165,11 +165,11 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
 .info-box p { margin: 0 !important; font-size: 0.9rem; line-height: 1.75; }
 .info-box .info-box-title {
   font-weight: 800; color: var(--text-dark);
-  display: block; margin-bottom: 3px;
+  display: block; margin-bottom: 4px;
 }
 
 .email-badge {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
   background: var(--panel-bg-soft); border: 1px solid var(--panel-border);
   padding: 4px 12px; border-radius: var(--radius-pill);
   font-family: 'SF Mono', 'Courier New', monospace;
@@ -179,34 +179,34 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
 .email-badge [data-lucide] { width: 13px; height: 13px; color: var(--secondary); }
 
 .legal-footer-meta {
-  margin-top: 34px; padding-top: 22px;
+  margin-top: 32px; padding-top: 24px;
   border-top: 1px solid var(--panel-border);
   font-size: 0.84rem; color: var(--text-muted);
   display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 10px;
+  flex-wrap: wrap; gap: 8px;
 }
 .legal-footer-meta strong { color: var(--text-dark); }
 .legal-footer-meta .meta-right {
-  display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px; font-weight: 600;
 }
 .legal-footer-meta .meta-right [data-lucide] { width: 14px; height: 14px; color: var(--accent); }
 
 .simple-footer {
   background: var(--primary-dark); color: rgba(255,255,255,0.7);
-  padding: 20px; text-align: center; font-size: 0.82rem;
+  padding: 16px; text-align: center; font-size: 0.82rem;
 }
 .simple-footer strong { color: #fff; }
 
 @media (max-width: 768px) {
-  .page-hero { padding: 36px 0 24px; }
+  .page-hero { padding: 32px 0 24px; }
   .page-hero h1 { font-size: 1.7rem; }
   .page-hero .sub { font-size: 0.92rem; }
-  .legal-wrap { padding: 28px 0 40px; }
-  .legal-card { padding: 26px 20px; border-radius: var(--radius); }
+  .legal-wrap { padding: 24px 0 32px; }
+  .legal-card { padding: 24px 16px; border-radius: var(--radius); }
   .legal-section h2 { font-size: 1.08rem; }
   .legal-section p { font-size: 0.88rem; }
   .legal-section ul li { font-size: 0.86rem; }
-  .info-box { padding: 12px 14px; }
+  .info-box { padding: 12px 12px; }
   .info-box p { font-size: 0.86rem; }
 }
 @media (max-width: 480px) {
@@ -216,24 +216,12 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
 }
 </style>
   <link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="/assets/css/landing.css" />
+<script src="/assets/js/site-config.js"></script>
 </head>
 <body>
 
-<header class="simple-header">
-  <a href="/" class="logo">
-    <span class="logo-icon"><img src="/assets/logo.png" alt="تيكو كود" /></span>
-    <div class="logo-text"><span class="ar">تيكو كود</span><span class="en">TICO CODE</span></div>
-  </a>
-  <div class="actions">
-    <a href="/" class="back-link">
-      <i data-lucide="arrow-right"></i>
-      <span>الرئيسية</span>
-    </a>
-    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
-      <i data-lucide="moon"></i>
-    </button>
-  </div>
-</header>
+<script src="/assets/js/landing-header.js"></script>
 
 <section class="page-hero">
   <div class="container">
@@ -423,15 +411,15 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
         <h2><i data-lucide="mail"></i> 16. قنوات التواصل الرسمية</h2>
         <p>لضمان وصول استفسارك إلى الفريق المناسب، نرجو استخدام البريد الإلكتروني المخصص لطبيعة طلبك:</p>
         <ul>
-          <li><span class="email-badge"><i data-lucide="life-buoy"></i> support@ticoarab.com</span> — للمشاكل التقنية والتبليغ عن الأعطال.</li>
-          <li><span class="email-badge"><i data-lucide="code-2"></i> code@ticoarab.com</span> — للأسئلة والاستفسارات العامة حول المنصة.</li>
-          <li><span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span> — للمسائل القانونية وحقوق الملكية الفكرية.</li>
+          <li><span class="email-badge"><i data-lucide="life-buoy"></i> support@ticoarab.com</span>، للمشاكل التقنية والتبليغ عن الأعطال.</li>
+          <li><span class="email-badge"><i data-lucide="code-2"></i> code@ticoarab.com</span>، للأسئلة والاستفسارات العامة حول المنصة.</li>
+          <li><span class="email-badge"><i data-lucide="scale"></i> legal@ticoarab.com</span>، للمسائل القانونية وحقوق الملكية الفكرية.</li>
         </ul>
         <p>أي رسالة يتم إرسالها إلى بريد غير مخصص قد تتأخر معالجتها أو يتم تجاهلها، نرجو الالتزام بالتصنيف أعلاه.</p>
       </div>
 
       <div class="legal-footer-meta">
-        <span>&copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.</span>
+        <span>&copy; 2026 <strong>تيكو عرب</strong>، جميع الحقوق محفوظة.</span>
         <span class="meta-right"><i data-lucide="shield-check"></i> وثيقة قانونية إلكترونية ملزمة</span>
       </div>
     </div>
@@ -439,7 +427,7 @@ html[data-theme="dark"] .legal-section a:hover { color: var(--secondary); }
 </section>
 
 <footer class="simple-footer">
-  &copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.
+  &copy; 2026 <strong>تيكو عرب</strong>، جميع الحقوق محفوظة.
 </footer>
 
 <script>

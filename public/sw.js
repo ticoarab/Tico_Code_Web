@@ -2,7 +2,7 @@
 // استراتيجيات: Cache-First للأصول، Network-First للـ HTML، Skip للـ API
 'use strict';
 
-const CACHE_VERSION = 'v1.4.5';
+const CACHE_VERSION = 'v1.5.0';
 const CACHE_NAME = 'tico-code-' + CACHE_VERSION;
 
 const PRECACHE_ASSETS = [
@@ -55,6 +55,12 @@ self.addEventListener('fetch', (event) => {
 
   // ملفات الواجهة (الإدارة/لوحة التحكم/المحرر): الشبكة أولاً حتى لا تبقى نسخ قديمة بعد كل نشر
   if (/^\/(admin|dashboard|editor)\//.test(url.pathname) && /\.(css|js)$/i.test(url.pathname)) {
+    event.respondWith(networkFirstAsset(req));
+    return;
+  }
+
+  // ملف المتغيرات والرأس وتنسيقه: الشبكة أولاً حتى يظهر أي تعديل فوراً
+  if (/^\/assets\/(js\/(site-config|landing-header)\.js|css\/landing\.css)$/.test(url.pathname)) {
     event.respondWith(networkFirstAsset(req));
     return;
   }

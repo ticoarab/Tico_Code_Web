@@ -20,7 +20,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>تواصل معنا | تيكو كود</title>
-<meta name="description" content="تواصل مع فريق تيكو كود — Support@ticoarab.com للمشاكل، code@ticoarab.com للاستفسارات، legal@ticoarab.com للقانوني." />
+<meta name="description" content="تواصل مع فريق تيكو كود، Support@ticoarab.com للمشاكل، code@ticoarab.com للاستفسارات، legal@ticoarab.com للقانوني." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://tico-code-web.ticoarab.workers.dev/contact" />
 <meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)" />
@@ -29,26 +29,26 @@
 <link rel="apple-touch-icon" href="/assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/app.css" />
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 <style>
-body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
+body { padding-top: calc(48px + var(--safe-top)); padding-bottom: 32px; }
 
 /* Header */
 .simple-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: calc(56px + var(--safe-top));
   padding-top: var(--safe-top);
-  padding-left: calc(20px + var(--safe-left));
-  padding-right: calc(20px + var(--safe-right));
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  
+  
   border-bottom: 1px solid var(--panel-border);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.simple-header .logo { display: flex; align-items: center; gap: 10px; }
+.simple-header .logo { display: flex; align-items: center; gap: 8px; }
 .simple-header .logo-icon {
   width: 36px; height: 36px; border-radius: 10px;
   background: var(--gradient-main); display: flex; align-items: center;
@@ -60,8 +60,8 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .simple-header .logo-text .en { font-size: 0.55rem; font-weight: 600; color: var(--text-muted); letter-spacing: 1.2px; }
 .simple-header .actions { display: flex; align-items: center; gap: 8px; }
 .simple-header .back-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 14px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 8px 12px; border-radius: var(--radius-pill);
   background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border);
   color: var(--text-dark); font-weight: 700; font-size: 0.82rem;
   transition: border-color .2s, color .2s;
@@ -74,12 +74,12 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center;
   transition: transform .2s, border-color .2s, color .2s;
 }
-.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary); transform: rotate(15deg); }
+.theme-toggle:hover { border-color: var(--secondary); color: var(--secondary);  }
 .theme-toggle [data-lucide] { width: 18px; height: 18px; }
 
 /* Hero */
 .page-hero {
-  padding: 50px 0 30px;
+  padding: 48px 0 32px;
   background: var(--gradient-hero);
   border-bottom: 1px solid var(--panel-border);
   position: relative; overflow: hidden;
@@ -88,7 +88,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .page-hero .badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--glass-bg-strong); border: 1px solid var(--panel-border);
-  padding: 7px 16px; border-radius: var(--radius-pill);
+  padding: 8px 16px; border-radius: var(--radius-pill);
   font-size: 0.78rem; font-weight: 700; color: var(--secondary-dark);
   margin-bottom: 16px;
 }
@@ -96,10 +96,10 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .page-hero h1 {
   font-size: clamp(1.7rem, 3.5vw, 2.4rem);
   font-weight: 900; color: var(--text-dark);
-  letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px;
+  letter-spacing: -1px; line-height: 1.2; margin-bottom: 8px;
 }
 .page-hero h1 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: var(--primary);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -109,7 +109,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 }
 
 /* Main */
-.contact-wrap { padding: 40px 0 60px; }
+.contact-wrap { padding: 32px 0 64px; }
 .contact-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -124,7 +124,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   background: var(--panel-bg);
   border: 1.5px solid var(--panel-border);
   border-radius: var(--radius-lg);
-  padding: 32px 30px;
+  padding: 32px 32px;
   box-shadow: var(--glass-shadow);
   position: relative;
   overflow: hidden;
@@ -133,10 +133,10 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   content: '';
   position: absolute; top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background: var(--primary);
 }
 .form-card-head {
-  display: flex; align-items: center; gap: 14px;
+  display: flex; align-items: center; gap: 12px;
   margin-bottom: 24px; padding-bottom: 16px;
   border-bottom: 1px solid var(--panel-border);
 }
@@ -144,13 +144,13 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   width: 50px; height: 50px; border-radius: 14px;
   background: var(--gradient-main); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 18px rgba(11,59,92,0.24);
+  box-shadow: 0 6px 18px rgba(2,50,91,0.24);
   flex-shrink: 0;
 }
 .form-card-icon [data-lucide] { width: 23px; height: 23px; }
 .form-card-head h2 {
   font-size: 1.25rem; font-weight: 900; color: var(--text-dark);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .form-card-head p {
   font-size: 0.85rem; color: var(--text-muted); margin: 0;
@@ -159,10 +159,10 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 /* Form */
 .contact-form { display: flex; flex-direction: column; gap: 16px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
 .form-group label {
   font-size: 0.85rem; font-weight: 800; color: var(--text-dark);
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 4px;
 }
 .form-group label .req { color: var(--danger); font-weight: 900; }
 .form-group label .opt { color: var(--text-muted); font-weight: 600; font-size: 0.75rem; }
@@ -172,7 +172,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .input-wrap input,
 .input-wrap textarea {
   width: 100%;
-  padding: 12px 42px 12px 14px;
+  padding: 12px 48px 12px 12px;
   border: 1.5px solid var(--panel-border);
   border-radius: var(--radius-sm);
   font-family: var(--font);
@@ -186,10 +186,10 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .input-wrap input:focus,
 .input-wrap textarea:focus {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 4px rgba(0,168,204,0.12);
+  box-shadow: 0 0 0 4px rgba(18,195,254,0.12);
   background: var(--panel-bg);
 }
-.input-wrap textarea { min-height: 120px; padding-top: 13px; line-height: 1.7; }
+.input-wrap textarea { min-height: 120px; padding-top: 12px; line-height: 1.7; }
 .input-wrap input.invalid,
 .input-wrap textarea.invalid { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(231,76,60,0.12); }
 .input-wrap .icon {
@@ -200,12 +200,12 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .input-wrap .icon [data-lucide] { width: 17px; height: 17px; }
 .input-wrap input:focus ~ .icon,
 .input-wrap textarea:focus ~ .icon { color: var(--secondary); }
-.input-wrap.ltr input { direction: ltr; text-align: left; padding-left: 42px; padding-right: 14px; }
+.input-wrap.ltr input { direction: ltr; text-align: left; padding-left: 48px; padding-right: 12px; }
 .input-wrap.ltr .icon { right: auto; left: 14px; }
 
 .field-error {
   font-size: 0.76rem; color: var(--danger); font-weight: 700;
-  display: none; align-items: center; gap: 5px;
+  display: none; align-items: center; gap: 4px;
 }
 .field-error.show { display: flex; }
 .field-error [data-lucide] { width: 13px; height: 13px; }
@@ -218,7 +218,7 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 .btn-submit {
   background: var(--gradient-accent);
   color: #fff;
-  padding: 14px 26px;
+  padding: 12px 24px;
   border-radius: var(--radius-pill);
   border: none;
   font-family: var(--font);
@@ -226,11 +226,11 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
   font-size: 0.96rem;
   cursor: pointer;
   transition: transform .15s, box-shadow .15s;
-  box-shadow: 0 8px 22px rgba(30,215,96,0.28);
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 8px 22px rgba(18,195,254,0.28);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   margin-top: 4px;
 }
-.btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(30,215,96,0.35); }
+.btn-submit:hover:not(:disabled) {   }
 .btn-submit:active:not(:disabled) { transform: scale(0.98); }
 .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-submit [data-lucide] { width: 18px; height: 18px; }
@@ -240,12 +240,12 @@ body { padding-top: calc(56px + var(--safe-top)); padding-bottom: 40px; }
 /* Notifications */
 .notif {
   display: none;
-  padding: 13px 16px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   font-weight: 700; font-size: 0.88rem;
-  align-items: flex-start; gap: 11px;
+  align-items: flex-start; gap: 12px;
   margin-bottom: 16px;
-  border-right: 4px solid transparent;
+  border-right:1px solid var(--panel-border);
   line-height: 1.6;
 }
 .notif.show { display: flex; animation: notifIn .35s ease; }
@@ -264,7 +264,7 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
   background: var(--panel-bg);
   border: 1.5px solid var(--panel-border);
   border-radius: var(--radius-lg);
-  padding: 26px 24px;
+  padding: 24px 24px;
   box-shadow: var(--glass-shadow);
   position: relative; overflow: hidden;
 }
@@ -276,33 +276,33 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 }
 .info-head {
   display: flex; align-items: center; gap: 12px;
-  margin-bottom: 18px; padding-bottom: 14px;
+  margin-bottom: 16px; padding-bottom: 12px;
   border-bottom: 1px solid var(--panel-border);
 }
 .info-head-icon {
   width: 46px; height: 46px; border-radius: 14px;
   background: var(--gradient-main); color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 16px rgba(11,59,92,0.22);
+  box-shadow: 0 6px 16px rgba(2,50,91,0.22);
   flex-shrink: 0;
 }
 .info-head-icon [data-lucide] { width: 22px; height: 22px; }
 .info-head h3 { font-size: 1.1rem; font-weight: 900; color: var(--text-dark); margin-bottom: 2px; }
 .info-head p { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin: 0; }
 
-.info-section { margin-bottom: 20px; }
+.info-section { margin-bottom: 16px; }
 .info-section:last-child { margin-bottom: 0; }
 .info-section-title {
   font-size: 0.74rem; font-weight: 800; color: var(--secondary-dark);
   letter-spacing: 1.2px; text-transform: uppercase;
-  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 4px;
 }
 .info-section-title [data-lucide] { width: 13px; height: 13px; }
 
 .location-box {
   display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px; border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--secondary-soft), var(--accent-soft));
+  padding: 12px 12px; border-radius: var(--radius-sm);
+  background: var(--secondary-soft);
   border: 1px solid var(--panel-border);
 }
 .loc-icon {
@@ -317,14 +317,14 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 
 .email-list { display: flex; flex-direction: column; gap: 8px; }
 .email-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 11px 12px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 12px; border-radius: var(--radius-sm);
   background: var(--panel-bg-soft);
   border: 1px solid var(--panel-border);
   color: var(--text-dark);
   transition: transform .15s, border-color .15s;
 }
-.email-item:hover { transform: translateY(-1px); border-color: var(--secondary); }
+.email-item:hover {  border-color: var(--secondary); }
 .email-item .em-icon {
   width: 38px; height: 38px; border-radius: 11px;
   background: var(--gradient-main); color: #fff;
@@ -344,7 +344,7 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 
 .hours-box {
   display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px; border-radius: var(--radius-sm);
+  padding: 12px 12px; border-radius: var(--radius-sm);
   background: var(--panel-bg-soft);
   border: 1px solid var(--panel-border);
 }
@@ -361,25 +361,25 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 /* Simple footer */
 .simple-footer {
   background: var(--primary-dark); color: rgba(255,255,255,0.7);
-  padding: 20px; text-align: center; font-size: 0.82rem;
+  padding: 16px; text-align: center; font-size: 0.82rem;
 }
 .simple-footer strong { color: #fff; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 16px; }
   .info-column { position: static; }
-  .page-hero { padding: 36px 0 24px; }
+  .page-hero { padding: 32px 0 24px; }
   .page-hero h1 { font-size: 1.7rem; }
   .page-hero .sub { font-size: 0.92rem; }
-  .form-card { padding: 24px 20px; }
+  .form-card { padding: 24px 16px; }
   .form-card-head h2 { font-size: 1.1rem; }
-  .form-row { grid-template-columns: 1fr; gap: 10px; }
-  .info-card { padding: 22px 18px; }
+  .form-row { grid-template-columns: 1fr; gap: 8px; }
+  .info-card { padding: 24px 16px; }
 }
 @media (max-width: 480px) {
   .page-hero h1 { font-size: 1.5rem; }
-  .form-card { padding: 20px 16px; }
+  .form-card { padding: 16px 16px; }
   .simple-header .back-link span { display: none; }
   .simple-header .back-link { padding: 8px; }
   .input-wrap input,
@@ -387,24 +387,12 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 }
 </style>
   <link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="/assets/css/landing.css" />
+<script src="/assets/js/site-config.js"></script>
 </head>
 <body>
 
-<header class="simple-header">
-  <a href="/" class="logo">
-    <span class="logo-icon"><img src="/assets/logo.png" alt="تيكو كود" /></span>
-    <div class="logo-text"><span class="ar">تيكو كود</span><span class="en">TICO CODE</span></div>
-  </a>
-  <div class="actions">
-    <a href="/" class="back-link">
-      <i data-lucide="arrow-right"></i>
-      <span>الرئيسية</span>
-    </a>
-    <button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
-      <i data-lucide="moon"></i>
-    </button>
-  </div>
-</header>
+<script src="/assets/js/landing-header.js"></script>
 
 <section class="page-hero">
   <div class="container">
@@ -558,7 +546,7 @@ html[data-theme="dark"] .notif.info { color: var(--secondary); }
 </section>
 
 <footer class="simple-footer">
-  &copy; 2026 <strong>تيكو عرب</strong> — جميع الحقوق محفوظة.
+  &copy; 2026 <strong>تيكو عرب</strong>، جميع الحقوق محفوظة.
 </footer>
 
 <script>
