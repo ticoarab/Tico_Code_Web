@@ -1,0 +1,49 @@
+{
+  "name": "تيكو كود",
+  "short_name": "Tico Code",
+  "description": "منصة تطوير سحابية عربية — محرر أكواد + تصدير APK و EXE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#eef4fb",
+  "theme_color": "#0b3b5c",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مساحة العمل",
+      "short_name": "Workspace",
+      "url": "/dashboard",
+      "description": "فتح مساحة العمل مباشرة"
+    },
+    {
+      "name": "الأسعار",
+      "short_name": "Pricing",
+      "url": "/pricing",
+      "description": "الاطلاع على الخطط"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>اختبار API — تيكو كود (M2+M3+M4)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:#0a1628;color:#eaf2fb;padding:20px;line-height:1.6;direction:rtl}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.6rem;margin-bottom:8px;color:#4dd4f0}
+.sub{color:#9ab0c8;margin-bottom:24px;font-size:.9rem}
+.card{background:#142237;border:1px solid #22374f;border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1rem;color:#4dd4f0;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2 .badge{background:#22374f;color:#9ab0c8;font-size:.7rem;padding:2px 8px;border-radius:20px;font-weight:600}
+label{display:block;font-size:.82rem;font-weight:700;color:#9ab0c8;margin-bottom:6px;margin-top:10px}
+label:first-of-type{margin-top:0}
+input,textarea,select{width:100%;padding:10px 12px;background:#0a1628;border:1.5px solid #22374f;border-radius:9px;color:#eaf2fb;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#4dd4f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:linear-gradient(135deg,#0b3b5c,#00a8cc);color:#fff;border:none;padding:11px 18px;border-radius:9px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:12px;width:100%}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+button.success{background:linear-gradient(135deg,#1ed760,#17b854)}
+button.ghost{background:#22374f;color:#eaf2fb}
+.result{margin-top:12px;padding:12px;border-radius:9px;font-family:'Courier New',monospace;font-size:.78rem;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow-y:auto;direction:ltr;text-align:left}
+.result.ok{background:rgba(30,215,96,.1);border:1px solid rgba(30,215,96,.3);color:#7ef0a4}
+.result.err{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#ff8a7a}
+.result.idle{background:#0a1628;border:1px solid #22374f;color:#7a90a8}
+.status-bar{background:#142237;border:1px solid #22374f;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.85rem}
+.status-bar strong{color:#4dd4f0}
+.status-bar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px}
+.status-bar .dot.green{background:#1ed760}
+.status-bar .dot.red{background:#e74c3c}
+</style>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+<div class="container">
+<h1>🧪 اختبار API — تيكو كود (M2+M3+M4)</h1>
+<p class="sub">اختبار كامل: مصادقة + مشاريع + تحديث مستخدم + إعدادات + حذف حساب.</p>
+
+<div class="status-bar" id="statusBar">
+الحالة: <strong id="statusText">جارٍ الفحص...</strong><span class="dot" id="statusDot"></span>
+</div>
+
+<!-- 1. Health -->
+<div class="card">
+<h2>1. فحص الصحة <span class="badge">GET</span></h2>
+<button onclick="testHealth()">اختبر /api/health</button>
+<div class="result idle" id="r-health">لم يُختبر بعد</div>
+</div>
+
+<!-- 2. Signup -->
+<div class="card">
+<h2>2. إنشاء حساب <span class="badge">POST</span></h2>
+<div class="row">
+<div><label>اسم المستخدم</label><input id="su-user" value="test_user" /></div>
+<div><label>البريد</label><input id="su-email" value="test@example.com" /></div>
+</div>
+<div class="row">
+<div><label>كلمة المرور</label><input id="su-pass" type="text" value="Test1234" /></div>
+<div><label>تأكيد كلمة المرور</label><input id="su-pass2" type="text" value="Test1234" /></div>
+</div>
+<button onclick="testSignup()">إنشاء الحساب</button>
+<div class="result idle" id="r-signup">لم يُختبر بعد</div>
+</div>
+
+<!-- 3. Login -->
+<div class="card">
+<h2>3. تسجيل الدخول <span class="badge">POST</span></h2>
+<div class="row">
+<div><label>البريد</label><input id="li-email" value="test@example.com" /></div>
+<div><label>كلمة المرور</label><input id="li-pass" type="text" value="Test1234" /></div>
+</div>
+<button onclick="testLogin()">تسجيل الدخول</button>
+<div class="result idle" id="r-login">لم يُختبر بعد</div>
+</div>
+
+<!-- 4. Check Session -->
+<div class="card">
+<h2>4. فحص الجلسة <span class="badge">GET</span></h2>
+<button onclick="testSession()">فحص /api/check-session</button>
+<div class="result idle" id="r-session">لم يُختبر بعد</div>
+</div>
+
+<!-- 5. Create Project -->
+<div class="card">
+<h2>5. إنشاء مشروع <span class="badge">POST</span></h2>
+<label>اسم المشروع</label>
+<input id="cp-name" value="مشروعي الأول" />
+<label>الوصف (اختياري)</label>
+<input id="cp-desc" value="اختبار" />
+<button onclick="testCreateProject()">إنشاء المشروع</button>
+<div class="result idle" id="r-create-proj">لم يُختبر بعد</div>
+</div>
+
+<!-- 6. List Projects -->
+<div class="card">
+<h2>6. قائمة المشاريع <span class="badge">GET</span></h2>
+<button onclick="testListProjects()">جلب المشاريع</button>
+<div class="result idle" id="r-list-proj">لم يُختبر بعد</div>
+</div>
+
+<!-- 7. Get Files -->
+<div class="card">
+<h2>7. جلب ملفات المشروع <span class="badge">GET</span></h2>
+<label>معرف المشروع</label>
+<input id="gf-id" placeholder="mshrway_..." />
+<button onclick="testGetFiles()">جلب الملفات</button>
+<div class="result idle" id="r-get-files">لم يُختبر بعد</div>
+</div>
+
+<!-- 8. Save File -->
+<div class="card">
+<h2>8. حفظ ملف <span class="badge">POST</span></h2>
+<label>معرف المشروع</label>
+<input id="sf-id" placeholder="mshrway_..." />
+<label>اسم الملف</label>
+<input id="sf-name" value="style.css" />
+<label>محتوى الملف</label>
+<textarea id="sf-content" rows="2">body { background: #ff0000; color: #fff; }</textarea>
+<button onclick="testSaveFile()">حفظ الملف</button>
+<div class="result idle" id="r-save-file">لم يُختبر بعد</div>
+</div>
+
+<!-- 9. Compile -->
+<div class="card">
+<h2>9. تجميع <span class="badge">POST</span></h2>
+<button onclick="testCompile()">تجميع</button>
+<div class="result idle" id="r-compile">لم يُختبر بعد</div>
+</div>
+
+<!-- 10. Get Preferences (NEW) -->
+<div class="card">
+<h2>10. جلب التفضيلات <span class="badge">GET</span></h2>
+<button onclick="testGetPrefs()">جلب /api/get-preferences</button>
+<div class="result idle" id="r-get-prefs">لم يُختبر بعد</div>
+</div>
+
+<!-- 11. Update Preferences (NEW) -->
+<div class="card">
+<h2>11. تحديث التفضيلات <span class="badge">POST</span></h2>
+<label>السمة</label>
+<select id="up-theme">
+<option value="system">system</option>
+<option value="light">light</option>
+<option value="dark" selected>dark</option>
+</select>
+<label>حجم الخط</label>
+<input id="up-font" type="number" value="18" min="12" max="28" />
+<label>سلوك التحويل</label>
+<select id="up-redirect">
+<option value="landing">landing</option>
+<option value="dashboard" selected>dashboard</option>
+</select>
+<button onclick="testUpdatePrefs()">حفظ التفضيلات</button>
+<div class="result idle" id="r-update-prefs">لم يُختبر بعد</div>
+</div>
+
+<!-- 12. Update Time (NEW) -->
+<div class="card">
+<h2>12. تحديث وقت الاستخدام <span class="badge">POST</span></h2>
+<label>عدد الثواني</label>
+<input id="ut-seconds" type="number" value="3600" />
+<button onclick="testUpdateTime()">حفظ</button>
+<div class="result idle" id="r-update-time">لم يُختبر بعد</div>
+</div>
+
+<!-- 13. Track Activity (NEW) -->
+<div class="card">
+<h2>13. تسجيل نشاط <span class="badge">POST</span></h2>
+<button onclick="testTrackActivity()">تسجيل</button>
+<div class="result idle" id="r-track">لم يُختبر بعد</div>
+</div>
+
+<!-- 14. User Stats (NEW) -->
+<div class="card">
+<h2>14. إحصائيات المستخدم <span class="badge">GET</span></h2>
+<button onclick="testUserStats()">جلب /api/get-user-stats</button>
+<div class="result idle" id="r-user-stats">لم يُختبر بعد</div>
+</div>
+
+<!-- 15. Update Username (NEW) -->
+<div class="card">
+<h2>15. تحديث اسم المستخدم <span class="badge">POST</span></h2>
+<label>الاسم الجديد</label>
+<input id="uu-new" value="test_user_v2" />
+<label>كلمة المرور الحالية</label>
+<input id="uu-pass" type="text" value="Test1234" />
+<button onclick="testUpdateUsername()">تحديث الاسم</button>
+<div class="result idle" id="r-update-username">لم يُختبر بعد</div>
+</div>
+
+<!-- 16. Update Email (NEW) -->
+<div class="card">
+<h2>16. تحديث البريد <span class="badge">POST</span></h2>
+<label>البريد الجديد</label>
+<input id="ue-new" value="test2@example.com" />
+<label>كلمة المرور الحالية</label>
+<input id="ue-pass" type="text" value="Test1234" />
+<button onclick="testUpdateEmail()">تحديث البريد</button>
+<div class="result idle" id="r-update-email">لم يُختبر بعد</div>
+</div>
+
+<!-- 17. Update Password (NEW) -->
+<div class="card">
+<h2>17. تحديث كلمة المرور <span class="badge">POST</span></h2>
+<div class="row">
+<div><label>الحالية</label><input id="up-current" type="text" value="Test1234" /></div>
+<div><label>الجديدة</label><input id="up-new" type="text" value="NewPass1234" /></div>
+</div>
+<label>تأكيد الجديدة</label>
+<input id="up-confirm" type="text" value="NewPass1234" />
+<button onclick="testUpdatePassword()">تحديث كلمة المرور</button>
+<div class="result idle" id="r-update-password">لم يُختبر بعد</div>
+</div>
+
+<!-- 18. Delete Account (NEW) -->
+<div class="card">
+<h2>18. حذف الحساب <span class="badge">POST</span></h2>
+<p style="color:#e74c3c;font-size:.85rem;margin-bottom:8px">⚠️ هذا سيحذف كل شيء نهائياً</p>
+<label>كلمة المرور</label>
+<input id="da-pass" type="text" value="NewPass1234" />
+<label>اكتب DELETE للتأكيد</label>
+<input id="da-confirm" value="DELETE" />
+<button class="danger" onclick="testDeleteAccount()">حذف الحساب</button>
+<div class="result idle" id="r-delete-account">لم يُختبر بعد</div>
+</div>
+
+<!-- Logout -->
+<div class="card">
+<h2>19. تسجيل الخروج <span class="badge">POST</span></h2>
+<button class="danger" onclick="testLogout()">تسجيل الخروج</button>
+<div class="result idle" id="r-logout">لم يُختبر بعد</div>
+</div>
+
+<div class="card">
+<h2>🧹 أدوات</h2>
+<button class="ghost" onclick="clearAll()">مسح جميع النتائج</button>
+</div>
+
+</div>
+
+<script>
+const API = window.location.origin + '/api';
+const $ = (id) => document.getElementById(id);
+
+function show(id, ok, data) {
+  const el = $('r-' + id);
+  el.className = 'result ' + (ok ? 'ok' : 'err');
+  el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+}
+function busy(id, msg) {
+  const el = $('r-' + id);
+  el.className = 'result idle';
+  el.textContent = msg || 'جارٍ التنفيذ...';
+}
+async function call(method, path, body) {
+  const opts = { method, credentials: 'include', headers: { 'Accept': 'application/json' } };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const res = await fetch(API + path, opts);
+    const text = await res.text();
+    let json; try { json = JSON.parse(text); } catch { json = { raw: text }; }
+    return { ok: res.ok, status: res.status, data: json };
+  } catch (e) { return { ok: false, status: 0, data: { error: String(e) } }; }
+}
+async function updateStatus() {
+  try {
+    const res = await fetch(API + '/check-session', { credentials: 'include' });
+    const data = await res.json();
+    const dot = $('statusDot'), txt = $('statusText');
+    if (data.loggedIn) {
+      dot.className = 'dot green';
+      txt.textContent = `مسجل: ${data.user.username} (${data.user.plan})`;
+    } else {
+      dot.className = 'dot red';
+      txt.textContent = 'غير مسجل الدخول';
+    }
+  } catch { $('statusText').textContent = 'تعذر فحص الجلسة'; }
+}
+
+async function testHealth() {
+  busy('health'); const r = await call('GET', '/health'); show('health', r.ok, r.data);
+}
+async function testSignup() {
+  busy('signup');
+  const r = await call('POST', '/signup', {
+    username: $('su-user').value.trim(),
+    email: $('su-email').value.trim(),
+    password: $('su-pass').value,
+    confirm_password: $('su-pass2').value,
+    accept_terms: true, accept_privacy: true
+  });
+  show('signup', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testLogin() {
+  busy('login');
+  const r = await call('POST', '/login', { email: $('li-email').value.trim(), password: $('li-pass').value, remember_me: true });
+  show('login', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testSession() {
+  busy('session'); const r = await call('GET', '/check-session'); show('session', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testCreateProject() {
+  busy('create-proj');
+  const r = await call('POST', '/create-project', { project_name: $('cp-name').value.trim(), project_description: $('cp-desc').value.trim() });
+  show('create-proj', r.ok && r.data.success, r.data);
+  if (r.ok && r.data.project) { $('gf-id').value = r.data.project.project_identifier; $('sf-id').value = r.data.project.project_identifier; }
+}
+async function testListProjects() {
+  busy('list-proj'); const r = await call('GET', '/get-projects'); show('list-proj', r.ok && r.data.success, r.data);
+}
+async function testGetFiles() {
+  busy('get-files'); const id = $('gf-id').value.trim();
+  if (!id) { show('get-files', false, 'أدخل معرف المشروع'); return; }
+  const r = await call('GET', '/get-files?project=' + encodeURIComponent(id)); show('get-files', r.ok && r.data.success, r.data);
+}
+async function testSaveFile() {
+  busy('save-file');
+  const r = await call('POST', '/save-file', { project_identifier: $('sf-id').value.trim(), file_name: $('sf-name').value.trim(), file_content: $('sf-content').value });
+  show('save-file', r.ok && r.data.success, r.data);
+}
+async function testCompile() {
+  busy('compile');
+  const r = await call('POST', '/compile', { html: '<h1>مرحباً</h1>', css: 'h1{color:red}', js: 'console.log("t")' });
+  show('compile', r.ok && r.data.success, r.data);
+}
+async function testGetPrefs() {
+  busy('get-prefs'); const r = await call('GET', '/get-preferences'); show('get-prefs', r.ok && r.data.success, r.data);
+}
+async function testUpdatePrefs() {
+  busy('update-prefs');
+  const r = await call('POST', '/update-preferences', {
+    preferences: {
+      theme: $('up-theme').value,
+      fontSize: parseInt($('up-font').value, 10),
+      redirectBehavior: $('up-redirect').value
+    }
+  });
+  show('update-prefs', r.ok && r.data.success, r.data);
+}
+async function testUpdateTime() {
+  busy('update-time');
+  const r = await call('POST', '/update-time', { seconds: parseInt($('ut-seconds').value, 10) });
+  show('update-time', r.ok && r.data.success, r.data);
+}
+async function testTrackActivity() {
+  busy('track'); const r = await call('POST', '/track-activity', {}); show('track', r.ok && r.data.success, r.data);
+}
+async function testUserStats() {
+  busy('user-stats'); const r = await call('GET', '/get-user-stats'); show('user-stats', r.ok && r.data.success, r.data);
+}
+async function testUpdateUsername() {
+  busy('update-username');
+  const r = await call('POST', '/update-user', {
+    action: 'update_username',
+    current_password: $('uu-pass').value,
+    new_username: $('uu-new').value.trim()
+  });
+  show('update-username', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testUpdateEmail() {
+  busy('update-email');
+  const r = await call('POST', '/update-user', {
+    action: 'update_email',
+    current_password: $('ue-pass').value,
+    new_email: $('ue-new').value.trim()
+  });
+  show('update-email', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testUpdatePassword() {
+  busy('update-password');
+  const r = await call('POST', '/update-user', {
+    action: 'update_password',
+    current_password: $('up-current').value,
+    new_password: $('up-new').value,
+    confirm_password: $('up-confirm').value
+  });
+  show('update-password', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testDeleteAccount() {
+  if (!confirm('حذف الحساب نهائياً؟')) return;
+  busy('delete-account');
+  const r = await call('POST', '/update-user', {
+    action: 'delete_account',
+    current_password: $('da-pass').value,
+    confirmation: $('da-confirm').value.trim().toUpperCase()
+  });
+  show('delete-account', r.ok && r.data.success, r.data); updateStatus();
+}
+async function testLogout() {
+  busy('logout'); const r = await call('POST', '/logout'); show('logout', r.ok && r.data.success, r.data); updateStatus();
+}
+function clearAll() {
+  document.querySelectorAll('.result').forEach(el => { el.className = 'result idle'; el.textContent = 'لم يُختبر بعد'; });
+}
+updateStatus();
+</script>
+  <script src="/assets/js/pwa.js" defer></script>
+</body>
+</html>

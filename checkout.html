@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-plan="unknown">
+<head>
+<meta charset="UTF-8" />
+<script>
+(function(){
+  try {
+    var c = localStorage.getItem('tico_cached_plan');
+    if (c === 'guest' || c === 'free' || c === 'pro' || c === 'business') {
+      document.documentElement.setAttribute('data-plan', c);
+    }
+  } catch(e){}
+  try {
+    var t = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme',
+      (t === 'dark' || t === 'light') ? t :
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  } catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>إتمام الاشتراك | تيكو كود</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+<link rel="manifest" href="/manifest.json" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="/assets/js/toast.js" defer></script>
+<script src="/assets/js/pwa.js" defer></script>
+<style>
+body { padding: 40px 16px; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.top-bar { position: fixed; top: 16px; right: 16px; left: 16px; display: flex; justify-content: space-between; z-index: 100; }
+.top-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--panel-bg); border: 1.5px solid var(--panel-border); color: var(--text-dark); font-weight: 700; font-size: 0.85rem; text-decoration: none; cursor: pointer; font-family: var(--font); }
+.top-btn [data-lucide] { width: 15px; height: 15px; }
+.checkout-wrap { max-width: 480px; width: 100%; background: var(--panel-bg); border: 1.5px solid var(--panel-border); border-radius: 24px; padding: 32px 28px; box-shadow: 0 20px 60px rgba(11,59,92,0.15); }
+.checkout-wrap h1 { font-size: 1.5rem; font-weight: 900; text-align: center; margin-bottom: 8px; color: var(--text-dark); }
+.subtitle { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+.plan-header { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, rgba(30,215,96,0.08), rgba(0,168,204,0.04)); border: 1.5px solid rgba(30,215,96,0.3); margin-bottom: 20px; }
+.plan-header-icon { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #1ed760, #17b854); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; box-shadow: 0 6px 16px rgba(30,215,96,0.3); }
+.plan-header-icon [data-lucide] { width: 24px; height: 24px; }
+.plan-header-text { flex: 1; }
+.plan-header-title { font-size: 1.1rem; font-weight: 900; color: var(--text-dark); margin-bottom: 2px; }
+.plan-header-desc { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+.billing-toggle { display: flex; background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border); border-radius: 999px; padding: 4px; margin-bottom: 20px; }
+.billing-toggle button { flex: 1; padding: 10px 16px; border: none; background: transparent; border-radius: 999px; font-family: var(--font); font-weight: 800; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; }
+.billing-toggle button.active { background: var(--gradient-main); color: #fff; box-shadow: 0 4px 12px rgba(11,59,92,0.25); }
+.billing-toggle .savings { background: linear-gradient(135deg, #1ed760, #17b854); color: #fff; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 900; margin-left: 4px; }
+.price-line { text-align: center; padding: 16px 0; border-bottom: 1px solid var(--panel-border); margin-bottom: 20px; }
+.price-amount { font-size: 2.5rem; font-weight: 900; color: var(--primary); direction: ltr; line-height: 1; display: inline-block; }
+.price-period { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; }
+.btn-pay { width: 100%; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(135deg, #1ed760, #17b854); color: #fff; font-family: var(--font); font-weight: 800; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 22px rgba(30,215,96,0.35); transition: transform 0.15s; text-decoration: none; }
+.btn-pay:hover:not(:disabled) { transform: translateY(-2px); }
+.btn-pay:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-pay [data-lucide] { width: 18px; height: 18px; }
+.note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; line-height: 1.6; }
+.btn-ghost-link { display: block; max-width: 260px; margin: 12px auto 0; padding: 12px 20px; border-radius: 14px; background: var(--panel-bg-soft); border: 1.5px solid var(--panel-border); color: var(--text-dark); font-weight: 800; text-decoration: none; font-size: 0.88rem; text-align: center; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.state-overlay { position: fixed; inset: 0; background: rgba(10,22,40,0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
+.state-overlay.show { display: flex; }
+.state-box { background: var(--panel-bg); border-radius: 20px; max-width: 420px; width: 100%; padding: 32px 24px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+.state-icon { width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.state-icon [data-lucide] { width: 32px; height: 32px; }
+.state-icon.loading { background: rgba(0,168,204,0.12); color: var(--secondary); }
+.state-icon.loading [data-lucide] { animation: spin 1.2s linear infinite; }
+.state-icon.success { background: rgba(30,215,96,0.12); color: #17b854; }
+.state-icon.error { background: rgba(231,76,60,0.12); color: #e74c3c; }
+.state-icon.info { background: rgba(0,168,204,0.12); color: #0082a0; }
+.state-box h2 { font-size: 1.25rem; font-weight: 900; color: var(--text-dark); margin-bottom: 10px; }
+.state-box p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+.state-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.state-btn { padding: 11px 20px; border-radius: 999px; font-family: var(--font); font-weight: 800; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.state-btn.primary { background: var(--gradient-main); color: #fff; }
+.state-btn.ghost { background: var(--panel-bg-soft); color: var(--text-dark); border: 1.5px solid var(--panel-border); }
+.state-btn [data-lucide] { width: 15px; height: 15px; }
+.login-icon { width: 64px; height: 64px; border-radius: 16px; background: rgba(241,196,15,0.15); color: #7d6608; display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.login-icon [data-lucide] { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="/" class="top-btn"><i data-lucide="arrow-right"></i> الرئيسية</a>
+  <button class="top-btn" id="themeToggle" type="button" aria-label="تبديل المظهر"><i data-lucide="moon"></i></button>
+</div>
+
+<main id="mainContent" style="display:none;"></main>
+<div id="loginRequired" style="display:none;"></div>
+
+<div class="state-overlay" id="stateOverlay">
+  <div class="state-box">
+    <div class="state-icon loading" id="stateIcon"><i data-lucide="loader-2"></i></div>
+    <h2 id="stateTitle">جاري التحقق...</h2>
+    <p id="stateText"></p>
+    <div class="state-actions" id="stateActions"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+function $(s, c) { return (c||document).querySelector(s); }
+function $$(s, c) { return Array.from((c||document).querySelectorAll(s)); }
+function refreshIcons() { if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch(e){} } }
+function escapeHtml(s) { if (s == null) return ''; var d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+function toast(type, msg) { if (window.TicoToast && window.TicoToast[type]) return window.TicoToast[type](msg); console.log('['+type+'] '+msg); }
+
+// Theme
+var tt = $('#themeToggle');
+if (tt) {
+  if (document.documentElement.getAttribute('data-theme') === 'dark') tt.innerHTML = '<i data-lucide="sun"></i>';
+  tt.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+    this.innerHTML = next === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+    refreshIcons();
+  });
+}
+
+var params = new URLSearchParams(location.search);
+var plan = (params.get('plan') || 'pro').toLowerCase();
+var billing = (params.get('billing') || 'monthly').toLowerCase();
+var sessionId = params.get('session_id') || '';
+var canceled = params.get('canceled') === '1';
+if (plan !== 'pro' && plan !== 'business') plan = 'pro';
+if (billing !== 'monthly' && billing !== 'yearly') billing = 'monthly';
+
+var plansData = null;
+var currentUser = null;
+var isSubmitting = false;
+
+function showState(kind, title, text, actions) {
+  var iconEl = $('#stateIcon');
+  var iconName = kind === 'loading' ? 'loader-2' : (kind === 'success' ? 'check-circle-2' : (kind === 'error' ? 'x-circle' : 'info'));
+  iconEl.className = 'state-icon ' + kind;
+  iconEl.innerHTML = '<i data-lucide="' + iconName + '"></i>';
+  $('#stateTitle').textContent = title;
+  $('#stateText').textContent = text || '';
+  var actionsEl = $('#stateActions');
+  actionsEl.innerHTML = '';
+  (actions || []).forEach(function(a){
+    var el;
+    if (a.href) { el = document.createElement('a'); el.href = a.href; }
+    else { el = document.createElement('button'); el.type = 'button'; if (a.onClick) el.addEventListener('click', a.onClick); }
+    el.className = 'state-btn ' + (a.variant || 'ghost');
+    el.innerHTML = '<i data-lucide="' + (a.icon || 'arrow-left') + '"></i><span>' + escapeHtml(a.label) + '</span>';
+    actionsEl.appendChild(el);
+  });
+  $('#stateOverlay').classList.add('show');
+  refreshIcons();
+}
+
+function formatPrice(cents, currency) {
+  var dollars = (cents || 0) / 100;
+  var sym = (currency || 'usd').toLowerCase() === 'usd' ? '$' : (currency + ' ');
+  if (dollars === Math.floor(dollars)) return sym + dollars;
+  return sym + dollars.toFixed(2);
+}
+
+function renderCheckout() {
+  var planDef = plansData[plan];
+  var prices = planDef.prices || {};
+  var price = prices[billing] || prices.monthly || { amountCents: 0, currency: 'usd' };
+  var priceStr = formatPrice(price.amountCents, price.currency);
+  var periodStr = billing === 'yearly' ? '/ سنة' : '/ شهر';
+  var planLabel = plan === 'pro' ? 'Pro' : 'Business';
+  var planIcon = plan === 'pro' ? 'crown' : 'building-2';
+
+  var html = ''
+    + '<div class="checkout-wrap">'
+    +   '<h1>إتمام الاشتراك</h1>'
+    +   '<p class="subtitle">راجع تفاصيل اشتراكك ثم تابع الدفع الآمن</p>'
+    +   '<div class="plan-header">'
+    +     '<div class="plan-header-icon"><i data-lucide="' + planIcon + '"></i></div>'
+    +     '<div class="plan-header-text">'
+    +       '<div class="plan-header-title">خطة ' + planLabel + '</div>'
+    +       '<div class="plan-header-desc">' + escapeHtml(planDef.name || '') + '</div>'
+    +     '</div>'
+    +   '</div>'
+    +   '<div class="billing-toggle">'
+    +     '<button data-billing="monthly" class="' + (billing === 'monthly' ? 'active' : '') + '">شهري</button>'
+    +     '<button data-billing="yearly" class="' + (billing === 'yearly' ? 'active' : '') + '">سنوي <span class="savings">-17%</span></button>'
+    +   '</div>'
+    +   '<div class="price-line">'
+    +     '<div><span class="price-amount" id="priceAmount">' + priceStr + '</span></div>'
+    +     '<div><span class="price-period" id="pricePeriod">' + periodStr + '</span></div>'
+    +   '</div>'
+    +   '<button id="payBtn" class="btn-pay"><i data-lucide="lock"></i> الدفع عبر Stripe</button>'
+    +   '<p class="note">🔒 سيتم تحويلك إلى Stripe لإدخال بيانات البطاقة.<br>لن نخزن أي بيانات بطاقة على خوادمنا.</p>'
+    + '</div>';
+
+  $('#mainContent').innerHTML = html;
+  $('#mainContent').style.display = 'block';
+  refreshIcons();
+
+  $$('.billing-toggle button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      billing = this.getAttribute('data-billing');
+      var newPrice = prices[billing] || prices.monthly || { amountCents: 0, currency: 'usd' };
+      $('#priceAmount').textContent = formatPrice(newPrice.amountCents, newPrice.currency);
+      $('#pricePeriod').textContent = billing === 'yearly' ? '/ سنة' : '/ شهر';
+      $$('.billing-toggle button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-billing') === billing); });
+    });
+  });
+
+  $('#payBtn').addEventListener('click', startCheckout);
+}
+
+async function startCheckout() {
+  if (isSubmitting) return;
+  isSubmitting = true;
+  var btn = $('#payBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span><span>جاري التحويل...</span>';
+
+  try {
+    var res = await fetch('/api/subscriptions/checkout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ plan: plan, billing: billing })
+    });
+    var data = await res.json().catch(function(){ return null; });
+
+    if (res.ok && data && data.success && data.url) {
+      toast('info', 'جاري تحويلك إلى Stripe...');
+      setTimeout(function(){ window.location.href = data.url; }, 400);
+      return;
+    }
+
+    var code = data && data.code;
+    var msg = (data && data.message) || 'تعذر بدء عملية الدفع';
+    if (code === 'already_subscribed') {
+      showState('info', 'أنت مشترك بالفعل', msg, [
+        { label: 'إدارة الاشتراك', href: '/subscription', variant: 'primary', icon: 'settings' },
+        { label: 'العودة للأسعار', href: '/pricing', variant: 'ghost', icon: 'arrow-left' }
+      ]);
+    } else if (code === 'stripe_not_configured') {
+      showState('error', 'بوابة الدفع غير مهيأة', 'لم يتم تفعيل Stripe بعد. راسلنا لإتمام ترقيتك يدوياً.', [
+        { label: 'تواصل معنا', href: '/contact', variant: 'primary', icon: 'mail' }
+      ]);
+    } else {
+      showState('error', 'تعذر بدء الدفع', msg, [
+        { label: 'العودة للأسعار', href: '/pricing', variant: 'ghost', icon: 'arrow-left' }
+      ]);
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="lock"></i> الدفع عبر Stripe';
+    refreshIcons();
+  } catch (err) {
+    showState('error', 'خطأ في الاتصال', 'تعذر الاتصال بالخادم. حاول مجدداً.', [
+      { label: 'حاول مجدداً', href: location.href, variant: 'primary', icon: 'refresh-cw' }
+    ]);
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="lock"></i> الدفع عبر Stripe';
+    refreshIcons();
+  } finally {
+    isSubmitting = false;
+  }
+}
+
+async function boot() {
+  // 1) Load plans
+  try {
+    var plansRes = await fetch('/api/subscriptions/plans', { credentials: 'include', headers: { 'Accept': 'application/json' } });
+    var plansJson = await plansRes.json();
+    if (!plansJson.success || !plansJson.plans) throw new Error('Invalid');
+    plansData = plansJson.plans;
+    if (!plansData[plan]) plan = 'pro';
+  } catch (e) {
+    showState('error', 'تعذر تحميل البيانات', 'يرجى المحاولة مجدداً.', [
+      { label: 'العودة للأسعار', href: '/pricing', variant: 'primary', icon: 'arrow-left' }
+    ]);
+    return;
+  }
+
+  // 2) Session
+  try {
+    var sessRes = await fetch('/api/check-session', { credentials: 'include', headers: { 'Accept': 'application/json' } });
+    if (sessRes.ok) currentUser = await sessRes.json();
+  } catch (e) {}
+
+  if (!currentUser || !currentUser.loggedIn || !currentUser.user) {
+    var loginUrl = '/login?redirect=' + encodeURIComponent('/checkout?plan=' + plan + '&billing=' + billing);
+    $('#loginRequired').innerHTML =
+      '<div class="checkout-wrap" style="text-align:center;padding:40px 24px">' +
+        '<div class="login-icon"><i data-lucide="log-in"></i></div>' +
+        '<h2 style="font-size:1.3rem;font-weight:900;color:var(--text-dark);margin-bottom:10px">يجب تسجيل الدخول أولاً</h2>' +
+        '<p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:24px;line-height:1.7">لإتمام الاشتراك، سجّل الدخول أو أنشئ حساباً مجانياً.</p>' +
+        '<a href="' + loginUrl + '" class="btn-pay"><i data-lucide="log-in"></i> تسجيل الدخول</a>' +
+        '<a href="/signup" class="btn-ghost-link">إنشاء حساب جديد</a>' +
+      '</div>';
+    $('#loginRequired').style.display = 'block';
+    refreshIcons();
+    return;
+  }
+
+  var userPlan = String(currentUser.user.plan || 'free').toLowerCase();
+
+  if (canceled) {
+    $('#mainContent').style.display = 'block';
+    renderCheckout();
+    showState('info', 'تم إلغاء الدفع', 'لم يتم خصم أي مبلغ. يمكنك المحاولة مجدداً في أي وقت.', [
+      { label: 'العودة للأسعار', href: '/pricing', variant: 'ghost', icon: 'arrow-left' }
+    ]);
+    return;
+  }
+
+  if (sessionId && sessionId.startsWith('cs_')) {
+    showState('loading', 'جاري التحقق من الدفع...', 'يرجى الانتظار بينما نتحقق من معاملة Stripe.');
+    try {
+      var vRes = await fetch('/api/subscriptions/verify', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId })
+      });
+      var vData = await vRes.json().catch(function(){ return null; });
+      if (vRes.ok && vData && vData.success) {
+        try { localStorage.setItem('tico_cached_plan', plan); } catch(e){}
+        showState('success', '🎉 تم تفعيل اشتراكك!', vData.message || ('حسابك الآن على خطة ' + plan.toUpperCase()), [
+          { label: 'مساحة العمل', href: '/dashboard', variant: 'primary', icon: 'layout-dashboard' },
+          { label: 'إدارة الاشتراك', href: '/subscription', variant: 'ghost', icon: 'settings' }
+        ]);
+      } else {
+        showState('error', 'تعذر التحقق', (vData && vData.message) || 'تعذر التحقق من الدفع', [
+          { label: 'تواصل مع الدعم', href: '/contact', variant: 'primary', icon: 'mail' }
+        ]);
+      }
+    } catch (e) {
+      showState('error', 'خطأ في الاتصال', 'تعذر الاتصال بالخادم للتحقق.', [
+        { label: 'تواصل مع الدعم', href: '/contact', variant: 'primary', icon: 'mail' }
+      ]);
+    }
+    return;
+  }
+
+  renderCheckout();
+
+  if (userPlan === plan) {
+    showState('info', 'أنت مشترك بالفعل في هذه الخطة', 'خطتك الحالية هي ' + plan.toUpperCase(), [
+      { label: 'إدارة الاشتراك', href: '/subscription', variant: 'primary', icon: 'settings' },
+      { label: 'العودة للأسعار', href: '/pricing', variant: 'ghost', icon: 'arrow-left' }
+    ]);
+  }
+}
+
+refreshIcons();
+window.addEventListener('load', refreshIcons);
+boot();
+})();
+</script>
+
+</body>
+</html>
