@@ -35,3 +35,23 @@ body h1,body h1 *,body h2 *{background:none!important;-webkit-text-fill-color:cu
 .btn:hover,[class*="card"]:hover{transform:none!important}
 .faq-chip.active{background:var(--tl-main)!important;color:var(--tl-on)!important}
 .badge:has(+ h1),.badge:has(+ h2){display:none!important}
+/* إزالة مساحة الرأس القديم (المستطيل الرمادي) وإظهار الفوتر كاملاً */
+html body{padding-top:0!important;padding-bottom:0!important;height:auto!important}
+.tl-header{margin:0;width:100%}
+section[id],[id].block{scroll-margin-top:72px}
+.floating-cta{display:none!important}
+.tl-footer{display:block;width:100%;height:auto;overflow:visible;margin:48px 0 0;padding:32px 16px 16px;background:var(--tl-bg);color:var(--tl-text);border-top:1px solid var(--tl-line);text-align:right;flex-shrink:0}
+.tl-cols{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.tl-footer b{display:block;font-family:'Alexandria',sans-serif;margin-bottom:8px}
+.tl-cols a{display:block;width:fit-content;padding:4px 0}.tl-footer a{color:inherit;text-decoration:none}.tl-footer a:hover{color:#12C3FE}
+.tl-footer p{line-height:1.8;font-size:14px;margin:0 0 8px}
+.tl-social{max-width:1200px;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.tl-copy{max-width:1200px;margin:16px auto 0;padding-top:16px;border-top:1px solid var(--tl-line);font-size:13px;opacity:.8}
+.export-hub-icon{display:flex!important;align-items:center;justify-content:center;color:#fff}
+.export-hub-icon svg{width:28px;height:28px}
+html body{margin:0!important}
+.mobile-sidebar,.sidebar-overlay,.apple-bg{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+html body{width:100%}
+body:not(:has(.ms-body)):not(:has(.app-wrapper))>*:not(.tl-header,.tl-footer,script){padding-inline:16px}
