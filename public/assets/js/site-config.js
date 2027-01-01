@@ -5,7 +5,7 @@ window.TICO_CONFIG = {
   version: '0.0.3',                    // رقم الإصدار
   stage: { key: 'alpha', ar: 'ألفا', en: 'Alpha' }, // مرحلة الإصدار
   company: { ar: 'تيكو عرب', en: 'Tico Arab' },
-  supportEmail: 'support@ticoarab.com',
+  supportEmail: 'code@ticoarab.com',
   logo: '/assets/logo.png',
   year: new Date().getFullYear()
 };

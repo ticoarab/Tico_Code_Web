@@ -18,12 +18,33 @@
       ['/dashboard', 'مساحة العمل', 'layout-dashboard', 'user', 'tl-main']
     ]
   };
-  /* تخصيص صفحة معينة، مثال: '/terms': { buttons: [] } */
-  var PAGES = {};
+  /* ===== تخصيص كل صفحة باسم ملفها (بدون .html) =====
+     الصفحة غير المذكورة تأخذ DEFAULT كاملاً. أمثلة:
+       contact: { links: ['/', '/help', '/faq'] }   روابط محددة فقط
+       terms:   { buttons: [], logo: false }        بدون أزرار أو شعار
+       faq:     { extra: [['https://ticoarab.com', 'تيكو عرب', 'globe']] } */
+  var PAGES = {
+    index: {},
+    pricing: {},
+    help: {},
+    faq: {},
+    contact: {},
+    terms: {},
+    privacy: {},
+    'html-to-apk': {},
+    'html-to-exe': {}
+  };
 
   var me = document.currentScript;
-  var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
-  var cfg = Object.assign({}, DEFAULT, PAGES[path]);
+  var file = location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, '') || 'index';
+  var path = file === 'index' ? '/' : '/' + file;
+  var cfg = Object.assign({}, DEFAULT, PAGES[file]);
+  var links = cfg.links.concat(cfg.extra || []);
+  if (PAGES[file] && PAGES[file].links) {
+    links = PAGES[file].links.map(function (h) {
+      return DEFAULT.links.filter(function (l) { return l[0] === h; })[0];
+    }).filter(Boolean).concat(cfg.extra || []);
+  }
   function icon(n) { return '<i data-lucide="' + n + '"></i>'; }
   var head = document.createElement('header');
   head.className = 'tl-header';
@@ -33,8 +54,8 @@
     (cfg.logo ? '<img src="' + C.logo + '" alt="" width="40" height="40">' : '') +
     (cfg.name ? '<span><b>' + C.names.ar + '</b><small>' + C.names.en + '</small></span>' : '') +
     '</a><nav class="tl-nav" aria-label="القائمة الرئيسية">' +
-    cfg.links.map(function (l) {
-      return '<a href="' + l[0] + '"' + (l[0] === path ? ' aria-current="page"' : '') + '>' + icon(l[2]) + l[1] + '</a>';
+    links.map(function (l) {
+      return '<a href="' + l[0] + '">' + icon(l[2]) + l[1] + '</a>';
     }).join('') +
     '</nav><div class="tl-actions">' +
     (cfg.themeButton ? '<button type="button" class="tl-btn" id="themeToggle" aria-label="تبديل المظهر">' + icon('sun-moon') + '</button>' : '') +
@@ -57,6 +78,31 @@
     }
   }, true);
   head.querySelector('.tl-nav').addEventListener('click', function () { head.classList.remove('open'); });
+
+  /* الرابط النشط: الصفحة الحالية، أو القسم الظاهر أمامك */
+  function mark(href) {
+    head.querySelectorAll('.tl-nav a').forEach(function (a) {
+      if (a.getAttribute('href') === href) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  var lock = 0;
+  function spy() {
+    if (Date.now() < lock) return;
+    var current = path;
+    head.querySelectorAll('.tl-nav a[href^="' + path + '#"]').forEach(function (a) {
+      var section = document.getElementById(a.getAttribute('href').split('#')[1]);
+      if (section && section.getBoundingClientRect().top < window.innerHeight * 0.35) current = a.getAttribute('href');
+    });
+    mark(current);
+  }
+  head.querySelector('.tl-nav').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a) { lock = Date.now() + 900; mark(a.getAttribute('href')); }
+  });
+  document.addEventListener('scroll', spy, true);
+  window.addEventListener('load', spy);
+  mark(path);
 
   fetch('/api/check-session', { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.loggedIn) return;
