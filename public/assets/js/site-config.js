@@ -34,6 +34,11 @@ window.TICO_CONFIG = {
     for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
   }
   document.addEventListener('DOMContentLoaded', function () {
+    // لوحة التحكم: نملأ عناصر data-tico فقط حتى لا نغيّر أسماء مشاريع المستخدم
+    if (document.documentElement.hasAttribute('data-tico-manual')) {
+      document.querySelectorAll('[data-tico]').forEach(walk);
+      return;
+    }
     document.title = fix(document.title);
     walk(document.body);
     new MutationObserver(function (list) {

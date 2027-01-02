@@ -54,10 +54,12 @@
     (cfg.logo ? '<img src="' + C.logo + '" alt="" width="40" height="40">' : '') +
     (cfg.name ? '<span><b>' + C.names.ar + '</b><small>' + C.names.en + '</small></span>' : '') +
     '</a><nav class="tl-nav" aria-label="القائمة الرئيسية">' +
+    '<button type="button" class="tl-btn tl-drawer-only" data-act="close">' + icon('x') + '<span>إغلاق القائمة</span></button>' +
     links.map(function (l) {
       return '<a href="' + l[0] + '">' + icon(l[2]) + l[1] + '</a>';
     }).join('') +
-    '</nav><div class="tl-actions">' +
+    (cfg.themeButton ? '<button type="button" class="tl-btn tl-drawer-only" data-act="theme">' + icon('sun-moon') + '<span></span></button>' : '') +
+    '</nav><div class="tl-shade" data-act="close"></div><div class="tl-actions">' +
     (cfg.themeButton ? '<button type="button" class="tl-btn" id="themeToggle" aria-label="تبديل المظهر">' + icon('sun-moon') + '</button>' : '') +
     cfg.buttons.map(function (b) {
       return '<a class="tl-btn ' + b[4] + '" data-who="' + b[3] + '" href="' + b[0] + '"' + (b[3] === 'user' ? ' hidden' : '') + '>' + icon(b[2]) + '<span>' + b[1] + '</span></a>';
@@ -65,19 +67,37 @@
     '<button type="button" class="tl-btn tl-menu" id="hamburgerBtn" aria-label="القائمة" aria-expanded="false">' + icon('menu') + '</button></div></div>';
   me.parentNode.insertBefore(head, me);
 
+  var menuBtn = head.querySelector('.tl-menu');
+  var root = document.documentElement;
+  function setOpen(open) {
+    head.classList.toggle('open', open);
+    root.classList.toggle('tl-lock', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  function themeLabel() {
+    var span = head.querySelector('[data-act="theme"] span');
+    if (span) span.textContent = root.getAttribute('data-theme') === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن';
+  }
+  themeLabel();
+  new MutationObserver(themeLabel).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
   window.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.tl-header button');
+    var t = e.target.closest && e.target.closest('.tl-header button, .tl-header .tl-shade');
     if (!t) return;
     e.stopPropagation(); // حتى لا تعالج سكربتات الصفحة القديمة الزر مرة ثانية
-    if (t.id === 'themeToggle') {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
+    if (t.id === 'themeToggle' || t.getAttribute('data-act') === 'theme') {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (x) {}
-    } else {
-      t.setAttribute('aria-expanded', String(head.classList.toggle('open')));
+    } else if (t.getAttribute('data-act') === 'close') {
+      setOpen(false);
+    } else if (t === menuBtn) {
+      setOpen(!head.classList.contains('open'));
     }
   }, true);
-  head.querySelector('.tl-nav').addEventListener('click', function () { head.classList.remove('open'); });
+  head.querySelector('.tl-nav').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setOpen(false); });
 
   /* الرابط النشط: الصفحة الحالية، أو القسم الظاهر أمامك */
   function mark(href) {
