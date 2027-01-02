@@ -1,8 +1,8 @@
-// public/sw.js — Service Worker v1.0.0
+// public/sw.js، Service Worker v1.0.0
 // استراتيجيات: Cache-First للأصول، Network-First للـ HTML، Skip للـ API
 'use strict';
 
-const CACHE_VERSION = 'v1.6.0';
+const CACHE_VERSION = 'v1.8.0';
 const CACHE_NAME = 'tico-code-' + CACHE_VERSION;
 
 const PRECACHE_ASSETS = [
@@ -118,14 +118,14 @@ async function networkFirstHTML(req) {
     if (cached) return cached;
     // Offline fallback
     return new Response(
-      '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>غير متصل — تيكو كود</title>' +
+      '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>غير متصل، تيكو كود</title>' +
       '<style>body{font-family:Tajawal,system-ui,sans-serif;background:#eef4fb;color:#0a1a2b;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}' +
       '.box{max-width:420px;background:#fff;border-radius:20px;padding:40px 28px;box-shadow:0 8px 24px rgba(11,59,92,.1)}' +
       'h1{font-size:1.4rem;margin:0 0 12px;color:#0b3b5c}' +
       'p{color:#4a6076;line-height:1.7;margin:0 0 20px}' +
-      'a{display:inline-block;padding:12px 24px;background:linear-gradient(135deg,#1ed760,#17b854);color:#fff;border-radius:999px;text-decoration:none;font-weight:800}' +
+      'a{display:inline-block;padding:12px 24px;background:none;color:#fff;border-radius:999px;text-decoration:none;font-weight:800}' +
       '</style></head><body><div class="box">' +
-      '<h1>🌐 أنت غير متصل</h1>' +
+      '<h1>أنت غير متصل</h1>' +
       '<p>لا يمكن عرض هذه الصفحة الآن. تحقق من اتصالك بالإنترنت ثم حاول مجدداً.</p>' +
       '<a href="/">العودة للرئيسية</a></div></body></html>',
       { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
