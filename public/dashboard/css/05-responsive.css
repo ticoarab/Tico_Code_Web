@@ -822,3 +822,19 @@ html[data-theme="dark"] .btn-primary:hover:not(:disabled),html[data-theme="dark"
 .project-card:hover{background-color:rgba(18,195,254,.07);border-color:#12C3FE!important}
 }
 .btn:hover,.project-card:hover,.project-card button:hover{transform:none!important}
+
+/* خلفية بيضاء، وبطاقات وأزرار رمادية (الوضع الفاتح) */
+html[data-theme="light"]{--bg:#fff;--panel-bg:#fff;--panel-bg-soft:#f1f2f4;--panel-border:#e2e4e8;--panel-border-strong:#cfd3d9}
+html[data-theme="light"] :is(.hero-section,.project-card,.projects-toolbar,.adm-section,[class*="settings-card"],[class*="sp-card"],[class$="-card"]:not(.popup-card)){background:#f4f5f7;border-color:#e2e4e8!important;box-shadow:none}
+html[data-theme="light"] :is(.stat-card,.hero-stats>*,.search-group input,.sort-btn){background:#fff;border-color:#d9dce1}
+html[data-theme="light"] :is(.btn-secondary,.btn-ghost,.icon-btn){background:#e9ebee;border-color:#d9dce1;color:#0F172A}
+html[data-theme="light"] :is(.app-header,.sidebar,.bottom-nav){background:#fff}
+/* القائمة الجانبية: بلا فواصل، مع الطي */
+.sidebar-footer{border-top:0}.sidebar-section{margin-bottom:4px}
+.app-header{gap:12px}.app-header .header-brand{margin-inline-end:auto}
+@media (max-width:900px){#sideToggle{display:none}}
+@media (min-width:901px){
+html.side-collapsed{--sidebar-width:72px}
+html.side-collapsed .sidebar-nav a{justify-content:center;padding-inline:8px}
+html.side-collapsed .sidebar-nav a span,html.side-collapsed .sidebar-nav a::after{display:none}
+}
