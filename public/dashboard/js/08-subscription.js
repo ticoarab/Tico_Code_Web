@@ -179,7 +179,7 @@
       gradient: '#3BBCF7',
       soft: 'rgba(59,188,247,0.06)',
       icon: 'gift', title: 'الخطة المجانية',
-      subtitle: 'ابدأ رحلتك مع تيكو كود',
+      subtitle: 'ابدأ رحلتك مع ' + TICO_CONFIG.names.ar + '',
       greeting: '',
       confetti: []
     };
@@ -404,7 +404,7 @@
         { icon: 'folder', text: 'مشاريع <strong>غير محدودة</strong>' },
         { icon: 'smartphone', text: 'بناء APK و EXE <strong>بدون نقاط</strong>' },
         { icon: 'shield-check', text: 'بدون إعلانات' },
-        { icon: 'award', text: 'بدون علامة Tico Code' },
+        { icon: 'award', text: 'بدون علامة ' + TICO_CONFIG.names.en + '' },
         { icon: 'users', text: 'فريق ومستخدمون متعددون' },
         { icon: 'key-round', text: 'تسجيل دخول موحد (SSO)' },
         { icon: 'receipt', text: 'فواتير رسمية' },
@@ -417,7 +417,7 @@
         { icon: 'gem', text: '<strong>' + fmt(20) + '</strong> نقطة كل أسبوع' },
         { icon: 'database', text: 'تجمع حتى <strong>' + fmt(60) + '</strong> نقطة' },
         { icon: 'shield-check', text: 'بدون إعلانات' },
-        { icon: 'award', text: 'بدون علامة Tico Code' },
+        { icon: 'award', text: 'بدون علامة ' + TICO_CONFIG.names.en + '' },
         { icon: 'wifi-off', text: 'تطبيقات تعمل بدون إنترنت' },
         { icon: 'file-signature', text: 'توقيع تلقائي للتطبيق' },
         { icon: 'headphones', text: 'دعم فني' }
@@ -434,7 +434,7 @@
 
   function compareCard(id, current, fmt) {
     var data = {
-      free: { name: 'Free', price: '$0', icon: 'gift', color: '#3BBCF7', items: [fmt(20) + ' مشروع', fmt(5) + ' نقاط كل أسبوع', 'تجمع حتى ' + fmt(15), 'إعلانات وعلامة Tico Code'] },
+      free: { name: 'Free', price: '$0', icon: 'gift', color: '#3BBCF7', items: [fmt(20) + ' مشروع', fmt(5) + ' نقاط كل أسبوع', 'تجمع حتى ' + fmt(15), 'إعلانات وعلامة ' + TICO_CONFIG.names.en + ''] },
       pro: { name: 'Pro', price: '$' + fmt(2) + ' / شهر', icon: 'crown', color: '#3BBCF7', items: [fmt(100) + ' مشروع', fmt(20) + ' نقطة كل أسبوع', 'تجمع حتى ' + fmt(60), 'بدون إعلانات وبدون علامة'] },
       business: { name: 'Business', price: 'سعر مخصص', icon: 'building-2', color: '#3BBCF7', items: ['مشاريع غير محدودة', 'بناء بدون نقاط', 'فريق ومستخدمون متعددون', 'سياسة استخدام عادل'] }
     }[id];

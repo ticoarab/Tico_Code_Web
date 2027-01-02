@@ -401,8 +401,8 @@
     var plan = Tico.state.plan || 'free';
     var prefs = Tico.state.preferences || {};
     var planLabels = { free: 'Free', pro: 'Pro', business: 'Business' };
-    var appName = 'تيكو كود';
-    var appVersion = Tico.convertDigits('0.2 Alpha');
+    var appName = TICO_CONFIG.names.ar;
+    var appVersion = Tico.convertDigits(TICO_CONFIG.versionLabel);
     var companyName = 'تيكو عرب';
     var fmt = Tico.formatNumber;
 

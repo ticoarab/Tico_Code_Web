@@ -43,7 +43,7 @@
           '<div class="notif-empty">' +
             '<div class="notif-empty-icon"><i data-lucide="bell-off"></i></div>' +
             '<h3>لا توجد إشعارات</h3>' +
-            '<p>ستظهر هنا الإشعارات والرسائل التي تصلك من فريق تيكو كود.</p>' +
+            '<p>ستظهر هنا الإشعارات والرسائل التي تصلك من فريق ' + TICO_CONFIG.names.ar + '.</p>' +
           '</div>';
         Tico.refreshIcons();
         return;

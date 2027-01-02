@@ -213,11 +213,11 @@
      Navigation
      ============================================================ */
   var PAGE_TITLES = {
-    home: 'لوحة التحكم | تيكو كود',
-    projects: 'المشاريع | تيكو كود',
-    subscription: 'الاشتراك | تيكو كود',
-    settings: 'الإعدادات | تيكو كود',
-    admin: 'لوحة المشرف | تيكو كود'
+    home: 'لوحة التحكم | ' + TICO_CONFIG.names.ar + '',
+    projects: 'المشاريع | ' + TICO_CONFIG.names.ar + '',
+    subscription: 'الاشتراك | ' + TICO_CONFIG.names.ar + '',
+    settings: 'الإعدادات | ' + TICO_CONFIG.names.ar + '',
+    admin: 'لوحة المشرف | ' + TICO_CONFIG.names.ar + ''
   };
 
   Tico.nav = {

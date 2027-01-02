@@ -75,7 +75,7 @@
         '20 نقطة بناء كل أسبوع',
         'تجمع حتى 60 نقطة',
         'بدون إعلانات',
-        'بدون علامة Tico Code',
+        'بدون علامة ' + TICO_CONFIG.names.en + '',
         'تطبيقات تعمل بدون إنترنت',
         'توقيع تلقائي للتطبيق'
       ],
@@ -138,7 +138,7 @@
       var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
       var month = monthNames[d.getMonth()];
       var year = d.getFullYear();
-      return Tico.formatNumber(day) + ' ' + month + ' ' + Tico.formatNumber(year);
+      return Tico.formatNumber(day) + ' ' + month + ' ' + Tico.convertDigits(year);
     } catch(e) { return '-'; }
   };
 
